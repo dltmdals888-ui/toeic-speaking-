@@ -846,6 +846,21 @@ function viewPractice(part) {
 /* ---------- 시험 진행 ---------- */
 let RUN = null; // 진행 중인 시험
 let wakeLock = null;
+let rotateEl = null;
+function setExamLand(on) {
+  document.body.classList.toggle('exam-land', !!on);
+  if (on) {
+    if (!rotateEl) {
+      rotateEl = h('div', { class: 'exam-rotate' },
+        h('div', { class: 'er-ico', 'aria-hidden': 'true' }, '📱'),
+        h('div', { class: 'er-title' }, '폰을 가로로 돌려 주세요'),
+        h('div', { class: 'er-sub' }, '아이폰 화면 회전 잠금이 켜져 있으면 제어센터에서 잠금을 꺼 주세요.'));
+      document.body.appendChild(rotateEl);
+    }
+  } else if (rotateEl) {
+    rotateEl.remove(); rotateEl = null;
+  }
+}
 async function keepAwake(on) {
   try {
     if (on && 'wakeLock' in navigator) wakeLock = await navigator.wakeLock.request('screen');
@@ -865,14 +880,11 @@ function runTexts(items) {
 function startRun(mode, title, items, compare) {
   snd.unlock(); voice.prefetch(runTexts(items));
   const pending = { mode, title, items: items.slice(), compare: compare || null };
-  if (S.pretest !== false && store.get('pretest_day') !== todayKey()) {
-    showPretest(pending);
-    return;
-  }
-  launchRun(pending);
+  showStart(pending);
 }
 function launchRun(p) {
   RUN = { id: 'R' + Date.now(), mode: p.mode, title: p.title, items: p.items.slice(), at: Date.now(), results: {}, recorded: {}, stop: false, skip: false, compare: p.compare || null };
+  setExamLand(store.get('exam_orient', 'land') === 'land');
   location.hash = '#run';
   runLoop(RUN).catch(e => { console.error(e); toast('오류: ' + e.message, 5000); });
 }
@@ -880,6 +892,45 @@ function launchPending() {
   const p = PENDING_RUN; PENDING_RUN = null; hideTabs = false;
   if (!p) return go('#home');
   launchRun(p);
+}
+
+/* ---------- 시작 화면: 가로/세로 모드 고르기 (매번 뜸, 건너뛰기 가능) ---------- */
+function showStart(pending) {
+  PENDING_RUN = pending; hideTabs = true; RUN = null;
+  setExamLand(false);
+  const cur = store.get('exam_orient', 'land') === 'port' ? 'port' : 'land';
+  const kind = pending.mode === 'mock' ? '모의고사' : pending.mode === 'mini' ? '미니테스트' : '실전문제';
+  const close = () => { PENDING_RUN = null; hideTabs = false; stopSpeak(); go('#home'); };
+  const proceed = (orient) => {
+    if (orient) store.set('exam_orient', orient);
+    if (S.pretest !== false && store.get('pretest_day') !== todayKey()) showPretest(pending);
+    else launchPending();
+  };
+  const card = (orient, icon, label, sub, badge) => h('button', {
+    class: 'orient-btn' + (cur === orient ? ' sel' : ''),
+    onclick: () => proceed(orient)
+  },
+    badge ? h('span', { class: 'ob-badge' }, badge) : null,
+    h('span', { class: 'ob-ico' }, icon),
+    h('span', { class: 'ob-text' }, h('span', { class: 'ob-txt' }, label), h('span', { class: 'ob-sub' }, sub)));
+  mount(h('div', { class: 'orient' },
+    h('div', { class: 'orient-top' },
+      h('button', { class: 'closebtn', 'aria-label': '닫기', onclick: close }, '✕'),
+      h('button', { class: 'linkbtn', onclick: () => proceed(null) }, '건너뛰기')),
+    h('div', { class: 'orient-body' },
+      h('div', { class: 'orient-art', 'aria-hidden': 'true' },
+        h('span', { class: 'oa-v' }, '📱'),
+        h('span', { class: 'oa-arrow' }, '↪️'),
+        h('span', { class: 'oa-h' }, '📱')),
+      h('h2', { class: 'orient-title' }, h('span', { class: 'coral' }, kind), '를 시작해요.'),
+      h('div', { class: 'orient-guide' },
+        h('p', null, '폰을 가로로 돌리면 실제 시험 화면처럼 넓게 볼 수 있어요.'),
+        h('p', null, '조용한 곳에서 이어폰 없이 해 보세요.'),
+        h('p', null, '중간에 나가면 처음부터 다시 해야 해요.')),
+      h('div', { class: 'orient-cards' },
+        card('land', '📱', '가로 모드', '실제 시험처럼 넓게', '추천'),
+        card('port', '📱', '세로 모드', '한 손으로 편하게', null)),
+      h('div', { class: 'orient-warn' }, '⚠️ 시험 중에는 모드를 바꿀 수 없어요.'))));
 }
 
 /* ---------- 시험 전 점검 (모의고사·미니테스트·실전문제 전) ---------- */
@@ -906,37 +957,128 @@ function showPretest(pending) {
     else renderRules();
   }
   function renderSound() {
-    const guide = h('div', { class: 'banner', style: 'display:none' }, '🔈 소리가 안 들리면: 아이폰 옆면의 무음 스위치를 끄고, 볼륨 버튼으로 소리를 올려 보세요. 이어폰을 꼈다면 연결도 확인해 주세요.');
+    const CHECK_TEXT = 'This is a sound check. Can you hear me clearly?';
+    const speaker = h('div', { class: 'spk-ico' }, '🔊');
+    const meterI = h('i');
+    const progTxt = h('div', { class: 'muted small center' }, '아래 버튼을 눌러 소리를 확인해 주세요.');
+    const guide = h('div', { class: 'banner red', style: 'display:none' },
+      h('div', null, '소리가 재생되지 않았어요. ① 아이폰 옆 무음 스위치 끄기 ② 볼륨 올리기 ③ 블루투스 이어폰 연결 해제 후 다시 눌러 주세요.'));
+    const retryBtn = h('button', { class: 'btn sm ghost', style: 'margin-top:8px', onclick: () => playCheck() }, '다시 듣기');
+    guide.appendChild(retryBtn);
     const nextBtn = h('button', { class: 'btn', style: 'display:none', onclick: next }, '잘 들려요 → 다음');
-    const noBtn = h('button', { class: 'btn ghost', style: 'display:none', onclick: () => { guide.style.display = ''; } }, '안 들려요');
-    const checkBtn = h('button', { class: 'btn', onclick: async () => {
-      snd.unlock();
-      checkBtn.disabled = true; checkBtn.textContent = '🔊 소리 확인 중…';
+    const noBtn = h('button', { class: 'btn ghost', style: 'display:none', onclick: () => {
+      S.voiceMode = 'device'; saveSettings();
+      guide.style.display = '';
+      devBtn.style.display = '';
+      progTxt.textContent = '아이폰 기본 목소리로 다시 들어 보세요.';
+    } }, '안 들려요');
+    const devBtn = h('button', { class: 'btn ghost', style: 'display:none', onclick: () => {
+      S.voiceMode = 'device'; saveSettings();
+      playCheck();
+    } }, '폰 목소리로 들어보기');
+    const checkBtn = h('button', { class: 'btn' }, '🔊 사운드 체크하기');
+    let runId = 0;
+    function showWarning() {
+      speaker.classList.remove('playing');
+      guide.style.display = '';
+      nextBtn.style.display = 'none'; noBtn.style.display = 'none';
+      checkBtn.disabled = false; checkBtn.textContent = '🔊 사운드 체크하기';
+      progTxt.textContent = '소리가 들리지 않아요. 위 안내를 확인해 주세요.';
+    }
+    function finishUi() {
+      speaker.classList.remove('playing');
+      guide.style.display = 'none';
       nextBtn.style.display = ''; noBtn.style.display = '';
-      await speak('This is a sound check. Can you hear me clearly?');
       checkBtn.disabled = false; checkBtn.textContent = '🔊 사운드 체크하기 다시 듣기';
-    } }, '🔊 사운드 체크하기');
+      progTxt.textContent = '소리가 잘 들리나요?';
+    }
+    async function playCheck() {
+      const my = ++runId;
+      snd.unlock();
+      guide.style.display = 'none';
+      nextBtn.style.display = 'none'; noBtn.style.display = 'none';
+      checkBtn.disabled = true; checkBtn.textContent = '🔊 재생 중…';
+      speaker.classList.add('playing');
+      meterI.style.width = '0%';
+      const a = player.get();
+      try { a.pause(); a.currentTime = 0; } catch (e) {}
+      const words = CHECK_TEXT.split(/\s+/).length;
+      const est = Math.max(2.5, words * 0.42);
+      let everHeard = false, warned = false, audioDur = 0;
+      const t0 = performance.now();
+      const onMeta = () => { if (isFinite(a.duration) && a.duration > 0) audioDur = a.duration; };
+      a.addEventListener('loadedmetadata', onMeta);
+      a.addEventListener('durationchange', onMeta);
+      let tick = 0;
+      const cleanup = () => { clearInterval(tick); a.removeEventListener('loadedmetadata', onMeta); a.removeEventListener('durationchange', onMeta); };
+      tick = setInterval(() => {
+        if (my !== runId) { cleanup(); return; }
+        const elapsed = (performance.now() - t0) / 1000;
+        const audioLive = !a.paused && a.currentTime > 0;
+        const synthLive = ('speechSynthesis' in window) && speechSynthesis.speaking;
+        if (audioLive || synthLive) everHeard = true;
+        let cur, tot;
+        if (audioLive) {
+          cur = a.currentTime;
+          tot = (isFinite(a.duration) && a.duration > 0) ? a.duration : (audioDur || est);
+        } else {
+          cur = Math.min(est, elapsed); tot = est;
+        }
+        if (!(tot > 0)) tot = est;
+        cur = Math.max(0, Math.min(cur, tot));
+        progTxt.textContent = `재생 중… ${cur.toFixed(1)}초 / ${tot.toFixed(1)}초`;
+        meterI.style.width = Math.min(100, Math.round(cur / tot * 100)) + '%';
+        if (!warned && elapsed >= 3 && !everHeard) {
+          warned = true;
+          showWarning();
+          cleanup();
+        }
+      }, 100);
+      let p;
+      try { p = speak(CHECK_TEXT); } catch (e) { p = Promise.resolve(); }
+      try { await p; } catch (e) {}
+      if (my !== runId) return;
+      cleanup();
+      if (!everHeard) { showWarning(); return; }
+      finishUi();
+    }
+    checkBtn.onclick = playCheck;
     stepBox.appendChild(h('div', { class: 'pretest-card' },
       h('div', { class: 'step-ico' }, '🎧'),
       h('h2', { class: 'center' }, '사운드 체크'),
       h('p', { class: 'center muted', style: 'margin:0' }, '정확한 연습을 위해 소리를 켜 주세요. 아래 버튼을 누르고 영어 문장이 잘 들리는지 확인해 주세요.'),
-      checkBtn, nextBtn, noBtn, guide,
+      speaker,
+      h('div', { class: 'track' }, meterI),
+      progTxt,
+      guide,
+      checkBtn, devBtn, nextBtn, noBtn,
       h('div', { class: 'muted small center' }, '1 / 3')));
   }
   function renderMic() {
     const meterI = h('i');
-    const status = h('div', { class: 'muted center' }, '아래 버튼을 누르면 3초 동안 녹음해요.');
+    const timerTxt = h('div', { class: 'muted small center' }, '');
+    const status = h('div', { class: 'muted center' }, '아래 버튼을 누르면 5초 동안 녹음해요.');
+    const sentence = h('div', { class: 'mic-sentence en center', style: 'display:none' }, 'I usually study English in the morning.');
     const playBox = h('div');
-    const micBtn = h('button', { class: 'btn', onclick: async () => {
+    const micBtn = h('button', { class: 'btn' }, '🎙️ 마이크 체크하기');
+    micBtn.onclick = async () => {
       if (micCheckBusy) return;
       micCheckBusy = true;
-      micBtn.disabled = true; micBtn.textContent = '🎙️ 녹음 중… (3초)';
-      status.textContent = '3초 동안 아무 말이나 해 보세요 (예: 안녕하세요, 마이크 테스트입니다).';
+      micBtn.disabled = true; micBtn.textContent = '🎙️ 녹음 중… (5초)';
+      status.textContent = '아래 문장을 읽어 보세요';
+      sentence.style.display = '';
       playBox.innerHTML = ''; meterI.style.width = '0%';
-      let ac = null, src = null, an = null, raf = 0, peak = 0;
+      let ac = null, src = null, an = null, raf = 0, peak = 0, leftT = 0;
+      const durMs = 5000 * FAST;
+      const startedAt = performance.now();
+      timerTxt.textContent = `남은 시간 ${Math.ceil(durMs / 1000)}초`;
       try {
         audioMode('play-and-record');
         await rec.start();
+        leftT = setInterval(() => {
+          const left = Math.max(0, durMs - (performance.now() - startedAt));
+          timerTxt.textContent = `남은 시간 ${Math.ceil(left / 1000)}초`;
+        }, 100);
         const C = window.AudioContext || window.webkitAudioContext;
         if (C && rec.stream) {
           ac = new C();
@@ -957,36 +1099,56 @@ function showPretest(pending) {
           };
           loop();
         }
-        await sleep(3000 * FAST);
+        await sleep(durMs);
         const blob = await rec.stop();
+        clearInterval(leftT);
         cancelAnimationFrame(raf);
         try { if (src) src.disconnect(); if (ac && ac.close) ac.close(); } catch (e) {}
         if (!S.keepMic) rec.release();
-        meterI.style.width = '0%';
+        meterI.style.width = '0%'; timerTxt.textContent = ''; sentence.style.display = 'none';
         if (!blob || !blob.size) {
-          status.textContent = '녹음이 안 됐어요. 마이크 권한을 확인해 주세요.';
-        } else if (peak < 0.02) {
-          status.textContent = '소리가 조금 작아요. 마이크에 가까이 대고 다시 말해 보세요.';
-          playBox.appendChild(h('audio', { controls: true, src: URL.createObjectURL(blob), style: 'width:100%;margin-top:8px' }));
+          status.textContent = '녹음이 안 됐어요. 마이크 권한을 확인해 주세요. (설정 > Safari(또는 홈 화면 앱) > 마이크 허용)';
         } else {
-          status.textContent = '녹음이 잘 됐어요. 아래에서 내 목소리를 들어 보세요.';
-          playBox.appendChild(h('audio', { controls: true, src: URL.createObjectURL(blob), style: 'width:100%;margin-top:8px' }));
+          let rms = null;
+          try { const wav = await toWav16k(blob); rms = wav.rms; } catch (e) { rms = peak; }
+          const quiet = typeof rms === 'number' ? rms < 0.01 : peak < 0.02;
+          status.textContent = quiet
+            ? '목소리가 너무 작게 녹음됐어요. 폰을 입에 더 가까이 하거나 조용한 곳으로 옮겨 주세요.'
+            : '✅ 잘 녹음됐어요';
+          const url = URL.createObjectURL(blob);
+          const playMine = () => {
+            try {
+              audioMode('playback');
+              const a = player.get();
+              a.pause(); a.src = url; a.currentTime = 0;
+              const p = a.play(); if (p && p.catch) p.catch(() => {});
+            } catch (e) {}
+          };
+          playBox.appendChild(h('button', { class: 'btn ghost', onclick: playMine }, '▶ 내 목소리 듣기'));
+          playMine();
         }
       } catch (e) {
+        clearInterval(leftT);
         cancelAnimationFrame(raf);
         try { if (src) src.disconnect(); if (ac && ac.close) ac.close(); } catch (x) {}
         try { rec.release(); } catch (x) {}
-        status.textContent = '마이크를 쓸 수 없어요: ' + (e.message || e.name) + ' (설정 > Safari > 마이크 허용 확인)';
+        meterI.style.width = '0%'; timerTxt.textContent = ''; sentence.style.display = 'none';
+        const denied = /NotAllowed|Permission|Security/i.test((e && (e.name || e.message)) || '');
+        status.textContent = denied
+          ? '마이크 권한이 거부됐어요. 설정 > Safari(또는 홈 화면 앱) > 마이크 허용으로 바꿔 주세요.'
+          : '마이크를 쓸 수 없어요: ' + (e.message || e.name) + ' — 설정 > Safari(또는 홈 화면 앱) > 마이크 허용을 확인해 주세요.';
       }
       micCheckBusy = false; micBtn.disabled = false; micBtn.textContent = '🎙️ 마이크 체크하기 다시 하기';
-    } }, '🎙️ 마이크 체크하기');
+    };
     const nextBtn = h('button', { class: 'btn', onclick: next }, '다음');
     stepBox.appendChild(h('div', { class: 'pretest-card' },
       h('div', { class: 'step-ico' }, '🎙️'),
       h('h2', { class: 'center' }, '마이크 체크'),
-      h('p', { class: 'center muted', style: 'margin:0' }, '3초 동안 녹음해서 목소리가 잘 들어가는지 확인해 주세요.'),
+      h('p', { class: 'center muted', style: 'margin:0' }, '5초 동안 아래 문장을 읽고 목소리가 잘 들어가는지 확인해 주세요.'),
+      sentence,
       micBtn,
       h('div', { class: 'track' }, meterI),
+      timerTxt,
       status, playBox, nextBtn,
       h('div', { class: 'muted small center' }, '2 / 3')));
   }
@@ -1021,15 +1183,43 @@ function ringSVG(frac) {
   return `<svg width="86" height="86"><circle cx="43" cy="43" r="${R}" stroke="#efe7dc" stroke-width="8" fill="none"/><circle cx="43" cy="43" r="${R}" stroke="currentColor" stroke-width="8" fill="none" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - frac)}"/></svg>`;
 }
 
+function fmtClock(sec) {
+  sec = Math.max(0, Math.ceil(sec));
+  const hh = Math.floor(sec / 3600), mm = Math.floor((sec % 3600) / 60), ss = sec % 60;
+  return String(hh).padStart(2, '0') + ':' + String(mm).padStart(2, '0') + ':' + String(ss).padStart(2, '0');
+}
+function examPhase(phase) {
+  const ex = document.querySelector('.exam'); if (ex) ex.className = 'exam exam-' + phase;
+}
 function examFrame(run, it, content) {
-  const idx = run.items.indexOf(it);
-  const top = h('div', { class: 'qhead' },
-    h('div', { class: 'qno' }, run.mode === 'mock' ? `Question ${it.n} of 11` : `${it.n}번 문항 (${idx + 1}/${run.items.length})`),
-    h('button', { class: 'btn sm ghost', onclick: () => { if (confirm('그만할까요? 지금까지 녹음한 건 저장돼요.')) { run.stop = true; run.skip = true; stopSpeak(); } } }, '그만하기'));
-  const prog = h('div', { class: 'bar', style: 'margin-bottom:12px' }, h('i', { style: `width:${Math.round(idx / run.items.length * 100)}%` }));
-  const timer = h('div', { class: 'timer', id: 'timer' });
-  const ctrl = h('div', { id: 'ctrl' });
-  mount(h('div', { class: 'exam' }, top, prog, h('div', { class: 'stage' }, content), h('div', { class: 'dock' }, timer, ctrl)));
+  const closeBtn = h('button', { class: 'exam-close', 'aria-label': '그만하기', onclick: () => { run.stop = true; run.skip = true; stopSpeak(); } }, '✕');
+  const skipPort = h('button', { class: 'exam-skip skip-port', onclick: () => { run.skip = true; } }, '⏩ SKIP');
+  const skipLand = h('button', { class: 'exam-skip skip-land', onclick: () => { run.skip = true; } }, '⏩ SKIP');
+  const partTitle = (DIRECTIONS[it.part] && DIRECTIONS[it.part].title) || (PART_INFO[it.part] && PART_INFO[it.part].en) || (PART_INFO[it.part] && PART_INFO[it.part].name) || '';
+  const timerTop = h('div', { class: 'tb-top' },
+    h('span', { class: 'tb-dot', id: 'tbDot', style: 'display:none' }),
+    h('span', { id: 'tbTopTxt' }, 'PREPARATION TIME'));
+  const timerBottom = h('div', { class: 'tb-bottom', id: 'tbBottom' }, '00:00:00');
+  const prog = h('div', { class: 'exam-prog', id: 'examProg' });
+  const note = h('div', { class: 'exam-note', id: 'examNote' });
+  const timerBox = h('div', { class: 'timer-box', id: 'timer' }, timerTop, timerBottom);
+  const ctrl = h('div', { class: 'exam-ctrl', id: 'ctrl' });
+  const timerWrap = h('div', { class: 'exam-timer-wrap' }, note, prog, timerBox, ctrl);
+  mount(h('div', { class: 'exam' },
+    h('div', { class: 'exam-band' }, closeBtn, h('div', { class: 'exam-title' }, run.title)),
+    h('div', { class: 'exam-sheet' },
+      h('div', { class: 'exam-main' },
+        h('div', { class: 'exam-qtop' },
+          h('span', { class: 'exam-qpill' }, 'Question ' + it.n),
+          skipPort),
+        h('div', { class: 'exam-partline' },
+          h('div', { class: 'exam-rule' }),
+          h('span', { class: 'exam-part en' }, partTitle),
+          h('div', { class: 'exam-rule' })),
+        h('div', { class: 'exam-body' }, content)),
+      h('div', { class: 'exam-side' },
+        skipLand,
+        timerWrap))));
 }
 
 function infoTable(info) {
@@ -1051,33 +1241,71 @@ function itemContent(it, showQ) {
 
 // 카운트다운 (준비/답변). 건너뛰기 가능
 async function countdown(run, label, sec, recording) {
-  const timer = document.getElementById('timer'); const ctrl = document.getElementById('ctrl');
-  if (!timer) return;
+  const timer = document.getElementById('timer'); if (!timer) return;
+  const topTxt = document.getElementById('tbTopTxt');
+  const bottom = document.getElementById('tbBottom');
+  const note = document.getElementById('examNote');
+  const prog = document.getElementById('examProg');
+  const ctrl = document.getElementById('ctrl');
+  const dot = document.getElementById('tbDot');
   run.skip = false;
-  const btn = h('button', { class: 'btn ' + (recording ? 'navy' : 'ghost'), onclick: () => { run.skip = true; } }, recording ? '답변 끝내기' : '준비 끝 · 바로 시작');
-  ctrl.innerHTML = ''; ctrl.appendChild(btn);
+  examPhase(recording ? 'rec' : 'prep');
+  if (topTxt) topTxt.textContent = recording ? 'RESPONSE TIME' : 'PREPARATION TIME';
+  if (dot) dot.style.display = recording ? 'inline-block' : 'none';
+  if (note) note.textContent = label || '';
+  if (ctrl) {
+    ctrl.innerHTML = '';
+    if (recording) ctrl.appendChild(h('button', { class: 'btn sm ghost', onclick: () => { run.skip = true; } }, '답변 끝내기'));
+  }
+  const DOT_N = 24;
+  const dots = [];
+  if (prog) {
+    prog.innerHTML = '';
+    if (recording) {
+      for (let i = 0; i < DOT_N; i++) { const d = h('span', { class: 'pd' }); dots.push(d); prog.appendChild(d); }
+      prog.style.display = 'flex';
+    } else prog.style.display = 'none';
+  }
   const start = performance.now(); const total = Math.max(300, sec * 1000 * FAST);
   while (true) {
     const left = Math.max(0, total - (performance.now() - start));
-    const s = Math.ceil(left / 1000);
-    timer.innerHTML = '';
-    const ring = h('div', { class: 'ring', style: `color:${recording ? 'var(--bad)' : 'var(--accent)'}` }); ring.innerHTML = ringSVG(left / total) + `<div class="num">${s}</div>`;
-    timer.appendChild(ring);
-    timer.appendChild(h('div', null, h('div', { class: 'phase' + (recording ? ' rec' : '') }, recording ? h('span', { class: 'dot' }) : null, label), h('div', { class: 'muted small' }, recording ? '말하고 있어요… 녹음 중' : '생각을 정리하세요')));
+    if (bottom) bottom.textContent = fmtClock(left / 1000);
+    if (recording && dots.length) {
+      const on = Math.round((left / total) * DOT_N);
+      dots.forEach((d, i) => { d.className = 'pd' + (i < on ? ' on' : ''); });
+    }
     if (left <= 0 || run.skip || run.stop) break;
-    await sleep(200);
+    await sleep(100);
   }
+  if (ctrl) ctrl.innerHTML = '';
   run.skip = false;
 }
 
 async function statusLine(text) {
-  const timer = document.getElementById('timer'); const ctrl = document.getElementById('ctrl');
-  if (timer) { timer.innerHTML = ''; timer.appendChild(h('div', { class: 'phase' }, text)); }
+  const topTxt = document.getElementById('tbTopTxt');
+  const bottom = document.getElementById('tbBottom');
+  const note = document.getElementById('examNote');
+  const prog = document.getElementById('examProg');
+  const ctrl = document.getElementById('ctrl');
+  const dot = document.getElementById('tbDot');
+  examPhase('listen');
+  if (topTxt) topTxt.textContent = 'LISTENING';
+  if (bottom) bottom.textContent = '🔊';
+  if (note) note.textContent = text;
+  if (prog) prog.style.display = 'none';
+  if (dot) dot.style.display = 'none';
   if (ctrl) ctrl.innerHTML = '';
 }
 
 async function recordAnswer(run, it) {
   stopSpeak();
+  examPhase('rec');
+  const topTxt = document.getElementById('tbTopTxt');
+  const bottom = document.getElementById('tbBottom');
+  const dot = document.getElementById('tbDot');
+  if (topTxt) topTxt.textContent = 'RESPONSE TIME';
+  if (bottom) bottom.textContent = fmtClock(it.ans);
+  if (dot) dot.style.display = 'inline-block';
   if (!S.keepMic) { try { await rec.ensure(); } catch (e) { toast('마이크를 쓸 수 없어요: ' + (e.message || e.name), 5000); } }
   await snd.beep(880, 0.35);
   let started = false;
@@ -1155,7 +1383,7 @@ async function partIntro(run, part) {
 
 async function runLoop(run) {
   try { await runLoopInner(run); }
-  catch (e) { console.error(e); toast('진행 중 오류가 났어요: ' + (e.message || e), 5000); try { rec.release(); stopSpeak(); noise.stop(); keepAwake(false); } catch (x) {} if (RUN === run) { RUN = null; go('#home'); } }
+  catch (e) { console.error(e); toast('진행 중 오류가 났어요: ' + (e.message || e), 5000); try { rec.release(); stopSpeak(); noise.stop(); keepAwake(false); } catch (x) {} setExamLand(false); if (RUN === run) { RUN = null; go('#home'); } }
 }
 async function runLoopInner(run) {
   await keepAwake(true);
@@ -1198,6 +1426,7 @@ async function runLoopInner(run) {
     lastGroup = it.group || null;
   }
   rec.release(); stopSpeak(); noise.stop(); await keepAwake(false);
+  setExamLand(false);
   const answered = run.items.filter(it => run.recorded[it.key]);
   if (!answered.length) { RUN = null; toast('녹음한 문항이 없어요'); go('#home'); return; }
   if (run.stop) run.items = answered; // 중간에 그만두면 푼 문항만
@@ -1833,6 +2062,7 @@ function route() {
   hideTabs = false;
   PENDING_RUN = null;
   const hsh = location.hash || '#home';
+  if (hsh !== '#run') setExamLand(false);
   if (RUN && hsh !== '#run') { RUN.stop = true; stopSpeak(); }
   if (!S.onboarded && hsh !== '#setup') {
     if (!store.get('intro_seen')) return viewIntro();
