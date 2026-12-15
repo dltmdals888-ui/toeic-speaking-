@@ -517,6 +517,17 @@ async function tplNativeAudioPart(text) {
   } catch (e) { return null; }
 }
 async function tplTestCheck(text, blob, onStatus) {
+  // 1순위: 마이크로소프트 애저 발음 평가(전용 엔진, 1~2초). 키가 없거나 실패하면 제미나이로.
+  if (typeof azureOn === 'function' && azureOn()) {
+    try {
+      if (onStatus) onStatus('발음 채점 중…');
+      const w0 = await toWav16k(blob);
+      return azureToGrade(await azurePron(text, w0.blob, 12000));
+    } catch (e) {
+      if (/목소리가 안 들렸/.test(e.message)) throw e;
+      toast('애저 채점 실패: ' + e.message + ' — 제미나이로 채점할게요', 3500);
+    }
+  }
   const nativeP = tplNativeAudioPart(text); // 성우 음성 준비와 내 녹음 변환을 동시에
   let part;
   try {
@@ -1083,6 +1094,9 @@ function viewTemplatePractice(id, mode) {
     card,
     h('div', { style: 'margin:14px 0 4px' }, recBtn, recStatus),
     resultBox,
+    h('div', { class: 'row', style: 'justify-content:space-between;margin-top:10px;gap:8px' },
+      h('button', { class: 'btn sm ghost', style: 'flex:1', onclick: () => { if (recording || recBusy) return; if (idx > 0) { idx--; recBusy = false; showLine(true); } } }, '◀ 이전 문장'),
+      h('button', { class: 'btn sm ghost', style: 'flex:1', onclick: () => { if (recording) return; recBusy = false; nextLine(); } }, '건너뛰기 ▶')),
     isShadow
       ? h('p', { class: 'muted small center', style: 'margin-top:8px' }, '가운데 문장을 듣고 녹음 버튼을 눌러 따라 말해 보세요.')
       : h('p', { class: 'muted small center', style: 'margin-top:8px' }, '영어를 보지 않고 기억해서 말해 보세요. 힌트는 3번까지 볼 수 있어요.')

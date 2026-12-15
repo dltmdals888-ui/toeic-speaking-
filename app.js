@@ -6,7 +6,7 @@
 'use strict';
 
 const APP_NAME = '말문';
-const VERSION = '3.4.1';
+const VERSION = '3.5.0';
 const $app = document.getElementById('app');
 const FAST = /[?&]fast=1/.test(location.search) ? 0.08 : 1; // 점검용: 시간 줄이기
 
@@ -480,6 +480,56 @@ async function listModels(key) {
   if (!r.ok) { const t = await r.text(); throw new Error(r.status === 400 || r.status === 403 ? '키가 맞지 않아요 (' + r.status + ')' : 'HTTP ' + r.status + ' ' + t.slice(0, 120)); }
   const j = await r.json();
   return (j.models || []).filter(m => (m.supportedGenerationMethods || []).includes('generateContent')).map(m => m.name.replace(/^models\//, ''));
+}
+// ---------- 마이크로소프트 Azure 발음 평가 (템플릿 한 문장 채점, 1~2초) ----------
+function azureOn() { return !!(S.azureKey && S.azureRegion); }
+async function azurePron(text, wavBlob, timeoutMs) {
+  const region = String(S.azureRegion || '').trim().toLowerCase().replace(/\s+/g, '');
+  const cfg = { ReferenceText: text, GradingSystem: 'HundredMark', Granularity: 'Word', Dimension: 'Comprehensive', EnableMiscue: true, EnableProsodyAssessment: true };
+  const b64 = btoa(unescape(encodeURIComponent(JSON.stringify(cfg))));
+  const ac = new AbortController(); const tm = setTimeout(() => ac.abort(), timeoutMs || 12000);
+  let r;
+  try {
+    r = await fetch('https://' + region + '.stt.speech.microsoft.com/speech/recognition/conversation/cognitiveservices/v1?language=en-US&format=detailed', {
+      method: 'POST', signal: ac.signal,
+      headers: { 'Ocp-Apim-Subscription-Key': String(S.azureKey).trim(), 'Content-Type': 'audio/wav; codecs=audio/pcm; samplerate=16000', 'Accept': 'application/json', 'Pronunciation-Assessment': b64 },
+      body: wavBlob });
+  } catch (e) { throw new Error(e.name === 'AbortError' ? '애저 응답이 늦어요' : '애저에 연결하지 못했어요(지역 이름 확인)'); } finally { clearTimeout(tm); }
+  if (r.status === 401 || r.status === 403) throw new Error('애저 키가 맞지 않아요(키·지역 확인)');
+  if (r.status === 429) throw new Error('애저 무료 사용량을 다 썼어요');
+  if (!r.ok) throw new Error('애저 오류 ' + r.status);
+  return r.json();
+}
+// 애저 결과 → 앱 채점 모양 {pronunciation, intonation, fluency, match, words, stress_ko, feedback_ko}
+function azureToGrade(j) {
+  if (!j || j.RecognitionStatus !== 'Success' || !j.NBest || !j.NBest.length) {
+    const st = j && j.RecognitionStatus;
+    throw new Error(st === 'InitialSilenceTimeout' || st === 'NoMatch' ? '목소리가 안 들렸어요. 폰을 입에 가까이 하고 다시 녹음해 주세요' : '채점하지 못했어요(' + (st || '응답 없음') + ')');
+  }
+  const nb = j.NBest[0], pa = nb.PronunciationAssessment || nb;
+  const s3 = v => (typeof v === 'number' && isFinite(v)) ? Math.max(0, Math.min(3, Math.round(v / 100 * 3 * 2) / 2)) : null;
+  const acc = pa.AccuracyScore, flu = pa.FluencyScore, comp = pa.CompletenessScore, pros = pa.ProsodyScore, pron = pa.PronScore;
+  const TIP = { Mispronunciation: '발음이 성우와 달라요 — 누르면 이 단어만 들려줘요', Omission: '빠뜨렸어요', Insertion: '문장에 없는 말이에요', UnexpectedBreak: '여기서 끊지 말고 이어서', MissingBreak: '여기서 살짝 쉬어 주세요', Monotone: '억양이 평평해요 — 힘을 줘 보세요' };
+  let mono = false;
+  const bad = [];
+  (nb.Words || []).forEach(w => {
+    const wa = w.PronunciationAssessment || w; const et = wa.ErrorType || 'None';
+    const errs = Array.isArray(et) ? et : [et];
+    const fb = w.Feedback || wa.Feedback; // 운율 오류는 Feedback.Prosody 안에 있을 수 있음
+    const pe = fb && fb.Prosody && (fb.Prosody.Break || {}).ErrorTypes; const ie = fb && fb.Prosody && (fb.Prosody.Intonation || {}).ErrorTypes;
+    const all = errs.concat(pe || [], ie || []).filter(x => x && x !== 'None');
+    if (all.includes('Monotone')) mono = true;
+    const lowAcc = typeof wa.AccuracyScore === 'number' && wa.AccuracyScore < 60;
+    const main = all.find(x => x !== 'Insertion' && x !== 'Monotone') || (lowAcc ? 'Mispronunciation' : null);
+    if (main) bad.push({ w: w.Word, ok: false, tip_ko: TIP[main] || '다시 연습해 보세요' });
+  });
+  const tone = typeof pros === 'number' ? pros : flu;
+  const stress_ko = mono ? '문장이 평평하게 들려요. 핵심 단어에 힘을 주고 문장 끝을 내려 보세요.'
+    : (typeof tone === 'number' && tone < 70) ? '강세·리듬이 성우와 조금 달라요. 성우를 한 번 더 듣고 리듬을 따라 해 보세요.' : '억양과 리듬이 자연스러워요.';
+  const total = typeof pron === 'number' ? pron : acc;
+  const feedback_ko = total >= 85 ? '아주 좋아요! 원어민에 가까워요.' + (bad.length ? ' 빨간 단어만 한 번 더 해 볼까요?' : '')
+    : total >= 70 ? '잘했어요. 빨간 단어만 다시 연습하면 더 좋아져요.' : '천천히 또박또박 다시 해 볼까요? 성우를 먼저 듣고 따라 해 보세요.';
+  return { pronunciation: s3(acc), intonation: s3(tone), fluency: s3(flu), match: typeof comp === 'number' ? Math.round(comp) : null, words: bad, bad, stress_ko, feedback_ko, transcript: nb.Display || j.DisplayText || '', engine: 'azure', total: typeof total === 'number' ? Math.round(total) : null };
 }
 // 오늘 무료 한도를 다 쓴 모델 목록(하루 지나면 초기화)
 const deadModels = { get set() { const d = store.get('dead_models', null); return d && d.day === todayKey() ? new Set(d.list) : new Set(); },
@@ -2028,6 +2078,14 @@ function viewSettings() {
   const noiseCb = h('input', { type: 'checkbox', checked: S.noise, style: 'width:auto' });
   const pretestCb = h('input', { type: 'checkbox', checked: S.pretest !== false, style: 'width:auto' });
   const skipDirCb = h('input', { type: 'checkbox', checked: !!S.skipDirections, style: 'width:auto' });
+  const azKey = h('input', { type: 'password', value: S.azureKey || '', placeholder: '애저 Speech 키 1', autocomplete: 'off' });
+  const azReg = h('input', { value: S.azureRegion || '', placeholder: '지역 (예: koreacentral)', autocomplete: 'off' });
+  const azMsg = h('div', { class: 'muted small' }, azureOn() ? '✅ 템플릿 발음 채점은 마이크로소프트 애저로 해요(1~2초).' : '넣으면 템플릿 발음·억양 채점이 1~2초로 빨라져요. 비워 두면 제미나이로 채점해요.');
+  const azTest = h('button', { class: 'btn sm ghost', onclick: async () => {
+    S.azureKey = azKey.value.trim(); S.azureRegion = azReg.value.trim(); azMsg.textContent = '확인 중…';
+    try { const sil = await (await fetch(wavURL(new Int16Array(9600), 16000))).blob(); const j = await azurePron('Hello.', sil, 10000); azMsg.textContent = '✅ 연결됐어요 (' + (j.RecognitionStatus || 'OK') + ') — 저장을 눌러 주세요'; }
+    catch (e) { azMsg.textContent = '❌ ' + e.message; }
+  } }, '애저 연결 확인');
   const vmode = h('select', null, [['auto', '성우 목소리 (사람처럼 억양 있는 녹음, 추천)'], ['device', '폰 기본 목소리']].map(([v, l]) => h('option', { value: v, selected: (S.voiceMode || 'auto') === v }, l)));
   const aiVoiceCb = h('input', { type: 'checkbox', checked: S.aiVoice !== false, style: 'width:auto' });
   const vinfo = h('div', { class: 'muted small' }, '성우 목소리 확인 중…');
@@ -2043,6 +2101,9 @@ function viewSettings() {
       keyMsg,
       h('label', null, '채점 모델 (보통은 auto)'), model),
     h('div', { class: 'card' },
+      h('h3', null, '🎯 발음 채점 (마이크로소프트 애저)'),
+      h('label', null, '애저 Speech 키'), azKey,
+      h('label', null, '지역'), azReg, h('div', { class: 'row', style: 'margin-top:8px' }, azTest), azMsg,
       h('h3', null, '🎧 시험 설정'),
       h('label', null, '읽어 주는 목소리'), vmode, vinfo,
       h('label', { class: 'row', style: 'font-weight:600' }, aiVoiceCb, ' 모범 답안은 AI 목소리로 읽기 (제미나이 · 하루 무료 횟수가 적어서 넘으면 폰 목소리로 바뀌어요)'),
@@ -2055,6 +2116,7 @@ function viewSettings() {
       h('button', { class: 'btn sm ghost', style: 'margin-top:8px', onclick: () => { snd.unlock(); speak('This is a sample question. How often do you go to a coffee shop?'); } }, '🔊 목소리 들어보기')),
     h('button', { class: 'btn', onclick: () => {
       S.apiKey = key.value.trim(); S.model = model.value.trim() || 'auto'; S.ttsRate = parseFloat(rate.value); S.showInfoQ = showQ.checked; S.keepMic = keepMic.checked; S.noise = noiseCb.checked;
+      S.azureKey = azKey.value.trim(); S.azureRegion = azReg.value.trim();
       S.pretest = pretestCb.checked; S.skipDirections = skipDirCb.checked; S.voiceMode = vmode.value; S.aiVoice = aiVoiceCb.checked; store.del('aivoice_off');
       saveSettings(); store.del('model_cache'); toast('저장했어요'); go('#home');
     } }, '저장'),
