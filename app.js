@@ -639,7 +639,7 @@ function saveRun(run) {
   while (hs.length > 60) { const old = hs.pop(); idb.delPrefix(old.id + ':'); }
   store.set('history', hs);
 }
-function itemByKey(key) { for (const t of TESTS) { const it = t.items.find(i => i.key === key); if (it) return it; } return null; }
+function itemByKey(key) { for (const t of TESTS) { const it = t.items.find(i => i.key === key); if (it) return it; } return (typeof practiceItemByKey === 'function' ? practiceItemByKey(key) : null); }
 function runItems(r) { return r.keys.map(itemByKey).filter(Boolean); }
 
 /* ---------- 화면: 처음 설정 ---------- */
@@ -1475,8 +1475,7 @@ function viewResult(id) {
     }
     wrap.append(tabBar, tabBox);
     const retry = h('button', { class: 'btn sm ghost', onclick: () => {
-      const t = TESTS.find(x => x.id === it.testId);
-      const gi = it.group && t ? t.items.filter(x => x.group === it.group) : [it];
+      const gi = (typeof groupItemsOf === 'function' ? groupItemsOf(it) : [it]);
       const cmp = {}; gi.forEach(x => { const rr = r.results[x.key]; if (rr) cmp[x.key] = rr.score; });
       startRun('practice', '다시 답하기 · ' + it.n + '번' + (gi.length > 1 ? ' 묶음' : ''), gi, cmp);
     } }, '↺ 다시 답하기');
@@ -1538,7 +1537,7 @@ function qCard(r, it) {
     if (res.improved_answer) wrap.appendChild(h('div', null, h('div', { class: 'row between' }, h('div', { class: 'sec-t' }, '🪄 내 답 다듬은 버전'), h('div', { class: 'row', style: 'gap:6px' }, speakBtn(res.improved_answer), h('button', { class: 'btn sm ghost', onclick: () => addMyLine(res.improved_answer, it.n + '번 다듬은 답') }, '📌'))), h('div', { class: 'box en' }, res.improved_answer), shadowWidget(res.improved_answer)));
     if (res.model_answer) { const ma = res.model_answer.replace(/\//g, ',').replace(/\s+,/g, ','); wrap.appendChild(h('div', null, h('div', { class: 'row between' }, h('div', { class: 'sec-t' }, '⭐ 모범 답안'), h('div', { class: 'row', style: 'gap:6px' }, speakBtn(ma), h('button', { class: 'btn sm ghost', onclick: () => addMyLine(ma, it.n + '번 모범 답안') }, '📌'))), h('div', { class: 'box en' }, res.model_answer), shadowWidget(ma))); }
   }
-  const groupItems = it.group ? TESTS.find(t => t.id === it.testId).items.filter(x => x.group === it.group) : [it];
+  const groupItems = (typeof groupItemsOf === 'function' ? groupItemsOf(it) : [it]);
   const retry = h('button', { class: 'btn sm ghost', onclick: () => {
     const cmp = {}; groupItems.forEach(x => { const rr = r.results[x.key]; if (rr) cmp[x.key] = rr.score; });
     startRun('practice', '다시 답하기 · ' + it.n + '번' + (groupItems.length > 1 ? ' 묶음' : ''), groupItems, cmp);
@@ -1595,7 +1594,7 @@ function viewNotes() {
     critRows.length ? h('div', { class: 'card' }, h('h3', null, '📊 항목별 평균 (3점 만점)'), critRows.map(([k, v]) => h('div', { class: 'pb', style: 'margin:8px 0' }, h('div', { class: 'row between small' }, h('span', null, CRIT_KO[k] || k), h('b', null, v.toFixed(1))), h('div', { class: 'bar' }, h('i', { style: `width:${Math.round(v / 3 * 100)}%` }))))) : null,
     weakQs.length ? h('div', { class: 'card' }, h('h3', null, '🔁 다시 풀 문항 (점수 낮은 것)'), h('div', { class: 'list' }, weakQs.slice(0, 15).map(({ r, it, res }) => h('div', { class: 'item' },
       h('div', { class: 'grow' }, h('div', { style: 'font-weight:700' }, it.n + '번 · ' + PART_INFO[it.part].name.split('· ')[1]), h('div', { class: 'muted small' }, r.title + ' · ' + res.score + '/' + maxOf(it))),
-      h('button', { class: 'btn sm ghost', onclick: () => startRun('practice', '오답 다시 풀기', it.group ? TESTS.find(t => t.id === it.testId).items.filter(x => x.group === it.group) : [it]) }, '다시'))))) : null,
+      h('button', { class: 'btn sm ghost', onclick: () => startRun('practice', '오답 다시 풀기', typeof groupItemsOf === 'function' ? groupItemsOf(it) : [it]) }, '다시'))))) : null,
     corrections.length ? h('div', { class: 'card' }, h('h3', null, '✏️ 표현 노트'), corrections.slice(0, 40).map(c => h('div', { class: 'corr en' }, h('s', null, c.original || ''), ' → ', h('b', null, c.better || ''), ' ', h('button', { class: 'btn sm ghost', style: 'padding:2px 8px', onclick: () => speak(c.better) }, '🔊'), c.why_ko ? h('div', { class: 'muted small' }, c.why_ko) : null))) : null
   );
 }

@@ -574,15 +574,101 @@ function buildTest(raw, idx) {
 
 const TESTS = RAW_TESTS.map(buildTest);
 
+// 실전문제 전용 묶음 (practice-data.js의 PRACTICE_DATA가 있으면 그것을 쓰고, 없으면 모의고사에서 가져옴)
+let _practiceAllCache = null;
+function pad2no(n) { return String(n).padStart(2, '0'); }
+function buildPracticeSetsAll() {
+  if (_practiceAllCache) return _practiceAllCache;
+  const out = { 1: [], 2: [], 3: [], 4: [], 5: [] };
+  const hasPD = (typeof PRACTICE_DATA !== 'undefined' && PRACTICE_DATA);
+  if (hasPD) {
+    const read = Array.isArray(PRACTICE_DATA.read) ? PRACTICE_DATA.read : [];
+    read.forEach((text, i) => {
+      const no = pad2no(i + 1);
+      const it = { n: 1, type: 'read', prep: 45, ans: 45, text: text, part: 1, testId: 'P', key: 'P1-' + no };
+      out[1].push({ label: '실전문제 · 파트1 SET ' + no, items: [it] });
+    });
+    const respond = Array.isArray(PRACTICE_DATA.respond) ? PRACTICE_DATA.respond : [];
+    respond.forEach((rs, i) => {
+      const no = pad2no(i + 1), g = 'P3-' + no;
+      const items = rs.qs.map((q, j) => ({
+        n: j + 5, type: 'respond', prep: 3, ans: j === 2 ? 30 : 15,
+        scenario: rs.scenario, question: q, part: 3, testId: 'P', key: g + '-Q' + (j + 5), group: g
+      }));
+      out[3].push({ label: '실전문제 · 파트3 SET ' + no, items: items });
+    });
+    const info = Array.isArray(PRACTICE_DATA.info) ? PRACTICE_DATA.info : [];
+    info.forEach((inf, i) => {
+      const no = pad2no(i + 1), g = 'P4-' + no;
+      const items = inf.qs.map((q, j) => ({
+        n: j + 8, type: 'info', prep: 3, ans: j === 2 ? 30 : 15, readTime: 45,
+        info: inf, question: q, repeat: j === 2, part: 4, testId: 'P', key: g + '-Q' + (j + 8), group: g
+      }));
+      out[4].push({ label: '실전문제 · 파트4 SET ' + no, items: items });
+    });
+    const opinion = Array.isArray(PRACTICE_DATA.opinion) ? PRACTICE_DATA.opinion : [];
+    opinion.forEach((q, i) => {
+      const no = pad2no(i + 1);
+      const it = { n: 11, type: 'opinion', prep: 45, ans: 60, question: q, part: 5, testId: 'P', key: 'P5-' + no };
+      out[5].push({ label: '실전문제 · 파트5 SET ' + no, items: [it] });
+    });
+    // 파트 2는 새 사진이 없으니 모의고사 사진을 p30부터 거꾸로 씀
+    const imgs = [];
+    TESTS.forEach(t => t.items.forEach(it => { if (it.type === 'picture' && it.img && imgs.indexOf(it.img) < 0) imgs.push(it.img); }));
+    imgs.sort((a, b) => {
+      const na = Number((/(\d+)/.exec(a) || [0, 0])[1]);
+      const nb = Number((/(\d+)/.exec(b) || [0, 0])[1]);
+      return nb - na;
+    });
+    imgs.forEach((img, i) => {
+      const no = pad2no(i + 1);
+      const it = { n: 3, type: 'picture', prep: 45, ans: 30, img: img, part: 2, testId: 'P', key: 'P2-' + no };
+      out[2].push({ label: '실전문제 · 파트2 SET ' + no, items: [it] });
+    });
+  } else {
+    [1, 2, 3, 4, 5].forEach(part => {
+      TESTS.forEach(t => {
+        const its = t.items.filter(it => it.part === part);
+        if (part === 1 || part === 2) its.forEach(it => out[part].push({ label: t.title + ' · ' + it.n + '번', items: [it] }));
+        else out[part].push({ label: t.title + ' · ' + PART_INFO[part].qs, items: its });
+      });
+    });
+  }
+  _practiceAllCache = out;
+  return out;
+}
+
 // 파트별 연습용 묶음 (파트 3·4는 3문항 한 세트)
 function practiceSets(part) {
-  const out = [];
-  TESTS.forEach(t => {
-    const its = t.items.filter(it => it.part === part);
-    if (part === 1 || part === 2) its.forEach(it => out.push({ label: t.title + ' · ' + it.n + '번', items: [it] }));
-    else out.push({ label: t.title + ' · ' + PART_INFO[part].qs, items: its });
-  });
-  return out;
+  const all = buildPracticeSetsAll();
+  return all[Number(part)] || [];
+}
+
+// 실전문제 문항을 key로 찾기 (app.js itemByKey·그룹 찾기용)
+let _practiceItemMap = null;
+function practiceItemByKey(key) {
+  if (!_practiceItemMap) {
+    _practiceItemMap = {};
+    const all = buildPracticeSetsAll();
+    [1, 2, 3, 4, 5].forEach(p => all[p].forEach(s => s.items.forEach(it => { _practiceItemMap[it.key] = it; })));
+  }
+  return _practiceItemMap[key] || null;
+}
+function groupItemsOf(it) {
+  if (!it || !it.group) return [it];
+  const all = buildPracticeSetsAll();
+  for (const p of [1, 2, 3, 4, 5]) {
+    for (const s of all[p]) {
+      const g = s.items.filter(x => x.group === it.group);
+      if (g.length) return g;
+    }
+  }
+  const t = TESTS.find(x => x.id === it.testId);
+  if (t) {
+    const g = t.items.filter(x => x.group === it.group);
+    if (g.length) return g;
+  }
+  return [it];
 }
 
 // 미니테스트: 파트마다 1문항씩 (5문항, 약 6분)
