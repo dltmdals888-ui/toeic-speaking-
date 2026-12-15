@@ -6,7 +6,7 @@
 'use strict';
 
 const APP_NAME = '말문';
-const VERSION = '1.0.0';
+const VERSION = '1.1.0';
 const $app = document.getElementById('app');
 const FAST = /[?&]fast=1/.test(location.search) ? 0.08 : 1; // 점검용: 시간 줄이기
 
@@ -200,12 +200,16 @@ async function toWav16k(blob) {
   const C = window.AudioContext || window.webkitAudioContext;
   const ctx = snd.ctx || new C();
   const decoded = await new Promise((res, rej) => { const p = ctx.decodeAudioData(buf.slice(0), res, rej); if (p && p.then) p.then(res, rej); });
-  const rate = 16000; const len = Math.max(1, Math.ceil(decoded.duration * rate));
-  const OC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
-  const oc = new OC(1, len, rate);
-  const src = oc.createBufferSource(); src.buffer = decoded; src.connect(oc.destination); src.start(0);
-  const rendered = await new Promise((res, rej) => { oc.oncomplete = e => res(e.renderedBuffer); const p = oc.startRendering(); if (p && p.then) p.then(res, rej); });
-  const data = rendered.getChannelData(0);
+  // 모노로 합치고 16kHz로 직접 줄이기 (OfflineAudioContext를 안 써서 아이폰에서 안전)
+  const rate = 16000; const srcRate = decoded.sampleRate; const chs = decoded.numberOfChannels;
+  const n0 = decoded.length; const mono = new Float32Array(n0);
+  for (let c = 0; c < chs; c++) { const d = decoded.getChannelData(c); for (let i = 0; i < n0; i++) mono[i] += d[i] / chs; }
+  const ratio = srcRate / rate; const len = Math.max(1, Math.floor(n0 / ratio));
+  const data = new Float32Array(len);
+  for (let i = 0; i < len; i++) { // 구간 평균으로 줄이기(간단한 저역 통과)
+    const a = Math.floor(i * ratio), b = Math.min(n0, Math.floor((i + 1) * ratio)); let sm = 0, k = 0;
+    for (let j = a; j < b; j++) { sm += mono[j]; k++; } data[i] = k ? sm / k : mono[Math.min(a, n0 - 1)];
+  }
   let sum = 0; for (let i = 0; i < data.length; i += 4) sum += data[i] * data[i];
   const rms = Math.sqrt(sum / Math.max(1, data.length / 4));
   const out = new DataView(new ArrayBuffer(44 + data.length * 2));
@@ -254,7 +258,9 @@ function parseJSON(t) {
 async function gemini(parts, opts = {}) {
   if (!S.apiKey) throw new Error('NO_KEY');
   let model = await resolveModel();
-  const body = { contents: [{ role: 'user', parts }], generationConfig: { temperature: 0.2, responseMimeType: opts.json === false ? 'text/plain' : 'application/json' } };
+  let thinking = store.get('no_thinking_cfg', false) ? null : { thinkingLevel: 'low' }; // 생각 토큰 줄여 비용 절약
+  const mkBody = () => ({ contents: [{ role: 'user', parts }], generationConfig: Object.assign({ temperature: 0.2, responseMimeType: opts.json === false ? 'text/plain' : 'application/json' }, thinking ? { thinkingConfig: thinking } : {}) });
+  let body = mkBody();
   let triedRefresh = false;
   for (let attempt = 0; attempt < 5; attempt++) {
     let r;
@@ -271,6 +277,7 @@ async function gemini(parts, opts = {}) {
     if (r.status === 404 || r.status === 400) {
       const t = await r.text();
       if (/API key not valid|API_KEY_INVALID|PERMISSION_DENIED/i.test(t)) throw new Error('키가 맞지 않아요. 설정에서 키를 확인해 주세요');
+      if (thinking && /thinking/i.test(t)) { thinking = null; store.set('no_thinking_cfg', true); body = mkBody(); continue; }
       if (triedRefresh || S.model !== 'auto') throw new Error('요청 오류 ' + r.status + ': ' + t.slice(0, 160));
       if (/model|not found|not supported/i.test(t)) { triedRefresh = true; store.del('model_cache'); model = await resolveModel(true); continue; }
       throw new Error('요청 오류 ' + r.status + ': ' + t.slice(0, 160));
@@ -385,7 +392,7 @@ async function scoreItem(run, it) {
 function history() { return store.get('history', []); }
 function saveRun(run) {
   const hs = history().filter(r => r.id !== run.id);
-  const slim = { id: run.id, mode: run.mode, title: run.title, at: run.at, keys: run.items.map(it => it.key), results: run.results || {}, total: run.total || null, level: run.level || null, status: run.status };
+  const slim = { id: run.id, mode: run.mode, title: run.title, at: run.at, keys: run.items.map(it => it.key), results: run.results || {}, total: run.total || null, level: run.level || null, status: run.status, compare: run.compare || null };
   hs.unshift(slim);
   while (hs.length > 60) { const old = hs.pop(); idb.delPrefix(old.id + ':'); }
   store.set('history', hs);
@@ -524,9 +531,9 @@ async function keepAwake(on) {
   } catch (e) {}
 }
 
-function startRun(mode, title, items) {
+function startRun(mode, title, items, compare) {
   snd.unlock();
-  RUN = { id: 'R' + Date.now(), mode, title, items: items.slice(), at: Date.now(), results: {}, recorded: {}, stop: false, skip: false };
+  RUN = { id: 'R' + Date.now(), mode, title, items: items.slice(), at: Date.now(), results: {}, recorded: {}, stop: false, skip: false, compare: compare || null };
   location.hash = '#run';
   runLoop(RUN).catch(e => { console.error(e); toast('오류: ' + e.message, 5000); });
 }
@@ -592,6 +599,7 @@ async function statusLine(text) {
 }
 
 async function recordAnswer(run, it) {
+  stopSpeak();
   if (!S.keepMic) { try { await rec.ensure(); } catch (e) { toast('마이크를 쓸 수 없어요: ' + (e.message || e.name), 5000); } }
   await snd.beep(880, 0.35);
   let started = false;
@@ -615,6 +623,10 @@ async function partIntro(run, part) {
 }
 
 async function runLoop(run) {
+  try { await runLoopInner(run); }
+  catch (e) { console.error(e); toast('진행 중 오류가 났어요: ' + (e.message || e), 5000); try { rec.release(); stopSpeak(); keepAwake(false); } catch (x) {} if (RUN === run) { RUN = null; go('#home'); } }
+}
+async function runLoopInner(run) {
   await keepAwake(true);
   if (S.keepMic) { try { await rec.ensure(); } catch (e) { toast('마이크를 쓸 수 없어요. 설정에서 마이크를 허용해 주세요.', 6000); } }
   let lastPart = 0; let lastGroup = null;
@@ -684,8 +696,7 @@ function saveRunResults(runRec) {
   const items = runItems(runRec);
   const allScored = items.every(it => runRec.results[it.key]);
   if (runRec.mode !== 'practice' && items.length >= 5 && allScored) {
-    if (items.length === 11) { runRec.total = scaledScore(runRec.results, items); runRec.level = levelOf(runRec.total); }
-    else { runRec.total = scaledScore(runRec.results, items); runRec.level = levelOf(runRec.total); }
+    runRec.total = scaledScore(runRec.results, items); runRec.level = levelOf(runRec.total);
   }
   runRec.status = allScored ? 'scored' : 'recorded';
   const hs = history(); const i = hs.findIndex(r => r.id === runRec.id);
@@ -754,7 +765,9 @@ function qCard(r, it) {
   } }, res ? '다시 채점' : '채점하기');
   wrap.appendChild(h('div', { class: 'row between' },
     h('div', { style: 'font-weight:800' }, it.n + '번 · ' + PART_INFO[it.part].name.split('· ')[1]),
-    res ? h('span', { class: 'pill ' + scoreColor(res.score, maxOf(it)) }, res.score + ' / ' + maxOf(it)) : h('span', { class: 'pill warn' }, '미채점')));
+    h('div', { class: 'row', style: 'gap:6px' },
+      res && r.compare && typeof r.compare[it.key] === 'number' ? h('span', { class: 'pill ' + (res.score > r.compare[it.key] ? 'ok' : res.score < r.compare[it.key] ? 'bad' : 'navy') }, '이전 ' + r.compare[it.key] + ' → ' + res.score) : null,
+      res ? h('span', { class: 'pill ' + scoreColor(res.score, maxOf(it)) }, res.score + ' / ' + maxOf(it)) : h('span', { class: 'pill warn' }, '미채점'))));
   const det = h('details', null, h('summary', { class: 'muted small', style: 'margin:6px 0' }, '문제 보기'), itemContent(it, true));
   wrap.appendChild(det);
   if (res) {
@@ -772,7 +785,12 @@ function qCard(r, it) {
     if (res.improved_answer) wrap.appendChild(h('div', null, h('div', { class: 'row between' }, h('div', { class: 'sec-t' }, '🪄 내 답 다듬은 버전'), speakBtn(res.improved_answer)), h('div', { class: 'box en' }, res.improved_answer)));
     if (res.model_answer) wrap.appendChild(h('div', null, h('div', { class: 'row between' }, h('div', { class: 'sec-t' }, '⭐ 모범 답안'), speakBtn(res.model_answer.replace(/\//g, ','))), h('div', { class: 'box en' }, res.model_answer)));
   }
-  wrap.appendChild(h('div', { class: 'row', style: 'margin-top:10px;flex-wrap:wrap' }, play, rescore));
+  const groupItems = it.group ? TESTS.find(t => t.id === it.testId).items.filter(x => x.group === it.group) : [it];
+  const retry = h('button', { class: 'btn sm ghost', onclick: () => {
+    const cmp = {}; groupItems.forEach(x => { const rr = r.results[x.key]; if (rr) cmp[x.key] = rr.score; });
+    startRun('practice', '다시 답하기 · ' + it.n + '번' + (groupItems.length > 1 ? ' 묶음' : ''), groupItems, cmp);
+  } }, '↺ 다시 답하기');
+  wrap.appendChild(h('div', { class: 'row', style: 'margin-top:10px;flex-wrap:wrap' }, play, rescore, retry));
   return wrap;
 }
 
@@ -922,7 +940,7 @@ function route() {
   }
 }
 window.addEventListener('hashchange', route);
-document.addEventListener('visibilitychange', () => { if (document.hidden && RUN) toast('앱을 나가면 녹음이 멈출 수 있어요'); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden && RUN) toast('시험 중엔 앱을 나가지 마세요 — 녹음이 끊길 수 있어요', 3500); });
 route();
 
 if ('serviceWorker' in navigator) { window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); }); }
