@@ -6,7 +6,7 @@
 'use strict';
 
 const APP_NAME = '말문';
-const VERSION = '3.0.0';
+const VERSION = '3.1.0';
 const $app = document.getElementById('app');
 const FAST = /[?&]fast=1/.test(location.search) ? 0.08 : 1; // 점검용: 시간 줄이기
 
@@ -16,7 +16,7 @@ const store = {
   set(k, v) { try { localStorage.setItem('mm_' + k, JSON.stringify(v)); return true; } catch (e) { toast('저장 공간이 부족해요'); return false; } },
   del(k) { try { localStorage.removeItem('mm_' + k); } catch (e) {} }
 };
-const DEFAULTS = { name: '', apiKey: '', model: 'auto', examDate: '', target: 'IH', ttsRate: 0.95, showInfoQ: false, keepMic: false, noise: false, onboarded: false, pretest: true, skipDirections: false };
+const DEFAULTS = { name: '', apiKey: '', model: 'auto', examDate: '', target: 'IH', ttsRate: 0.95, showInfoQ: false, keepMic: false, noise: false, onboarded: false, pretest: true, skipDirections: false, voiceMode: 'auto', aiVoice: true };
 let S = Object.assign({}, DEFAULTS, store.get('settings', {}));
 function saveSettings() { store.set('settings', S); }
 
@@ -178,7 +178,7 @@ const snd = {
     audioMode('playback');
     try {
       if (!this.ctx) { const C = window.AudioContext || window.webkitAudioContext; if (C) this.ctx = new C(); }
-      if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+      if (this.ctx && this.ctx.state !== 'running') this.ctx.resume();
     } catch (e) {}
     try { if ('speechSynthesis' in window) { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); } } catch (e) {}
   },
@@ -199,25 +199,118 @@ const snd = {
   }
 };
 
+/* ---------- 목소리: ① 미리 녹음한 성우 음성(audio/) ② 제미나이 AI 음성(그때그때 생기는 글) ③ 기기 음성 ---------- */
+function vnorm(t) { return String(t || '').trim().replace(/\s+/g, ' '); }
+function vkey(t) { // tools/tts_build.js 와 똑같아야 함
+  t = vnorm(t); let a = 2166136261, b = 5381;
+  for (let i = 0; i < t.length; i++) { const c = t.charCodeAt(i); a = Math.imul(a ^ c, 16777619) >>> 0; b = (Math.imul(b, 33) + c) >>> 0; }
+  return ('0000000' + a.toString(16)).slice(-8) + ('0000000' + b.toString(16)).slice(-8);
+}
+function audioCtx() {
+  if (!snd.ctx) { try { const C = window.AudioContext || window.webkitAudioContext; if (C) snd.ctx = new C(); } catch (e) {} }
+  if (snd.ctx && snd.ctx.state !== 'running') { try { snd.ctx.resume(); } catch (e) {} }
+  return snd.ctx;
+}
+function decodeAB(ab) {
+  const c = audioCtx(); if (!c) return Promise.reject(new Error('소리 장치 없음'));
+  return new Promise((res, rej) => { try { const p = c.decodeAudioData(ab, res, rej); if (p && p.then) p.then(res, rej); } catch (e) { rej(e); } });
+}
+const voice = {
+  idx: null, idxP: null, bufs: new Map(), cur: null, token: 0,
+  loadIndex() {
+    if (!this.idxP) this.idxP = fetch('audio/index.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : { keys: [] })
+      .then(j => { this.idx = new Set(j.keys || []); return this.idx; }).catch(() => { this.idxP = null; this.idx = this.idx || new Set(); return this.idx; });
+    return this.idxP;
+  },
+  has(t) { return !!(this.idx && this.idx.has(vkey(t))); },
+  remember(k, p) { this.bufs.set(k, p); p.catch(() => this.bufs.delete(k)); if (this.bufs.size > 80) this.bufs.delete(this.bufs.keys().next().value); return p; },
+  recorded(t) {
+    const k = vkey(t); if (this.bufs.has(k)) return this.bufs.get(k);
+    return this.remember(k, fetch('audio/' + k + '.mp3').then(r => { if (!r.ok) throw new Error('녹음 없음'); return r.arrayBuffer(); }).then(decodeAB));
+  },
+  prefetch(texts) { this.loadIndex().then(() => (texts || []).forEach(t => { if (t && this.has(t)) this.recorded(t).catch(() => {}); })); },
+  play(buf, rate) {
+    const c = audioCtx(); if (!c) return Promise.reject(new Error('소리 장치 없음'));
+    return new Promise(res => {
+      const src = c.createBufferSource(); src.buffer = buf;
+      const r = rate || S.ttsRate || 0.95; src.playbackRate.value = r < 0.9 ? 0.88 : r > 1 ? 1.05 : 1;
+      const g = c.createGain(); g.gain.value = 1; src.connect(g); g.connect(c.destination);
+      let done = false; const fin = () => { if (done) return; done = true; clearTimeout(tm); if (this.cur && this.cur.src === src) this.cur = null; res(); };
+      src.onended = fin; const tm = setTimeout(fin, (buf.duration / src.playbackRate.value) * 1000 + 1500);
+      this.cur = { src, fin };
+      try { src.start(0); } catch (e) { fin(); }
+    });
+  },
+  stop() { const c = this.cur; this.cur = null; if (c) { try { c.src.stop(); } catch (e) {} c.fin(); } }
+};
+// 제미나이 AI 음성 (모범 답안·다듬은 답처럼 그때그때 생기는 글). 무료 한도가 작아서 실패하면 그날은 기기 음성으로.
+const aiVoice = {
+  model: null,
+  off() { return S.aiVoice === false || !S.apiKey || store.get('aivoice_off') === todayKey(); },
+  async pickModel() {
+    if (this.model) return this.model;
+    let pick = 'gemini-2.5-flash-preview-tts';
+    try {
+      const ms = (await listModels(S.apiKey)).filter(n => /tts/.test(n));
+      const flash = ms.filter(n => /flash/.test(n) && !/lite/.test(n)).sort((a, b) => verNum(b) - verNum(a));
+      pick = flash[0] || ms.filter(n => /flash/.test(n))[0] || ms[0] || pick;
+    } catch (e) {}
+    return (this.model = pick);
+  },
+  async get(t) {
+    const k = 'tts:' + vkey(t);
+    if (voice.bufs.has(k)) return voice.bufs.get(k);
+    return voice.remember(k, (async () => {
+      let pcm = null; try { pcm = await idb.get(k); } catch (e) {}
+      if (!pcm) {
+        const model = await this.pickModel();
+        const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 30000);
+        let r;
+        try {
+          r = await fetch(API + '/models/' + model + ':generateContent', { method: 'POST', signal: ctl.signal,
+            headers: { 'content-type': 'application/json', 'x-goog-api-key': S.apiKey },
+            body: JSON.stringify({ contents: [{ parts: [{ text: 'Read this aloud like a friendly TOEIC Speaking test taker giving a model answer, in natural American English with clear intonation and a calm, moderate pace:\n' + t }] }],
+              generationConfig: { responseModalities: ['AUDIO'], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: 'Kore' } } } } }) });
+        } finally { clearTimeout(tm); }
+        if (!r.ok) { if (r.status === 429 || r.status === 403 || r.status === 404) { store.set('aivoice_off', todayKey()); if (r.status === 429) toast('오늘 AI 목소리 무료 한도를 다 썼어요. 내일까지는 폰 목소리로 읽어요', 5000); } throw new Error('AI 목소리 ' + r.status); }
+        const j = await r.json();
+        const part = (((j.candidates || [])[0] || {}).content || {}).parts || [];
+        const inl = (part.find(x => x.inlineData || x.inline_data) || {}); const d = inl.inlineData || inl.inline_data;
+        if (!d || !d.data) throw new Error('AI 목소리 없음');
+        const rate = parseInt((/rate=(\d+)/.exec(d.mimeType || d.mime_type || '') || [])[1] || '24000', 10);
+        const bin = atob(d.data); const u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+        pcm = { rate, data: u8.buffer };
+        try { await idb.put(k, pcm); } catch (e) {}
+      }
+      const c = audioCtx(); const dv = new DataView(pcm.data); const n = Math.floor(pcm.data.byteLength / 2);
+      const buf = c.createBuffer(1, n, pcm.rate); const ch = buf.getChannelData(0);
+      for (let i = 0; i < n; i++) ch[i] = dv.getInt16(i * 2, true) / 32768;
+      return buf;
+    })());
+  }
+};
 let voiceCache = null;
 function pickVoice() {
   if (!('speechSynthesis' in window)) return null;
-  const vs = speechSynthesis.getVoices(); if (!vs.length) return null;
+  const vs = speechSynthesis.getVoices().filter(v => (v.lang || '').toLowerCase().replace('_', '-').startsWith('en')); if (!vs.length) return null;
   if (voiceCache && vs.includes(voiceCache)) return voiceCache;
-  const pref = ['Samantha', 'Allison', 'Ava', 'Karen', 'Daniel', 'Google US English', 'Microsoft Aria', 'Microsoft Jenny'];
-  for (const p of pref) { const v = vs.find(v => v.name.includes(p) && v.lang && v.lang.startsWith('en')); if (v) return (voiceCache = v); }
-  return (voiceCache = vs.find(v => v.lang === 'en-US') || vs.find(v => (v.lang || '').startsWith('en')) || null);
+  const good = ['Ava', 'Zoe', 'Evan', 'Nathan', 'Samantha', 'Allison', 'Susan', 'Tom', 'Serena', 'Daniel', 'Karen', 'Google US English', 'Microsoft Aria', 'Microsoft Jenny'];
+  const score = v => { const n = (v.name + ' ' + (v.voiceURI || '')).toLowerCase(); let s = 0;
+    if (/premium|프리미엄/.test(n)) s += 50; if (/enhanced|향상/.test(n)) s += 40; if (/siri/.test(n)) s += 20;
+    const gi = good.findIndex(g => n.includes(g.toLowerCase())); if (gi >= 0) s += 20 - gi;
+    if (/en-us/i.test(v.lang.replace('_', '-'))) s += 5; if (/compact|eloquence|grandma|grandpa|bad news|bells|boing|bubbles|cellos|jester|organ|superstar|trinoids|whisper|wobble|zarvox|albert|fred|junior|ralph|kathy|bahh/.test(n)) s -= 60; return s; };
+  return (voiceCache = vs.slice().sort((a, b) => score(b) - score(a))[0] || null);
 }
 if ('speechSynthesis' in window) { try { speechSynthesis.onvoiceschanged = () => { voiceCache = null; }; } catch (e) {} }
 let speakWarned = false;
-function speak(text, rate) {
+function deviceSpeak(text, rate) {
   return new Promise(res => {
     if (!('speechSynthesis' in window) || !text) return res();
     audioMode('playback');
     try { if (speechSynthesis.speaking || speechSynthesis.pending) speechSynthesis.cancel(); } catch (e) {}
     const u = new SpeechSynthesisUtterance(text);
-    const v = pickVoice(); if (v) u.voice = v;
-    u.lang = 'en-US'; u.rate = rate || S.ttsRate || 0.95; u.volume = 1;
+    const v = pickVoice(); if (v) { u.voice = v; u.lang = v.lang; } else u.lang = 'en-US';
+    u.rate = rate || S.ttsRate || 0.95; u.volume = 1;
     let done = false, started = false; const fin = () => { if (!done) { done = true; clearTimeout(tm); clearTimeout(chk); res(); } };
     u.onstart = () => { started = true; };
     u.onend = fin; u.onerror = fin;
@@ -227,7 +320,25 @@ function speak(text, rate) {
     try { speechSynthesis.speak(u); try { speechSynthesis.resume(); } catch (e) {} } catch (e) { fin(); }
   });
 }
-function stopSpeak() { try { speechSynthesis.cancel(); } catch (e) {} }
+// 영어 읽기. 녹음된 성우 음성이 있으면 그걸, 없으면 AI 음성, 그것도 안 되면 기기 음성.
+function speak(text, rate, opts) {
+  text = vnorm(text); if (!text) return Promise.resolve();
+  stopSpeak(); const my = ++voice.token; audioMode('playback');
+  const still = () => my === voice.token;
+  const fallback = () => still() ? deviceSpeak(text, rate) : null;
+  if (S.voiceMode === 'device') return deviceSpeak(text, rate);
+  if (voice.has(text)) {
+    audioCtx();
+    return voice.recorded(text).then(b => still() ? voice.play(b, rate) : null).catch(fallback);
+  }
+  if (opts && opts.ai && !aiVoice.off() && /[a-z]{2}/i.test(text) && text.length > 12) {
+    audioCtx();
+    const slow = setTimeout(() => { if (still() && !voice.cur) toast('🎙️ AI 목소리를 만드는 중이에요…', 2500); }, 1500);
+    return aiVoice.get(text).then(b => { clearTimeout(slow); return still() ? voice.play(b, rate) : null; }).catch(() => { clearTimeout(slow); return fallback(); });
+  }
+  return deviceSpeak(text, rate);
+}
+function stopSpeak() { voice.token++; voice.stop(); try { speechSynthesis.cancel(); } catch (e) {} }
 
 /* ---------- 시험장 소음 (웅성거림 비슷한 낮은 잡음) ---------- */
 const noise = {
@@ -730,8 +841,14 @@ async function keepAwake(on) {
 let PENDING_RUN = null;
 let micCheckBusy = false;
 
+function runTexts(items) {
+  const out = []; const parts = new Set();
+  items.forEach(it => { if (!parts.has(it.part)) { parts.add(it.part); if (!S.skipDirections && DIRECTIONS[it.part]) out.push(DIRECTIONS[it.part].en); }
+    if (it.scenario) out.push(it.scenario); if (it.info && it.info.intro) out.push(it.info.intro); if (it.question) out.push(it.question); });
+  return out;
+}
 function startRun(mode, title, items, compare) {
-  snd.unlock();
+  snd.unlock(); voice.prefetch(runTexts(items));
   const pending = { mode, title, items: items.slice(), compare: compare || null };
   if (S.pretest !== false && store.get('pretest_day') !== todayKey()) {
     showPretest(pending);
@@ -1249,7 +1366,7 @@ function viewResult(id) {
         trackI.style.width = Math.round(p * 100) + '%';
         timeLbl.textContent = Math.min(el, expected).toFixed(1) + '초 / ' + expected.toFixed(1) + '초';
       }, 100);
-      await speak(speakText);
+      await speak(speakText, undefined, { ai: true });
       clearInterval(timerId);
       trackI.style.width = '100%';
       timeLbl.textContent = expected.toFixed(1) + '초 / ' + expected.toFixed(1) + '초';
@@ -1359,7 +1476,7 @@ function viewResult(id) {
   drawDetail();
 }
 
-function speakBtn(text, label) { return h('button', { class: 'btn sm ghost', onclick: () => speak(text) }, label || '🔊 듣기'); }
+function speakBtn(text, label) { return h('button', { class: 'btn sm ghost', onclick: () => speak(text, undefined, { ai: true }) }, label || '🔊 듣기'); }
 
 function qCard(r, it) {
   const res = r.results[it.key];
@@ -1587,6 +1704,10 @@ function viewSettings() {
   const noiseCb = h('input', { type: 'checkbox', checked: S.noise, style: 'width:auto' });
   const pretestCb = h('input', { type: 'checkbox', checked: S.pretest !== false, style: 'width:auto' });
   const skipDirCb = h('input', { type: 'checkbox', checked: !!S.skipDirections, style: 'width:auto' });
+  const vmode = h('select', null, [['auto', '성우 목소리 (사람처럼 억양 있는 녹음, 추천)'], ['device', '폰 기본 목소리']].map(([v, l]) => h('option', { value: v, selected: (S.voiceMode || 'auto') === v }, l)));
+  const aiVoiceCb = h('input', { type: 'checkbox', checked: S.aiVoice !== false, style: 'width:auto' });
+  const vinfo = h('div', { class: 'muted small' }, '성우 목소리 확인 중…');
+  voice.loadIndex().then(ix => { vinfo.textContent = ix && ix.size ? '✅ 시험 문제·템플릿 문장 ' + ix.size + '개가 성우 목소리로 준비돼 있어요.' : '성우 목소리를 아직 받지 못했어요 (잠시 뒤 다시 열어 보세요).'; });
   mount(topbar('설정'),
     h('div', { class: 'card' },
       h('h3', null, '🤖 AI 채점 키 (Google Gemini)'),
@@ -1599,6 +1720,8 @@ function viewSettings() {
       h('label', null, '채점 모델 (보통은 auto)'), model),
     h('div', { class: 'card' },
       h('h3', null, '🎧 시험 설정'),
+      h('label', null, '읽어 주는 목소리'), vmode, vinfo,
+      h('label', { class: 'row', style: 'font-weight:600' }, aiVoiceCb, ' 모범 답안은 AI 목소리로 읽기 (제미나이 · 하루 무료 횟수가 적어서 넘으면 폰 목소리로 바뀌어요)'),
       h('label', null, '질문 읽어주는 속도'), rate,
       h('label', { class: 'row', style: 'font-weight:600' }, showQ, ' 8~10번 질문을 글로도 보기 (실제 시험엔 안 보여요)'),
       h('label', { class: 'row', style: 'font-weight:600' }, keepMic, ' 시험 내내 마이크 켜 두기 (마이크 허용 창이 자주 뜰 때만)'),
@@ -1608,7 +1731,7 @@ function viewSettings() {
       h('button', { class: 'btn sm ghost', style: 'margin-top:8px', onclick: () => { snd.unlock(); speak('This is a sample question. How often do you go to a coffee shop?'); } }, '🔊 목소리 들어보기')),
     h('button', { class: 'btn', onclick: () => {
       S.apiKey = key.value.trim(); S.model = model.value.trim() || 'auto'; S.ttsRate = parseFloat(rate.value); S.showInfoQ = showQ.checked; S.keepMic = keepMic.checked; S.noise = noiseCb.checked;
-      S.pretest = pretestCb.checked; S.skipDirections = skipDirCb.checked;
+      S.pretest = pretestCb.checked; S.skipDirections = skipDirCb.checked; S.voiceMode = vmode.value; S.aiVoice = aiVoiceCb.checked; store.del('aivoice_off');
       saveSettings(); store.del('model_cache'); toast('저장했어요'); go('#home');
     } }, '저장'),
     h('div', { class: 'card' },
@@ -1733,6 +1856,6 @@ window.addEventListener('hashchange', route);
 document.addEventListener('touchend', function once() { snd.unlock(); document.removeEventListener('touchend', once); }, { passive: true });
 document.addEventListener('click', function once2() { snd.unlock(); document.removeEventListener('click', once2); });
 document.addEventListener('visibilitychange', () => { if (!document.hidden && RUN) toast('시험 중엔 앱을 나가지 마세요 — 녹음이 끊길 수 있어요', 3500); });
-document.addEventListener('DOMContentLoaded', route); // 모든 스크립트(모듈)를 읽은 뒤 첫 화면
+document.addEventListener('DOMContentLoaded', () => { voice.loadIndex(); route(); }); // 모든 스크립트(모듈)를 읽은 뒤 첫 화면
 
 if ('serviceWorker' in navigator) { window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); }); }

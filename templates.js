@@ -60,7 +60,9 @@ function tplCurrentPart() {
   return (p >= 1 && p <= 5) ? p : 1;
 }
 function tplFindSet(id) {
-  return allTemplateSets().find(s => s.id === id) || null;
+  const found = allTemplateSets().find(s => s.id === id) || null;
+  if (found && typeof voice !== 'undefined') voice.prefetch((found.lines || []).map(l => l.en));
+  return found;
 }
 function tplCustomSets() {
   const c = store.get('custom_tpl', []);
