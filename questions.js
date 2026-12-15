@@ -1,4 +1,5 @@
-// 말문 — 토익스피킹 연습 문제 (모두 새로 쓴 연습용 문제. 실제 시험·다른 앱 문제 아님)
+// 말문 — 토익스피킹 연습 문제 15회 (모두 새로 쓴 연습용 문제. 실제 시험·다른 앱 문제 아님)
+// 1~5회 클로드, 6~15회 딥시크 초안 → 클로드 검수·수정
 // type: read(1~2) · picture(3~4) · respond(5~7) · info(8~10) · opinion(11)
 // prep/ans = 준비·답변 시간(초)
 
@@ -191,6 +192,364 @@ const RAW_TESTS = [
       ]
     },
     opinion: "Do you agree or disagree with the following statement? Children should learn to use computers at an early age. Use specific reasons and examples to support your opinion."
+  },
+  // ---- 6~10회: 딥시크가 쓰고 클로드가 검수·수정 (12/16) ----
+  {
+    title: '실전 모의고사 6',
+    read: [
+      "This is an announcement for all employees of Larkfield Logistics. Tomorrow's budget meeting has been moved from the Birch Room to Cedar Hall, so please arrive by nine forty-five. Please bring your expense reports, a laptop, and your updated project timelines. Coffee and light snacks will be served at the entrance. Thank you.",
+      "Attention shoppers! Delmar Office Supply now offers same-day delivery for orders placed before noon. Our downtown branch on Harbor Street also holds free printing workshops every Saturday, covering business cards, flyers, and labels. Sign up online or ask any team member at the service counter."
+    ],
+    pictures: ['img/p24.jpg', 'img/p12.jpg'],
+    respond: {
+      scenario: "Imagine that a business consulting firm is doing research on workplace meetings. You have agreed to participate in a telephone interview about meetings at work.",
+      qs: [
+        "How often do you attend meetings, and who usually organizes them?",
+        "What kind of meetings do you find most useful?",
+        "Do you think routine meetings should be held in person or by video call? Why?"
+      ]
+    },
+    info: {
+      title: 'Larkfield Logistics — Quarterly Budget Meeting',
+      notes: ['Location: Cedar Hall, 2nd floor', 'Free for all employees'],
+      head: ['Time', 'Session', 'Speaker'],
+      rows: [
+        ['9:45 a.m.', 'Registration and coffee', 'Dana Reyes'],
+        ['10:00 a.m.', 'Department budget review', 'Lena Park'],
+        ['10:45 a.m.', 'Project timeline update', 'Marcus Bell'],
+        ['11:15 a.m.', 'Vendor cost report — CANCELED', '—'],
+        ['11:45 a.m.', 'Q&A and next steps', 'Dana Reyes'],
+        ['12:15 p.m.', 'Lunch (moved to the Cedar Hall patio)', '']
+      ],
+      intro: "Hi, I'm attending tomorrow's budget meeting, but I lost the schedule. Can I ask you a few questions?",
+      qs: [
+        "What time does the project timeline update start, and who is giving the department budget review?",
+        "The vendor cost report is at eleven fifteen, right?",
+        "Could you tell me what happens after eleven forty-five?"
+      ]
+    },
+    opinion: "Some companies let employees choose their own working hours, while others set fixed hours for everyone. Which do you think works better for a team? Use specific reasons and examples to support your opinion."
+  },
+  {
+    title: '실전 모의고사 7',
+    read: [
+      "Welcome to Northbrook Fitness Club. Our renovated gym on Pine Avenue now opens at five thirty a.m. on weekdays, and the new swimming pool is free for members on Tuesdays and Thursdays. Please remember to bring a towel, your membership card, and indoor shoes. Personal training can be booked at the front desk.",
+      "Here is a traffic update. Due to road work on Mill Road, buses fourteen, twenty-two, and thirty-one are running ten minutes late this morning. Riders heading to the stadium should take the express shuttle from Central Station instead. Normal service is expected to return by one p.m."
+    ],
+    pictures: ['img/p15.jpg', 'img/p13.jpg'],
+    respond: {
+      scenario: "Imagine that a city health office is doing research on exercise habits. You have agreed to participate in a telephone interview about how you stay active.",
+      qs: [
+        "How often do you exercise, and where do you usually work out?",
+        "What kind of exercise do you enjoy the most?",
+        "If a new gym opened near your home, what would make you want to join it? Why?"
+      ]
+    },
+    info: {
+      title: 'Northbrook Fitness Club — Saturday Class Schedule',
+      notes: ['Studio B (unless noted)', '$8 per class for members'],
+      head: ['Time', 'Class', 'Instructor'],
+      rows: [
+        ['6:00 a.m.', 'Morning Stretch', 'Nina Cole'],
+        ['7:00 a.m.', 'Cycling Basics', 'Sam Ortiz'],
+        ['9:00 a.m.', 'Strength Training (moved to Studio A)', 'Ray Turner'],
+        ['5:30 p.m.', 'Yoga Flow', 'Nina Cole'],
+        ['6:30 p.m.', 'Pilates Core — CANCELED', '—'],
+        ['7:30 p.m.', 'Evening Cardio', 'Sam Ortiz']
+      ],
+      intro: "Hi, I'm thinking about taking some classes at your club this Saturday. Could you help me with the schedule?",
+      qs: [
+        "What time does Cycling Basics start, and who teaches Yoga Flow?",
+        "I'd like to take the Pilates class at six thirty. That's still on, right?",
+        "I can only come in the morning. Which classes can I take before ten a.m.?"
+      ]
+    },
+    opinion: "Some people prefer exercising at a large gym with many machines, while others prefer working out at home. Which do you prefer, and why? Use specific reasons and examples to support your opinion."
+  },
+  {
+    title: '실전 모의고사 8',
+    read: [
+      "Thank you for calling Harbor Home Goods. Orders placed before two p.m. are shipped the same day, and delivery is free on purchases over sixty dollars. Our online store also offers gift wrapping, a thirty-day return policy, and a monthly coupon for members. To check an order, please press one.",
+      "Attention customers. Riverside Mall will hold a weekend sale from Friday to Sunday. Discounts of up to forty percent apply to clothing, kitchen items, and bedding. Please note that the electronics section on the second floor will be closed for renovation until next Monday."
+    ],
+    pictures: ['img/p20.jpg', 'img/p22.jpg'],
+    respond: {
+      scenario: "Imagine that a retail research company is doing a study on online shopping. You have agreed to participate in a telephone interview about ordering products online.",
+      qs: [
+        "How often do you shop online, and what do you usually buy?",
+        "What is the most important thing when you choose an online store?",
+        "Do you prefer to buy clothes online or in a store? Why?"
+      ]
+    },
+    info: {
+      title: 'Harbor Home Goods — Friday Order Pickup Times',
+      notes: ['Pickup counter, first floor', 'No charge for pickup'],
+      head: ['Time', 'Order Type', 'Staff'],
+      rows: [
+        ['10:00 a.m.', 'Home decor pickup', 'Ellie Grant'],
+        ['11:00 a.m.', 'Kitchenware pickup', 'Owen Shaw'],
+        ['2:00 p.m.', 'Bedding pickup (moved from 1:00 p.m.)', 'Ellie Grant'],
+        ['3:00 p.m.', 'Gift order pickup — CANCELED', '—'],
+        ['4:00 p.m.', 'Returns and exchanges', 'Owen Shaw']
+      ],
+      intro: "Hello, I ordered a few things from your online store, and I'd like to pick them up on Friday. Can I ask some questions?",
+      qs: [
+        "When can I pick up home decor orders, and where is the pickup counter?",
+        "My bedding order is ready at one p.m., right?",
+        "I can only come in the afternoon. What can I do at the store after two p.m.?"
+      ]
+    },
+    opinion: "Some shoppers choose the cheapest product even if delivery takes longer, while others pay more for fast delivery. Which do you prefer, and why? Use specific reasons and examples to support your opinion."
+  },
+  {
+    title: '실전 모의고사 9',
+    read: [
+      "Good morning, students. This is a reminder from the Clearview Language Center about our online writing course, which begins next Monday. Live classes meet on Tuesdays and Thursdays from seven to eight thirty p.m., and every session is recorded. Please complete the placement test, upload a short introduction, and check your email for the class link.",
+      "Attention, library visitors. The second-floor study rooms are open until midnight during exam week. Group rooms can be reserved online for up to three hours a day. Please make phone calls in the lobby, and return borrowed chargers to the front desk."
+    ],
+    pictures: ['img/p25.jpg', 'img/p26.jpg'],
+    respond: {
+      scenario: "Imagine that an education research group is doing a study on online courses. You have agreed to participate in a telephone interview about online learning.",
+      qs: [
+        "Have you ever taken an online course? What subject was it?",
+        "What do you like most about online classes?",
+        "Do you think online courses are as effective as classes in a classroom? Why or why not?"
+      ]
+    },
+    info: {
+      title: 'Clearview Language Center — Online Writing Course (Week 1)',
+      notes: ['Platform: Clearview student portal', 'Fee: $45 per month'],
+      head: ['Day & Time', 'Session', 'Instructor'],
+      rows: [
+        ['Mon 7:00 p.m.', 'Orientation and course tour', 'Ms. Halden'],
+        ['Tue 7:00 p.m.', 'Paragraph Structure', 'Ms. Halden'],
+        ['Thu 7:00 p.m.', 'Grammar Clinic', 'Mr. Ito'],
+        ['Sat 10:00 a.m.', 'Peer Review Workshop (moved from Friday)', 'Mr. Ito'],
+        ['Sun 5:00 p.m.', 'Essay Feedback Session — CANCELED', '—']
+      ],
+      intro: "Hi, I just signed up for the online writing course. Could you tell me about the schedule for the first week?",
+      qs: [
+        "How much does the course cost, and what time is the orientation?",
+        "There's an essay feedback session on Sunday at five, right?",
+        "Can you tell me about the sessions taught by Mr. Ito?"
+      ]
+    },
+    opinion: "Some students prefer to study one subject at a time until they master it, while others prefer to study several subjects each day. Which do you think is better, and why? Use specific reasons and examples to support your opinion."
+  },
+  {
+    title: '실전 모의고사 10',
+    read: [
+      "Attention, commuters. Starting next month, the Green Line will run every eight minutes during the morning rush hour. The city has also added two new express stops, Oakfield and West Pier, and a discounted monthly pass for students and seniors. For route maps, visit the transit office or download the city transit app.",
+      "This is a message from the Metro Transit customer service desk. The downtown shuttle will not operate on Saturday because of a street festival. Buses five and twelve will replace the shuttle, and extra staff will be at Central Station to help passengers plan their trips."
+    ],
+    pictures: ['img/p16.jpg', 'img/p17.jpg'],
+    respond: {
+      scenario: "Imagine that a transportation research institute is doing a study on commuting. You have agreed to participate in a telephone interview about your daily commute.",
+      qs: [
+        "How do you usually get to work or school, and how long does it take?",
+        "What is the biggest problem with your commute?",
+        "Do you think cities should spend more money on public transportation or on roads for cars? Why?"
+      ]
+    },
+    info: {
+      title: 'Green Line Express — Weekday Morning Trains',
+      notes: ['Central Station, Platform 3 (unless noted)', '$2.50 per ride'],
+      head: ['Time', 'Route', 'Train'],
+      rows: [
+        ['7:00 a.m.', 'Central → Oakfield', 'G-102'],
+        ['7:20 a.m.', 'Central → West Pier', 'G-104'],
+        ['7:40 a.m.', 'Central → Oakfield (Platform 5)', 'G-106'],
+        ['8:00 a.m.', 'Central → Harbor Park', 'G-108'],
+        ['8:20 a.m.', 'Central → West Pier — CANCELED', 'G-110'],
+        ['8:40 a.m.', 'Central → Oakfield', 'G-112']
+      ],
+      intro: "Hi, I'm going to take the Green Line tomorrow morning. Can I ask you some questions about the trains?",
+      qs: [
+        "How much is one ride, and which platform do the trains leave from?",
+        "I'm planning to take the eight twenty train to West Pier. Is that OK?",
+        "I need to go to Oakfield. Which trains can I take, and when do they leave?"
+      ]
+    },
+    opinion: "Some people listen to music or podcasts while commuting, while others prefer to read or rest. Which is a better way to spend commuting time? Use specific reasons and examples to support your opinion."
+  },
+  {
+    title: '실전 모의고사 11',
+    read: [
+      "Good evening, shoppers. Harborview Market's annual Harvest Festival is this Saturday from ten a.m. to six p.m. in the main parking lot. We will have fresh bread, local honey, apple cider, and grilled corn from three family farms. Chef Lena Marchetti will give a cooking demonstration at noon. Please note that the east entrance will be closed all day.",
+      "Attention, passengers on the four fifteen express to Calloway. Because of signal repairs near Millbrook Station, this train will make extra stops at Riverton, Dover Park, and Gable Hill. We expect to arrive about fifteen minutes late. For more information, please speak with a staff member at the ticket counter."
+    ],
+    pictures: ['img/p11.jpg', 'img/p14.jpg'],
+    respond: {
+      scenario: "Imagine that a market research company is doing research about food culture. You have agreed to participate in a telephone interview about eating out.",
+      qs: [
+        "How often do you eat at restaurants in a typical week?",
+        "Who do you usually eat out with, and where do you go?",
+        "Do you think cooking at home is better than eating at restaurants? Why or why not?"
+      ]
+    },
+    info: {
+      title: 'Brookfield Community Kitchen — Saturday Cooking Classes',
+      notes: ['Room 2', '$25 per class (ingredients included)'],
+      head: ['Time', 'Class', 'Instructor'],
+      rows: [
+        ['10:00 a.m.', 'Knife Skills Basics', 'Daniel Okafor'],
+        ['11:30 a.m.', 'Homemade Pasta', 'Lena Marchetti'],
+        ['1:00 p.m.', 'Sourdough Bread', 'Priya Raman'],
+        ['2:30 p.m.', 'Thai Street Food — CANCELED', '—'],
+        ['4:00 p.m.', 'Quick Weeknight Dinners', 'Tom Walsh'],
+        ['5:30 p.m.', 'Chocolate Desserts', 'Hannah Lind']
+      ],
+      intro: "Hi, I'm interested in your cooking classes on Saturday. I'm planning to sign up for two of them.",
+      qs: [
+        "What time does the Homemade Pasta class start, and who teaches it?",
+        "I really want to take the Thai Street Food class at two thirty. Is there still space?",
+        "I'm only free after lunch. Which classes can I take in the afternoon?"
+      ]
+    },
+    opinion: "Some people like to try new restaurants, while others prefer to go back to the same familiar places. Which do you prefer, and why? Use specific reasons and examples to support your opinion."
+  },
+  {
+    title: '실전 모의고사 12',
+    read: [
+      "Welcome to the Northgate Arts Center. Tonight's performance of The Glass Orchard begins at seven thirty in the Grand Hall. Please turn off your mobile phones and cameras during the show. There will be one twenty-minute intermission. Coffee, tea, and light snacks can be purchased in the lobby. Enjoy the show!",
+      "Thank you for calling the Riverside Museum. Our new photography exhibition, Streets of Winter, opens this Friday and runs through March thirtieth. Admission is free for members and twelve dollars for other visitors. Guided tours are offered at eleven a.m. and three p.m. every day. The east wing is closed on Mondays."
+    ],
+    pictures: ['img/p18.jpg', 'img/p19.jpg'],
+    respond: {
+      scenario: "Imagine that a city cultural office is doing research about leisure activities. You have agreed to participate in a telephone interview about concerts and exhibitions.",
+      qs: [
+        "How often do you go to concerts or exhibitions?",
+        "Who do you usually go to cultural events with?",
+        "Do you think free cultural events are better than paid ones? Why or why not?"
+      ]
+    },
+    info: {
+      title: 'Lakeside Summer Concert Series',
+      notes: ['Lakeside Park Amphitheater · 7:00 p.m.', 'Tickets: $15, children under 12 free'],
+      head: ['Date', 'Performance', 'Artist'],
+      rows: [
+        ['June 7', 'Jazz Night', 'The Ellison Quartet'],
+        ['June 14', 'Classical Strings', 'Sofia Bergman'],
+        ['June 21', 'Folk Evening', 'Cedar & Pine'],
+        ['July 5', 'Rock Retro (moved from June 28)', 'The Holloways'],
+        ['July 12', 'Piano Recital', 'Kenji Morita']
+      ],
+      intro: "Hello, I'm calling about the Lakeside Summer Concert Series. I want to take my family to a few shows.",
+      qs: [
+        "When is the Folk Evening, and how much are the tickets?",
+        "The Rock Retro concert is on June twenty-eighth, isn't it?",
+        "We're only free in June. Which concerts can we see in June?"
+      ]
+    },
+    opinion: "Some people prefer spending their free time outdoors, while others prefer indoor activities such as museums and movies. Which do you prefer, and why? Use specific reasons and examples to support your opinion."
+  },
+  {
+    title: '실전 모의고사 13',
+    read: [
+      "Hello, this is Pinecrest Movers. Your moving date is confirmed for Saturday, April twelfth. Our team will arrive between eight and eight thirty in the morning. Please pack fragile items in boxes marked fragile, and keep your valuables with you. If you need extra boxes, tape, or bubble wrap, please call us by Wednesday.",
+      "Attention, residents of Maple Court Apartments. The water will be shut off on Tuesday from nine a.m. to three p.m. for pipe repairs. Please store enough water for drinking and cooking. The laundry room will also be closed during this time. We apologize for the inconvenience."
+    ],
+    pictures: ['img/p21.jpg', 'img/p23.jpg'],
+    respond: {
+      scenario: "Imagine that a housing magazine is doing research in your area. You have agreed to participate in a telephone interview about where you live.",
+      qs: [
+        "How long have you lived in your current home?",
+        "What do you like most about your neighborhood?",
+        "Would you rather live in a small apartment in the city or a large house in the suburbs? Why?"
+      ]
+    },
+    info: {
+      title: 'Moving Day Schedule — Saturday, April 12',
+      notes: ['Moving company: Pinecrest Movers'],
+      head: ['Time', 'Task', 'Person in Charge'],
+      rows: [
+        ['7:00 a.m.', 'Pack fragile kitchen items', 'Nora'],
+        ['8:30 a.m.', 'Load boxes into the truck', 'Pinecrest team'],
+        ['10:00 a.m.', 'Disconnect internet and gas', 'Sam'],
+        ['11:30 a.m.', 'Clean the old apartment', 'Nora and Sam'],
+        ['2:30 p.m.', 'Unload at the new house (moved from 1:00 p.m.)', 'Pinecrest team'],
+        ['4:00 p.m.', 'Return keys to the landlord', 'Sam']
+      ],
+      intro: "Hi, I'm helping Nora and Sam move on Saturday, but I don't have the schedule. Can you help me?",
+      qs: [
+        "What time will the boxes be loaded into the truck, and who is cleaning the old apartment?",
+        "The boxes will be unloaded at the new house at one p.m., right?",
+        "Could you tell me about all the tasks Sam is doing that day?"
+      ]
+    },
+    opinion: "Some people like to decorate their homes with many personal items, while others prefer a simple and clean look. Which do you prefer, and why? Use specific reasons and examples to support your opinion."
+  },
+  {
+    title: '실전 모의고사 14',
+    read: [
+      "Good morning, students. This is Principal Alvarez. Our school is starting a new recycling program next Monday. Blue bins are for paper, green bins are for plastic bottles, and gray bins are for food waste. Please rinse bottles before you put them in the green bins. Thank you for helping keep our school clean.",
+      "This is a message from the City Recycling Center. Because of the holiday, the center will be closed on Sunday and Monday. Curbside collection will be one day later all week. Glass, batteries, and old electronics must be brought to the center in person. For more information, please visit the city website."
+    ],
+    pictures: ['img/p27.jpg', 'img/p30.jpg'],
+    respond: {
+      scenario: "Imagine that an environmental group is doing research about recycling. You have agreed to participate in a telephone interview about recycling at home.",
+      qs: [
+        "How often do you take out the recycling at your home?",
+        "What kinds of items do you recycle most often?",
+        "Do you think schools should teach students about protecting the environment? Why or why not?"
+      ]
+    },
+    info: {
+      title: 'Riverton Recycling — Weekly Collection Guide',
+      notes: ['Recycling Center: 44 Canal Road', 'Center hours: 8 a.m. – 5 p.m.'],
+      head: ['Day', 'Material', 'How'],
+      rows: [
+        ['Monday', 'Paper and cardboard', 'Curbside pickup'],
+        ['Tuesday', 'Plastic bottles', 'Curbside pickup (rinse first)'],
+        ['Wednesday', 'Food waste', 'Curbside pickup (green bins only)'],
+        ['Thursday', 'Glass jars', 'Drop off at the center only'],
+        ['Friday', 'Metal cans', 'Curbside pickup'],
+        ['Saturday', 'Old electronics', 'Drop off at the center, 10 a.m. – 2 p.m.']
+      ],
+      intro: "Hi, I just moved to Riverton, and I have some questions about recycling.",
+      qs: [
+        "Where is the recycling center, and what are its hours?",
+        "So glass jars are picked up at the curb on Thursday, right?",
+        "Which items do I have to bring to the recycling center myself?"
+      ]
+    },
+    opinion: "Some people think individual actions like recycling make a big difference, while others think only governments and large companies can protect the environment. Which do you agree with, and why? Use specific reasons and examples to support your opinion."
+  },
+  {
+    title: '실전 모의고사 15',
+    read: [
+      "Thank you for calling TechPoint Electronics. Our summer sale ends this Sunday. Smart watches are twenty percent off, and wireless headphones are buy one, get one half price. The first fifty customers will receive a free charging cable. Our store on Harbor Avenue is open from nine a.m. to nine p.m. every day.",
+      "Attention, BrightNote users. A new update will be released on Friday. The update adds voice notes, dark mode, and a faster search tool. Your saved notes will not be affected. However, the app will be unavailable from six to eight a.m. on Friday morning, so please save your work before then."
+    ],
+    pictures: ['img/p28.jpg', 'img/p29.jpg'],
+    respond: {
+      scenario: "Imagine that a technology company is doing research in your country. You have agreed to participate in a telephone interview about smart devices.",
+      qs: [
+        "How many hours a day do you use your smartphone?",
+        "Which device do you use most for work or study, and why?",
+        "Do you think people depend too much on their smartphones? Why or why not?"
+      ]
+    },
+    info: {
+      title: 'TechPoint Summer Sale — In-Store Events (Saturday)',
+      notes: ['Harbor Avenue store', 'Sale ends Sunday at 9 p.m.'],
+      head: ['Time', 'Event', 'Staff'],
+      rows: [
+        ['10:00 a.m.', 'Smart watch demo', 'Ryan Choi'],
+        ['11:30 a.m.', 'Headphone test zone', 'Mia Tanaka'],
+        ['1:00 p.m.', 'Laptop setup help', 'Omar Haddad'],
+        ['2:30 p.m.', 'Phone repair workshop — CANCELED', '—'],
+        ['4:00 p.m.', 'Smart home Q&A', 'Elena Petrova'],
+        ['5:30 p.m.', 'Free charging cable giveaway', 'Ryan Choi']
+      ],
+      intro: "Hi, I saw an ad for your summer sale. I'd like to know about the events at the store on Saturday.",
+      qs: [
+        "What time is the smart watch demo, and who runs the headphone test zone?",
+        "I'd like to join the phone repair workshop at two thirty. That's still happening, right?",
+        "Could you tell me about the events led by Ryan Choi?"
+      ]
+    },
+    opinion: "Some people think smart devices make our lives easier, while others think they create more stress and distraction. Which opinion do you agree with, and why? Use specific reasons and examples to support your opinion."
   }
 ];
 
