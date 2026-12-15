@@ -1,4 +1,4 @@
-// 템플릿 데이터 — 말문에서 새로 쓴 연습용 세트 90개 (IM/IH/AL × Part 1~5 × 6세트)
+// 템플릿 데이터 — 말문에서 새로 쓴 연습용 세트 198개 (90개 + 추가 108개; 파트 2는 사진 문제라 18개 그대로)
 // 다른 앱·책의 문장을 옮기지 않았습니다.
 const TEMPLATE_SETS = [
   /* ================= Part 1 · 지문 읽기 ================= */
@@ -1559,5 +1559,1900 @@ const TEMPLATE_SETS = [
       { en: 'affordable', ko: '감당할 수 있는' },
       { en: 'prioritize', ko: '우선순위를 두다' },
       { en: 'outweigh', ko: '~보다 크다, 능가하다' }
+    ] },
+
+  /* ================= 추가 세트 108개 (Part 1·3·4·5 × IM·IH·AL × no 7~15) ================= */
+  { id: "IM-P1-07", level: "IM", part: 1, no: 7, title_ko: "아파트 승강기 점검 안내",
+    question: "아파트 승강기 정기 점검 안내방송",
+    lines: [
+      { en: "Good morning, residents of Harmony Apartments.", ko: "하모니 아파트 주민 여러분, 안녕하세요." },
+      { en: "This Thursday, the elevators in Building A will be checked from nine to eleven in the morning.", ko: "이번 주 목요일 오전 9시부터 11시까지 A동 승강기를 점검합니다." },
+      { en: "During the check, please use the stairs or the elevator in Building B.", ko: "점검 시간에는 계단이나 B동 승강기를 이용해 주세요." },
+      { en: "The elevator will be back to normal after eleven.", ko: "11시가 지나면 승강기가 정상적으로 운행됩니다." },
+      { en: "Thank you for your understanding.", ko: "이해해 주셔서 감사합니다." }
+    ],
+    vocab: [
+      { en: "elevator", ko: "승강기" },
+      { en: "check", ko: "점검하다" },
+      { en: "stairs", ko: "계단" },
+      { en: "normal", ko: "정상적인" },
+      { en: "understanding", ko: "이해, 양해" }
+    ] },
+  { id: "IM-P1-08", level: "IM", part: 1, no: 8, title_ko: "골목 빵집 아침 세일",
+    question: "골목 빵집 아침 빵 할인 광고",
+    lines: [
+      { en: "Good morning, bread lovers!", ko: "빵을 좋아하는 분들, 안녕하세요!" },
+      { en: "Sunny Bakery is having an early morning sale this week.", ko: "써니 베이커리가 이번 주 아침 할인 행사를 합니다." },
+      { en: "Between seven and nine, all bread is twenty percent off.", ko: "7시부터 9시까지 모든 빵을 20퍼센트 할인해요." },
+      { en: "We also give you a free cup of coffee when you buy three breads.", ko: "빵 세 개를 사시면 커피 한 잔을 무료로 드려요." },
+      { en: "Come early, because warm bread sells fast.", ko: "따뜻한 빵은 빨리 팔리니 일찍 와 주세요." },
+      { en: "Sunny Bakery is next to the green park.", ko: "써니 베이커리는 녹지 공원 옆에 있어요." }
+    ],
+    vocab: [
+      { en: "bakery", ko: "빵집" },
+      { en: "early morning", ko: "이른 아침" },
+      { en: "percent off", ko: "퍼센트 할인" },
+      { en: "free", ko: "무료의" },
+      { en: "sell fast", ko: "빨리 팔리다" }
+    ] },
+  { id: "IM-P1-09", level: "IM", part: 1, no: 9, title_ko: "어린이 동화 읽기 모임",
+    question: "동화 읽어 주기 행사 안내방송",
+    lines: [
+      { en: "Hello, families!", ko: "가족 여러분, 안녕하세요!" },
+      { en: "Every Saturday at ten, our community room has a story hour for children.", ko: "매주 토요일 10시에 우리 커뮤니티실에서 아이들을 위한 동화 읽기 시간이 있어요." },
+      { en: "A teacher reads two short stories and shows pictures.", ko: "선생님이 짧은 이야기 두 개를 읽어 주고 그림도 보여 줘요." },
+      { en: "After the stories, children can draw their favorite characters.", ko: "이야기가 끝나면 아이들이 좋아하는 주인공을 그려 볼 수 있어요." },
+      { en: "Parents can wait outside with free tea.", ko: "부모님은 바깥에서 무료 차를 드시며 기다리실 수 있어요." },
+      { en: "Please arrive ten minutes early.", ko: "10분 일찍 도착해 주세요." }
+    ],
+    vocab: [
+      { en: "story hour", ko: "동화 읽기 시간" },
+      { en: "community room", ko: "커뮤니티실, 주민 공간" },
+      { en: "character", ko: "주인공, 등장인물" },
+      { en: "draw", ko: "그리다" },
+      { en: "arrive", ko: "도착하다" }
+    ] },
+  { id: "IM-P1-10", level: "IM", part: 1, no: 10, title_ko: "지하 주차장 청소 안내",
+    question: "아파트 지하 주차장 청소 안내방송",
+    lines: [
+      { en: "Attention, drivers.", ko: "운전하시는 주민 여러분, 안내 말씀 드립니다." },
+      { en: "Our underground parking lot will be cleaned on Tuesday.", ko: "지하 주차장은 화요일에 청소합니다." },
+      { en: "All cars must be moved out by eight in the morning.", ko: "모든 차량은 오전 8시까지 밖으로 이동해 주세요." },
+      { en: "You can park in the outdoor lot behind Building C for free.", ko: "C동 뒤 야외 주차장에 무료로 주차하실 수 있어요." },
+      { en: "The garage opens again at five in the afternoon.", ko: "주차장은 오후 5시에 다시 문을 엽니다." },
+      { en: "We are sorry for the trouble.", ko: "불편을 드려 죄송합니다." }
+    ],
+    vocab: [
+      { en: "underground", ko: "지하의" },
+      { en: "parking lot", ko: "주차장" },
+      { en: "move out", ko: "밖으로 옮기다" },
+      { en: "outdoor", ko: "야외의" },
+      { en: "garage", ko: "차고, 주차장" }
+    ] },
+  { id: "IM-P1-11", level: "IM", part: 1, no: 11, title_ko: "공원 분수대 시설 점검",
+    question: "시민 공원 분수대 점검 안내방송",
+    lines: [
+      { en: "Hello, park visitors.", ko: "공원을 찾아 주신 분들, 안녕하세요." },
+      { en: "The big fountain near the main gate needs repair.", ko: "정문 근처 큰 분수대를 수리해야 합니다." },
+      { en: "It will be turned off from Monday to Wednesday.", ko: "월요일부터 수요일까지 분수대를 끕니다." },
+      { en: "The small fountain by the playground is still open.", ko: "놀이터 옆 작은 분수대는 계속 운영해요." },
+      { en: "We plan to turn it on again next Thursday morning.", ko: "다음 주 목요일 아침에 다시 켤 예정이에요." },
+      { en: "Please watch children near the water.", ko: "물가 근처에서는 아이들을 잘 봐 주세요." }
+    ],
+    vocab: [
+      { en: "fountain", ko: "분수대" },
+      { en: "repair", ko: "수리, 수리하다" },
+      { en: "turn off", ko: "끄다" },
+      { en: "playground", ko: "놀이터" },
+      { en: "watch", ko: "지켜보다, 돌보다" }
+    ] },
+  { id: "IM-P1-12", level: "IM", part: 1, no: 12, title_ko: "휴대폰 수리점 신규 개점",
+    question: "휴대폰 수리점 개점 할인 라디오 광고",
+    lines: [
+      { en: "Has your phone screen cracked?", ko: "휴대폰 화면이 깨지셨나요?" },
+      { en: "Quick Fix Phone Shop is now open on Spring Street.", ko: "퀵픽스 휴대폰 가게가 스프링가에 새로 문을 열었어요." },
+      { en: "This week, screen repairs are ten dollars cheaper.", ko: "이번 주에는 화면 수리비가 10달러 할인돼요." },
+      { en: "We also replace batteries in thirty minutes.", ko: "배터리 교체도 30분 만에 해 드려요." },
+      { en: "Bring your phone before Sunday and get a free case.", ko: "일요일 전에 오시면 케이스를 무료로 드려요." },
+      { en: "Quick Fix is open every day from ten to seven.", ko: "퀵픽스는 매일 10시부터 7시까지 열어요." }
+    ],
+    vocab: [
+      { en: "screen", ko: "화면, 스크린" },
+      { en: "cracked", ko: "금이 간, 깨진" },
+      { en: "repair", ko: "수리" },
+      { en: "replace", ko: "교체하다" },
+      { en: "battery", ko: "배터리" }
+    ] },
+  { id: "IM-P1-13", level: "IM", part: 1, no: 13, title_ko: "주말 어린이 축구 교실",
+    question: "어린이 축구 교실 신청 안내방송",
+    lines: [
+      { en: "Hello, parents.", ko: "학부모님, 안녕하세요." },
+      { en: "The city sports center is starting a soccer class for children.", ko: "시립 체육센터에서 어린이 축구 교실을 시작합니다." },
+      { en: "It is every Sunday at nine in the morning.", ko: "매주 일요일 오전 9시에 열려요." },
+      { en: "The class is for children from six to nine years old.", ko: "6살부터 9살까지 아이들이 참여할 수 있어요." },
+      { en: "The fee is thirty dollars for one month.", ko: "한 달 수강료는 30달러예요." },
+      { en: "Sign up at the front desk before Friday.", ko: "금요일 전까지 안내 데스크에서 신청해 주세요." }
+    ],
+    vocab: [
+      { en: "sports center", ko: "체육센터" },
+      { en: "soccer", ko: "축구" },
+      { en: "fee", ko: "요금, 수강료" },
+      { en: "sign up", ko: "신청하다, 등록하다" },
+      { en: "front desk", ko: "안내 데스크" }
+    ] },
+  { id: "IM-P1-14", level: "IM", part: 1, no: 14, title_ko: "우체국 임시 운영 시간",
+    question: "동네 우체국 임시 운영 시간 안내방송",
+    lines: [
+      { en: "Hello, this is Maple Post Office.", ko: "안녕하세요, 메이플 우체국입니다." },
+      { en: "We are moving to a new building this weekend.", ko: "이번 주말에 새 건물로 이사를 갑니다." },
+      { en: "On Friday, we will close at two in the afternoon.", ko: "금요일에는 오후 2시에 문을 닫아요." },
+      { en: "On Monday, the new office opens at nine.", ko: "월요일에는 새 사무실이 9시에 문을 열어요." },
+      { en: "The new office is across from the police station.", ko: "새 사무실은 경찰서 맞은편에 있어요." },
+      { en: "Mail delivery will work as usual.", ko: "우편 배달은 평소와 같이 이뤄집니다." }
+    ],
+    vocab: [
+      { en: "post office", ko: "우체국" },
+      { en: "move", ko: "이사하다, 옮기다" },
+      { en: "close", ko: "문을 닫다" },
+      { en: "across from", ko: "~맞은편에" },
+      { en: "as usual", ko: "평소와 같이" }
+    ] },
+  { id: "IM-P1-15", level: "IM", part: 1, no: 15, title_ko: "정수기 필터 교체 안내",
+    question: "아파트 정수기 필터 교체 안내방송",
+    lines: [
+      { en: "Good evening, residents.", ko: "주민 여러분, 좋은 저녁입니다." },
+      { en: "Our building will replace water purifier filters next week.", ko: "우리 건물은 다음 주에 정수기 필터를 교체합니다." },
+      { en: "Workers will visit each home on Wednesday from ten to four.", ko: "수리 기사님이 수요일 10시부터 4시까지 각 집을 방문해요." },
+      { en: "Please let them in or leave the old filter by the door.", ko: "문을 열어 주시거나 문 앞에 헌 필터를 놓아 주세요." },
+      { en: "The water will be safe to drink right after the change.", ko: "교체 후에는 바로 마셔도 안전해요." },
+      { en: "Call the office if you have questions.", ko: "궁금한 점은 관리사무소로 전화해 주세요." }
+    ],
+    vocab: [
+      { en: "replace", ko: "교체하다" },
+      { en: "water purifier", ko: "정수기" },
+      { en: "filter", ko: "필터" },
+      { en: "safe", ko: "안전한" },
+      { en: "by the door", ko: "문 앞에" }
+    ] },
+  { id: "IH-P1-07", level: "IH", part: 1, no: 7, title_ko: "도심 목공 공방 안전 안내",
+    question: "도심 목공 공방 이용자 안전 안내방송",
+    lines: [
+      { en: "Good afternoon, everyone, and welcome to the Oak Street Woodshop.", ko: "오크 가 공방을 찾아 주신 여러분, 안녕하세요." },
+      { en: "Before you start working today, please listen to a few important safety rules.", ko: "오늘 작업을 시작하기 전에 중요한 안전 수칙 몇 가지를 꼭 들어 주세요." },
+      { en: "You must wear safety glasses and closed shoes at all times in the work area.", ko: "작업 공간에서는 항상 안전 안경과 발을 가리는 신발을 착용해야 합니다." },
+      { en: "If you are using the large cutting machine, ask a staff member for help first.", ko: "큰 절단기를 사용하실 때는 먼저 직원에게 도움을 요청해 주세요." },
+      { en: "When you finish, clean your table and put all tools back in the blue cabinet.", ko: "작업을 마치면 작업대를 정리하고 모든 공구를 파란 수납장에 돌려놓아 주세요." },
+      { en: "Our staff are happy to answer any questions during your visit.", ko: "방문 중 궁금한 점은 직원들이 친절하게 안내해 드립니다." }
+    ],
+    vocab: [
+      { en: "woodshop", ko: "목공 공방" },
+      { en: "safety glasses", ko: "안전 안경" },
+      { en: "closed shoes", ko: "발을 가리는 신발" },
+      { en: "cutting machine", ko: "절단기" },
+      { en: "cabinet", ko: "수납장" }
+    ] },
+  { id: "IH-P1-08", level: "IH", part: 1, no: 8, title_ko: "겨울 방학 과학 캠프 모집",
+    question: "겨울 방학 과학 캠프 참가자 모집 라디오 광고",
+    lines: [
+      { en: "Are you looking for something fun and educational for your children this winter?", ko: "이번 겨울 방학에 아이들에게 재미있고 교육적인 활동을 찾고 계신가요?" },
+      { en: "The Riverbend Science Museum is now accepting students for its three-day winter science camp.", ko: "리버벤드 과학관에서 3일간 진행하는 겨울 과학 캠프 참가 학생을 모집합니다." },
+      { en: "Children will build small robots, test water samples, and learn how weather is studied.", ko: "아이들은 작은 로봇을 만들고 물 샘플을 시험하며 날씨를 어떻게 연구하는지 배워요." },
+      { en: "The camp runs from December twenty-third to Christmas Eve, from ten to four each day.", ko: "캠프는 12월 23일부터 크리스마스 이브까지 매일 10시부터 4시까지 진행됩니다." },
+      { en: "The cost is sixty dollars, which includes lunch and all materials.", ko: "참가비는 60달러이며 점심과 모든 재료가 포함돼 있어요." },
+      { en: "Please register on our website by Friday, because only thirty seats are available.", ko: "자리가 30개뿐이니 금요일까지 홈페이지에서 꼭 신청해 주세요." }
+    ],
+    vocab: [
+      { en: "educational", ko: "교육적인" },
+      { en: "accept", ko: "받다, 모집하다" },
+      { en: "sample", ko: "표본, 샘플" },
+      { en: "include", ko: "포함하다" },
+      { en: "register", ko: "등록하다, 신청하다" }
+    ] },
+  { id: "IH-P1-09", level: "IH", part: 1, no: 9, title_ko: "시장 주차 요금 변경 안내",
+    question: "중앙 시장 고객 주차 요금 변경 안내방송",
+    lines: [
+      { en: "Attention, shoppers at Central Market.", ko: "중앙 시장을 찾아 주신 고객 여러분, 안내 말씀 드립니다." },
+      { en: "Starting next Monday, our customer parking lot will change its fee policy.", ko: "다음 주 월요일부터 고객 주차장 요금 정책이 바뀝니다." },
+      { en: "The first hour will still be free for anyone who spends ten dollars in the market.", ko: "시장에서 10달러 이상 구매하시면 첫 한 시간은 지금처럼 무료입니다." },
+      { en: "After that, each extra hour will cost two dollars instead of one.", ko: "그 이후 추가 한 시간은 1달러에서 2달러로 오릅니다." },
+      { en: "Please keep your receipt and show it to the parking attendant when you leave.", ko: "영수증을 잘 보관하셨다가 나가실 때 주차 요금원에게 보여 주세요." },
+      { en: "We appreciate your continued support of our local shops.", ko: "우리 지역 상점을 계속 이용해 주셔서 감사합니다." }
+    ],
+    vocab: [
+      { en: "policy", ko: "정책, 규정" },
+      { en: "spend", ko: "쓰다, 지출하다" },
+      { en: "extra", ko: "추가의" },
+      { en: "instead of", ko: "~대신에" },
+      { en: "receipt", ko: "영수증" }
+    ] },
+  { id: "IH-P1-10", level: "IH", part: 1, no: 10, title_ko: "레스토랑 예약 정책 변경",
+    question: "리버 테라스 레스토랑 예약 규정 안내방송",
+    lines: [
+      { en: "Thank you for calling River Terrace Restaurant.", ko: "리버 테라스 레스토랑에 전화해 주셔서 감사합니다." },
+      { en: "We are changing our reservation policy beginning on the first of next month.", ko: "다음 달 1일부터 예약 규정이 변경됩니다." },
+      { en: "Guests who book a table for more than six people must pay a small deposit in advance.", ko: "6명 이상 예약하시는 손님은 소액의 예약금을 미리 내셔야 합니다." },
+      { en: "The deposit will be returned when you arrive and enjoy your meal.", ko: "예약금은 도착하셔서 식사를 즐기시면 돌려드립니다." },
+      { en: "If you need to cancel, please let us know at least twenty-four hours before your visit.", ko: "취소하실 경우 방문 최소 24시간 전까지 알려 주세요." },
+      { en: "We are making this change to serve every guest more smoothly.", ko: "모든 손님을 더 원활하게 모시기 위해 이렇게 변경하게 되었습니다." }
+    ],
+    vocab: [
+      { en: "reservation", ko: "예약" },
+      { en: "policy", ko: "규정, 정책" },
+      { en: "deposit", ko: "보증금, 예약금" },
+      { en: "in advance", ko: "미리" },
+      { en: "cancel", ko: "취소하다" }
+    ] },
+  { id: "IH-P1-11", level: "IH", part: 1, no: 11, title_ko: "병원 진료 예약 앱 안내",
+    question: "그린 클리닉 모바일 예약 서비스 안내방송",
+    lines: [
+      { en: "Hello, and thank you for calling Green Clinic.", ko: "안녕하세요, 그린 클리닉에 전화해 주셔서 감사합니다." },
+      { en: "We have just introduced a mobile app that makes booking a doctor's visit much easier.", ko: "이제 휴대폰 앱으로 진료 예약을 훨씬 쉽게 하실 수 있게 되었습니다." },
+      { en: "With the app, you can choose a doctor, pick a time, and receive reminders by text message.", ko: "앱에서 의사를 고르고 시간을 선택하면 문자로 알림도 받을 수 있어요." },
+      { en: "You can also check your test results and request a repeat prescription in seconds.", ko: "검사 결과를 확인하고 같은 처방전을 다시 요청하는 것도 몇 초면 됩니다." },
+      { en: "Patients who book through the app receive a small discount on their visit fee this month.", ko: "이번 달에 앱으로 예약하시는 분께는 진료비를 조금 할인해 드립니다." },
+      { en: "Please visit our front desk if you have trouble setting up the app.", ko: "앱 설치가 어려우시면 안내 데스크로 와 주세요." }
+    ],
+    vocab: [
+      { en: "introduce", ko: "도입하다, 소개하다" },
+      { en: "book", ko: "예약하다" },
+      { en: "reminder", ko: "알림" },
+      { en: "prescription", ko: "처방전" },
+      { en: "discount", ko: "할인" }
+    ] },
+  { id: "IH-P1-12", level: "IH", part: 1, no: 12, title_ko: "전기차 충전소 이용 안내",
+    question: "시청 주차장 전기차 충전소 이용 안내방송",
+    lines: [
+      { en: "Good morning, drivers using the city hall parking garage.", ko: "시청 주차장을 이용하시는 운전자 여러분, 안녕하세요." },
+      { en: "We have added six new electric car charging stations on the third floor.", ko: "3층에 전기차 충전기를 여섯 대 새로 설치했습니다." },
+      { en: "Charging is free for the first two hours while your car is parked.", ko: "주차하신 후 첫 두 시간 동안은 충전이 무료입니다." },
+      { en: "After two hours, the regular parking fee will apply for every additional hour.", ko: "두 시간이 지나면 추가 시간마다 일반 주차 요금이 부과됩니다." },
+      { en: "When your battery is full, please move your car to a normal parking space.", ko: "배터리가 다 차면 일반 주차 자리로 차를 옮겨 주세요." },
+      { en: "This helps other drivers use the chargers without waiting.", ko: "그래야 다른 운전자들이 기다리지 않고 충전기를 이용할 수 있습니다." }
+    ],
+    vocab: [
+      { en: "charging station", ko: "충전소, 충전기" },
+      { en: "electric car", ko: "전기차" },
+      { en: "additional", ko: "추가의" },
+      { en: "apply", ko: "적용되다" },
+      { en: "move", ko: "옮기다" }
+    ] },
+  { id: "IH-P1-13", level: "IH", part: 1, no: 13, title_ko: "겨울 눈길 운전 주의 방송",
+    question: "지역 교통 방송 겨울 눈길 운전 안내",
+    lines: [
+      { en: "Good morning, and here is an important traffic update for drivers.", ko: "안녕하세요, 운전자 여러분께 중요한 교통 정보를 알려 드립니다." },
+      { en: "Heavy snow fell overnight, and many side streets have not been cleared yet.", ko: "밤사이 많은 눈이 내려 아직 치우지 않은 골목길이 많습니다." },
+      { en: "Please drive slowly and leave twice as much space between your car and the car ahead.", ko: "천천히 운전하시고 앞차와의 거리를 평소의 두 배로 넓혀 주세요." },
+      { en: "Bridges and hills are especially dangerous this morning, so avoid sudden braking.", ko: "오늘 아침에는 다리와 언덕길이 특히 위험하니 급제동을 피하세요." },
+      { en: "Main roads are open, but the number seven bus is delayed by about fifteen minutes.", ko: "대로는 통행할 수 있지만 7번 버스는 15분 정도 늦어지고 있습니다." },
+      { en: "Stay safe and allow extra time for your morning trip.", ko: "안전하게 운전하시고 아침 이동 시간에 여유를 두세요." }
+    ],
+    vocab: [
+      { en: "heavy snow", ko: "많은 눈, 폭설" },
+      { en: "overnight", ko: "밤사이에" },
+      { en: "clear", ko: "치우다, 제거하다" },
+      { en: "sudden braking", ko: "급제동" },
+      { en: "delayed", ko: "지연된" }
+    ] },
+  { id: "IH-P1-14", level: "IH", part: 1, no: 14, title_ko: "가죽 공예 공방 주말 클래스",
+    question: "브라운 스튜디오 가죽 공예 주말 클래스 광고",
+    lines: [
+      { en: "Have you ever wanted to make your own wallet or card holder by hand?", ko: "손으로 직접 지갑이나 카드지갑을 만들어 보고 싶으셨나요?" },
+      { en: "Brown Studio on Willow Road is offering beginner leather craft classes every weekend.", ko: "윌로우 가의 브라운 스튜디오에서 매주 주말 초보자 가죽 공예 수업을 진행합니다." },
+      { en: "In each two-hour class, you will cut, sew, and finish a small leather item.", ko: "두 시간 수업에서 가죽을 자르고 바느질하며 작은 제품을 완성하게 됩니다." },
+      { en: "All tools and materials are provided, so you only need to bring yourself.", ko: "공구와 재료는 모두 준비되어 있으니 편한 마음으로 오시면 됩니다." },
+      { en: "Saturday classes start at two, while Sunday classes start at eleven in the morning.", ko: "토요일 수업은 오후 2시, 일요일 수업은 오전 11시에 시작해요." },
+      { en: "Book your seat on our website, because each class is limited to eight people.", ko: "한 수업에 8명만 받으니 홈페이지에서 미리 자리를 예약해 주세요." }
+    ],
+    vocab: [
+      { en: "leather craft", ko: "가죽 공예" },
+      { en: "beginner", ko: "초보자" },
+      { en: "sew", ko: "바느질하다, 꿰매다" },
+      { en: "material", ko: "재료" },
+      { en: "limited to", ko: "~로 제한된" }
+    ] },
+  { id: "IH-P1-15", level: "IH", part: 1, no: 15, title_ko: "지역 농장 체험 프로그램",
+    question: "힐사이드 농장 가을 체험 프로그램 안내방송",
+    lines: [
+      { en: "Hello, everyone, and welcome to Hillside Farm.", ko: "여러분 안녕하세요, 힐사이드 농장에 오신 것을 환영합니다." },
+      { en: "On weekends this fall, we are offering a family program where visitors pick apples and make jam.", ko: "이번 가을 주말마다 방문객이 사과를 따고 잼을 만드는 가족 체험 프로그램을 운영합니다." },
+      { en: "The tour begins at ten in the morning and lasts about two and a half hours.", ko: "체험은 오전 10시에 시작하며 두 시간 반 정도 걸립니다." },
+      { en: "Each family receives a basket, and you can take home up to three kilograms of fruit.", ko: "가족마다 바구니를 드리며 과일을 최대 3킬로그램까지 가져가실 수 있어요." },
+      { en: "Wear comfortable shoes and bring a warm jacket, because it can be windy on the hill.", ko: "언덕 위는 바람이 불 수 있으니 편한 신발과 따뜻한 겉옷을 챙겨 오세요." },
+      { en: "Tickets are sold at the farm shop, and children under five enter free.", ko: "입장권은 농장 상점에서 판매하며 5살 미만 어린이는 무료입니다." }
+    ],
+    vocab: [
+      { en: "offer", ko: "제공하다, 운영하다" },
+      { en: "pick", ko: "따다, 수확하다" },
+      { en: "last", ko: "지속되다, 걸리다" },
+      { en: "basket", ko: "바구니" },
+      { en: "windy", ko: "바람이 부는" }
+    ] },
+  { id: "AL-P1-07", level: "AL", part: 1, no: 7, title_ko: "도시 교통 개선 공청회",
+    question: "도심 대중교통 개선 계획 공청회 안내",
+    lines: [
+      { en: "Good evening, residents of Northport.", ko: "노스포트 주민 여러분, 안녕하세요." },
+      { en: "The city council will hold a public hearing on our new transportation improvement plan this Wednesday at seven p.m.", ko: "시의회는 이번 주 수요일 오후 7시에 새로운 교통 개선 계획에 대한 공청회를 개최합니다." },
+      { en: "The plan proposes dedicated bus lanes, safer intersections, and extended evening service on three major routes.", ko: "이 계획에는 전용 버스 차로, 안전한 교차로, 그리고 세 개 주요 노선의 저녁 운행 연장이 포함되어 있습니다." },
+      { en: "Residents are encouraged to review the full report, which is available on the city website and at the central library.", ko: "주민 여러분은 시 홈페이지와 중앙도서관에서 전체 보고서를 확인하실 수 있습니다." },
+      { en: "During the hearing, speakers will have up to three minutes to share their comments and suggestions.", ko: "공청회에서는 발언자마다 최대 3분 동안 의견과 제안을 말씀하실 수 있습니다." },
+      { en: "If you cannot attend in person, you may submit written feedback through Friday.", ko: "직접 참석이 어려우신 분은 금요일까지 서면 의견을 제출하시면 됩니다." },
+      { en: "Your input will directly influence the final design scheduled for next spring.", ko: "여러분의 의견은 내년 봄에 예정된 최종 설계에 직접 반영됩니다." }
+    ],
+    vocab: [
+      { en: "public hearing", ko: "공청회" },
+      { en: "propose", ko: "제안하다" },
+      { en: "dedicated", ko: "전용의" },
+      { en: "submit", ko: "제출하다" },
+      { en: "influence", ko: "영향을 미치다" }
+    ] },
+  { id: "AL-P1-08", level: "AL", part: 1, no: 8, title_ko: "해양 보호구역 규정 안내",
+    question: "블루베이 해양 보호구역 여름 규정 안내방송",
+    lines: [
+      { en: "Welcome to Blue Bay Marine Reserve.", ko: "블루베이 해양 보호구역에 오신 것을 환영합니다." },
+      { en: "To protect local wildlife during the breeding season, several new rules take effect on June first.", ko: "번식기 동안 지역 야생생물을 보호하기 위해 6월 1일부터 여러 가지 새 규정이 시행됩니다." },
+      { en: "Boats must travel at low speed within the marked zone, and anchoring on coral reefs is strictly prohibited.", ko: "배는 표시된 구역 안에서 저속으로 운항해야 하며 산호초에 정박하는 것은 엄격히 금지됩니다." },
+      { en: "Visitors may swim only in the eastern beach area, where lifeguards are on duty until sunset.", ko: "방문객은 해 질 무렵까지 안전요원이 근무하는 동쪽 해변에서만 수영할 수 있습니다." },
+      { en: "Fishing is limited to catch-and-release, and all plastic containers must be taken off the island.", ko: "낚시는 잡았다가 놓아주는 방식만 허용되며 모든 플라스틱 용기는 섬 밖으로 가져가야 합니다." },
+      { en: "Park rangers patrol the reserve daily and can issue fines for breaking these regulations.", ko: "공원 관리원이 매일 보호구역을 순찰하며 규정 위반 시 과태료를 부과할 수 있습니다." },
+      { en: "Thank you for helping us preserve this fragile environment for future generations.", ko: "취약한 이 환경을 미래 세대를 위해 지켜 주셔서 감사합니다." }
+    ],
+    vocab: [
+      { en: "marine reserve", ko: "해양 보호구역" },
+      { en: "breeding season", ko: "번식기" },
+      { en: "prohibit", ko: "금지하다" },
+      { en: "catch-and-release", ko: "잡았다 놓아주기" },
+      { en: "fragile", ko: "취약한, 깨지기 쉬운" }
+    ] },
+  { id: "AL-P1-09", level: "AL", part: 1, no: 9, title_ko: "시립 극장 시즌 공연 변경",
+    question: "시립 극장 가을 시즌 공연 일정 변경 안내",
+    lines: [
+      { en: "Thank you for subscribing to the Riverside Playhouse autumn season.", ko: "리버사이드 플레이하우스 가을 시즌을 예매해 주셔서 감사합니다." },
+      { en: "Please note that two productions have been rescheduled because of ongoing stage renovations.", ko: "현재 진행 중인 무대 보수 공사로 두 편의 공연 일정이 변경되었음을 알려 드립니다." },
+      { en: "The opening musical, Midnight Express, will now begin on October eighteenth instead of October eleventh.", ko: "개막 뮤지컬인 미드나이트 익스프레스는 10월 11일 대신 10월 18일에 시작됩니다." },
+      { en: "The Saturday matinee has been moved to Sunday afternoon at three o'clock for the first two weeks.", ko: "첫 2주 동안 토요일 낮 공연은 일요일 오후 3시로 옮겨집니다." },
+      { en: "All existing tickets remain valid for the new dates, or you may request a full refund at the box office.", ko: "기존 티켓은 새 날짜에도 그대로 유효하며 매표소에서 전액 환불을 요청하실 수도 있습니다." },
+      { en: "The theater's new lobby cafe will open thirty minutes before every performance.", ko: "극장의 새 로비 카페는 모든 공연 30분 전에 문을 엽니다." },
+      { en: "We sincerely apologize for the inconvenience and appreciate your patience.", ko: "불편을 드려 진심으로 사과드리며 양해해 주셔서 감사합니다." }
+    ],
+    vocab: [
+      { en: "reschedule", ko: "일정을 변경하다" },
+      { en: "renovation", ko: "보수, 개조" },
+      { en: "matinee", ko: "낮 공연" },
+      { en: "refund", ko: "환불" },
+      { en: "valid", ko: "유효한" }
+    ] },
+  { id: "AL-P1-10", level: "AL", part: 1, no: 10, title_ko: "지역 창업가 네트워킹 행사",
+    question: "포트사이드 창업가 네트워킹 모임 안내",
+    lines: [
+      { en: "Hello, and welcome to the Portside Founders Network announcements.", ko: "안녕하세요, 포트사이드 창업가 네트워크 안내입니다." },
+      { en: "Our monthly networking evening will take place this Thursday at the Old Warehouse on Dock Street.", ko: "이번 달 네트워킹 모임은 이번 주 목요일 도크 가의 올드 웨어하우스에서 열립니다." },
+      { en: "The event brings together early-stage entrepreneurs, local investors, and experienced business mentors.", ko: "이 행사에는 초기 창업가, 지역 투자자, 경험 많은 사업 멘토가 함께합니다." },
+      { en: "At six thirty, a panel of three founders will discuss how they secured their first customers with almost no budget.", ko: "6시 30분에는 창업가 세 명이 거의 예산 없이 첫 고객을 확보한 방법을 이야기합니다." },
+      { en: "After the discussion, guests can join small group talks and enjoy light refreshments.", ko: "토론이 끝나면 참석자들은 소규모 대화에 참여하고 간단한 다과를 즐길 수 있습니다." },
+      { en: "Advance registration is required, and a five-dollar fee helps cover the cost of the venue.", ko: "사전 등록이 필요하며 5달러 참가비는 장소 대여 비용에 쓰입니다." },
+      { en: "Bring your business cards and a short description of your project to share.", ko: "명함과 프로젝트를 간단히 소개할 내용을 준비해 오세요." }
+    ],
+    vocab: [
+      { en: "entrepreneur", ko: "창업가, 기업가" },
+      { en: "investor", ko: "투자자" },
+      { en: "mentor", ko: "멘토, 조언자" },
+      { en: "secure", ko: "확보하다" },
+      { en: "refreshments", ko: "간단한 음식, 다과" }
+    ] },
+  { id: "AL-P1-11", level: "AL", part: 1, no: 11, title_ko: "지역 병원 응급실 확장",
+    question: "세인트 메리 지역 병원 응급실 확장 개방 안내",
+    lines: [
+      { en: "Good morning, and thank you for listening to Valley Health Radio.", ko: "안녕하세요, 밸리 헬스 라디오를 들어 주셔서 감사합니다." },
+      { en: "Saint Mary Regional Hospital has completed a major expansion of its emergency department after eight months of construction.", ko: "세인트 메리 지역 병원이 8개월 공사 끝에 응급실 대규모 확장을 마쳤습니다." },
+      { en: "The new wing includes twelve additional treatment rooms and a separate entrance for children.", ko: "새 건물에는 치료실 12개가 추가되었고 어린이를 위한 별도 출입구도 마련되었습니다." },
+      { en: "A faster digital check-in system is expected to reduce waiting times by nearly twenty percent.", ko: "더 빠른 디지털 접수 시스템으로 대기 시간이 20퍼센트 가까이 줄어들 것으로 기대됩니다." },
+      { en: "The hospital is also adding four doctors and ten nurses to its overnight team.", ko: "병원은 야간 근무팀에 의사 4명과 간호사 10명도 새로 충원합니다." },
+      { en: "Patients with minor injuries are asked to use the walk-in clinic on the second floor.", ko: "가벼운 부상을 입은 환자분들은 2층 외래 진료소를 이용해 주세요." },
+      { en: "The hospital will hold a free community open house this Saturday from ten to two.", ko: "병원은 이번 주 토요일 10시부터 2시까지 무료 지역 개방 행사를 엽니다." }
+    ],
+    vocab: [
+      { en: "expansion", ko: "확장" },
+      { en: "emergency department", ko: "응급실" },
+      { en: "treatment room", ko: "치료실" },
+      { en: "waiting time", ko: "대기 시간" },
+      { en: "minor injury", ko: "가벼운 부상" }
+    ] },
+  { id: "AL-P1-12", level: "AL", part: 1, no: 12, title_ko: "구시가지 보존 계획 설명회",
+    question: "올드타운 역사 지구 보존 계획 주민 설명회 안내",
+    lines: [
+      { en: "Attention, property owners and residents of Old Town.", ko: "올드타운 건물주 및 주민 여러분, 안내 말씀 드립니다." },
+      { en: "The heritage preservation committee has released a draft plan to protect our historic district for the next decade.", ko: "유산 보존 위원회가 향후 10년간 역사 지구를 보호하기 위한 초안을 발표했습니다." },
+      { en: "The proposal sets stricter design rules for building facades and limits large signs on Main Street.", ko: "이 제안은 건물 외관에 더 엄격한 디자인 기준을 정하고 메인 스트리트의 대형 간판을 제한합니다." },
+      { en: "Owners who restore original brickwork or wooden windows may qualify for a matching city grant.", ko: "원래의 벽돌이나 나무 창을 복원하는 건물주는 시의 지원금을 받을 수 있습니다." },
+      { en: "However, the plan also requires permits for changing storefront colors and adding rooftop structures.", ko: "다만 이 계획은 상점 외관 색을 바꾸거나 옥상 구조물을 추가할 때에도 허가를 요구합니다." },
+      { en: "A public information session will be held on Thursday evening in the old courthouse on Elm Street.", ko: "주민 설명회는 목요일 저녁 엘름 가의 옛 법원에서 열립니다." },
+      { en: "Written comments must reach the committee office by the end of this month.", ko: "서면 의견은 이번 달 말까지 위원회 사무실에 보내 주세요." }
+    ],
+    vocab: [
+      { en: "heritage", ko: "유산, 문화유산" },
+      { en: "draft plan", ko: "초안, 계획안" },
+      { en: "facade", ko: "건물 정면, 외관" },
+      { en: "grant", ko: "보조금, 지원금" },
+      { en: "storefront", ko: "상점 외관" }
+    ] },
+  { id: "AL-P1-13", level: "AL", part: 1, no: 13, title_ko: "대학 연구 윤리 지침 변경",
+    question: "웨스트브룩 대학 연구 윤리 지침 개정 안내",
+    lines: [
+      { en: "This is an announcement from the Office of Research at Westbrook University.", ko: "웨스트브룩 대학 연구처의 안내 말씀입니다." },
+      { en: "Starting with the spring semester, all research involving human participants must follow updated ethics guidelines.", ko: "봄 학기부터 사람을 대상으로 하는 모든 연구는 개정된 윤리 지침을 따라야 합니다." },
+      { en: "Researchers will need to complete an online training module and submit their proposal at least two weeks before data collection begins.", ko: "연구자는 온라인 교육을 이수하고 자료 수집 시작 최소 2주 전에 계획서를 제출해야 합니다." },
+      { en: "The new rules also require clear explanations of how personal information will be stored and later destroyed.", ko: "새 규정은 개인정보를 어떻게 보관하고 나중에 폐기할지 명확히 설명하도록 요구합니다." },
+      { en: "Studies that include surveys with minors will receive an additional review by the school of education.", ko: "미성년자를 대상으로 설문하는 연구는 교육대학의 추가 심사를 받게 됩니다." },
+      { en: "The ethics office will host two question-and-answer sessions next week for faculty and graduate students.", ko: "윤리 사무실은 다음 주 교수진과 대학원생을 대상으로 질의응답 시간을 두 번 마련합니다." },
+      { en: "Please check the research portal for the full document and the training schedule.", ko: "전체 문서와 교육 일정은 연구 포털에서 확인해 주세요." }
+    ],
+    vocab: [
+      { en: "guideline", ko: "지침, 가이드라인" },
+      { en: "participant", ko: "참가자, 연구 대상자" },
+      { en: "proposal", ko: "계획서, 제안서" },
+      { en: "collect", ko: "수집하다" },
+      { en: "minor", ko: "미성년자" }
+    ] },
+  { id: "AL-P1-14", level: "AL", part: 1, no: 14, title_ko: "지역 신문 온라인 전환",
+    question: "이스트데일 가제트 온라인 전환 및 지면 변경 안내",
+    lines: [
+      { en: "Dear readers of the Eastdale Gazette, this is an important message about the future of our newspaper.", ko: "이스트데일 가제트 독자 여러분, 우리 신문의 앞날에 관한 중요한 소식을 전합니다." },
+      { en: "After ninety years of daily printing, we will move to a digital-first format beginning in July.", ko: "90년간 매일 인쇄해 오던 신문을 7월부터 디지털 중심 형태로 전환합니다." },
+      { en: "The weekday edition will be available online each morning at five, while a weekend print edition will still be delivered on Saturdays.", ko: "평일 판은 매일 아침 5시에 온라인으로 제공되고, 주말 인쇄판은 토요일에 계속 배달됩니다." },
+      { en: "Subscribers will receive full access to the website, mobile app, and an archive dating back to nineteen fifty.", ko: "구독자는 웹사이트, 모바일 앱, 그리고 1950년까지 거슬러 올라가는 자료까지 모두 이용할 수 있습니다." },
+      { en: "Our reporters will also produce short daily audio briefings for listeners who prefer to get news on the go.", ko: "기자들은 이동 중에 뉴스를 듣고 싶어 하는 독자를 위해 짧은 일일 음성 브리핑도 제작합니다." },
+      { en: "Current home delivery subscribers will automatically receive the new digital service at no extra cost through the end of the year.", ko: "현재 가정 배달 구독자는 연말까지 추가 비용 없이 새 디지털 서비스를 자동으로 이용하실 수 있습니다." },
+      { en: "We will host a public meeting next Tuesday to answer questions about subscriptions and delivery.", ko: "구독과 배달에 관한 질문에 답하기 위해 다음 주 화요일 공개 설명회를 엽니다." }
+    ],
+    vocab: [
+      { en: "digital-first", ko: "디지털 우선의" },
+      { en: "edition", ko: "판, 호" },
+      { en: "subscriber", ko: "구독자" },
+      { en: "archive", ko: "기록 보관소, 자료실" },
+      { en: "briefing", ko: "요약 보고, 브리핑" }
+    ] },
+  { id: "AL-P1-15", level: "AL", part: 1, no: 15, title_ko: "시립 박물관 소장품 복원 전시",
+    question: "시립 박물관 소장품 복원 특별전 개막 안내",
+    lines: [
+      { en: "The Harbour City Museum is proud to announce a special exhibition titled Restoring History.", ko: "하버 시티 박물관은 ‘역사를 되살리다’라는 특별전을 개최하게 되어 기쁩니다." },
+      { en: "For the past three years, our conservation team has carefully restored more than forty objects from the museum's storage.", ko: "지난 3년 동안 우리 보존팀은 박물관 수장고에 있던 유물 40여 점을 정성껏 복원했습니다." },
+      { en: "Visitors will see a seventeenth-century wooden chest, a silver tea service, and fragments of a painted ceramic vase recovered from the harbor.", ko: "방문객은 17세기 나무 궤, 은제 차 세트, 그리고 항구에서 발견된 그림 무늬 도자기 조각을 보실 수 있습니다." },
+      { en: "Interactive screens explain how scientists removed rust, repaired cracks, and identified the original materials.", ko: "전시장의 인터랙티브 화면은 과학자들이 어떻게 녹을 제거하고 균열을 보수했으며 원래 재료를 밝혀냈는지 설명합니다." },
+      { en: "The exhibition opens this Friday at ten in the morning in the east gallery on the second floor.", ko: "전시는 이번 주 금요일 오전 10시 2층 동쪽 전시실에서 문을 엽니다." },
+      { en: "Admission is included with the regular museum ticket, and guided tours are offered at two every afternoon.", ko: "입장은 일반 박물관 입장권에 포함되며 매일 오후 2시에 해설 투어가 진행됩니다." },
+      { en: "Members are invited to a preview reception on Thursday evening at six thirty.", ko: "회원분들은 목요일 저녁 6시 30분에 열리는 사전 개막 행사에 초대됩니다." }
+    ],
+    vocab: [
+      { en: "conservation", ko: "보존, 보존 작업" },
+      { en: "restore", ko: "복원하다" },
+      { en: "fragment", ko: "조각, 파편" },
+      { en: "rust", ko: "녹" },
+      { en: "preview", ko: "사전 공개, 미리 보기" }
+    ] },
+  { id: "IM-P3-07", level: "IM", part: 3, no: 7, title_ko: "휴대폰 사용 습관 설문",
+    question: "You are answering a phone survey about mobile phone habits. Answer the three questions.",
+    lines: [
+      { en: "How many hours a day do you use your phone?", ko: "하루에 휴대폰을 몇 시간 정도 사용하시나요?", role: "Q" },
+      { en: "I use it about three hours a day. I mostly check messages and watch short videos.", ko: "하루에 3시간 정도 써요. 주로 메시지를 확인하고 짧은 영상을 봐요.", role: "A" },
+      { en: "What do you usually do with your phone in the morning?", ko: "아침에 휴대폰으로 보통 무엇을 하시나요?", role: "Q" },
+      { en: "I check the weather and read news for ten minutes. Then I put my phone away and get ready.", ko: "날씨를 확인하고 10분 정도 뉴스를 읽어요. 그다음엔 휴대폰을 내려놓고 준비해요.", role: "A" },
+      { en: "Do you think people use their phones too much? Why?", ko: "사람들이 휴대폰을 너무 많이 쓴다고 생각하시나요? 왜 그런가요?", role: "Q" },
+      { en: "Yes, I think so. Many people look at their phones when they walk or eat. It is bad for our eyes and our time with family.", ko: "네, 그런 것 같아요. 많은 사람이 걸을 때나 식사할 때도 휴대폰을 봐요. 눈에도 나쁘고 가족과 보내는 시간도 줄어들어요.", role: "A" }
+    ],
+    vocab: [
+      { en: "mostly", ko: "주로" },
+      { en: "check", ko: "확인하다" },
+      { en: "put away", ko: "치우다, 넣어 두다" },
+      { en: "get ready", ko: "준비하다" },
+      { en: "too much", ko: "너무 많이" }
+    ] },
+  { id: "IM-P3-08", level: "IM", part: 3, no: 8, title_ko: "아침 식사 습관 설문",
+    question: "A food company is asking people about breakfast habits. Answer the questions.",
+    lines: [
+      { en: "Do you usually eat breakfast?", ko: "보통 아침 식사를 하시나요?", role: "Q" },
+      { en: "Yes, I eat breakfast every day. I usually have bread, an egg, and milk.", ko: "네, 매일 아침을 먹어요. 보통 빵과 달걀, 우유를 먹어요.", role: "A" },
+      { en: "What time do you eat breakfast on weekdays?", ko: "평일에는 몇 시에 아침을 드시나요?", role: "Q" },
+      { en: "I eat at seven thirty, before I leave for work. I need about fifteen minutes.", ko: "출근하기 전인 7시 30분에 먹어요. 15분 정도 필요해요.", role: "A" },
+      { en: "Why do you think many people skip breakfast?", ko: "많은 사람이 아침을 거르는 이유는 무엇이라고 생각하시나요?", role: "Q" },
+      { en: "I think they are too busy in the morning. Some people also want to sleep longer. But a small breakfast gives us energy.", ko: "아침에 너무 바쁘기 때문이라고 생각해요. 조금 더 자고 싶은 사람도 있고요. 그래도 간단히 먹으면 힘이 나요.", role: "A" }
+    ],
+    vocab: [
+      { en: "skip", ko: "거르다, 건너뛰다" },
+      { en: "weekday", ko: "평일" },
+      { en: "leave for", ko: "~하러 떠나다, ~에 가다" },
+      { en: "energy", ko: "에너지, 기운" },
+      { en: "habit", ko: "습관" }
+    ] },
+  { id: "IM-P3-09", level: "IM", part: 3, no: 9, title_ko: "집안일 분담 설문",
+    question: "A city magazine is doing a survey about household chores. Answer the questions.",
+    lines: [
+      { en: "Who usually does the housework in your home?", ko: "집에서 집안일은 보통 누가 하나요?", role: "Q" },
+      { en: "My family shares the work. I clean my room, and my brother washes the dishes.", ko: "우리 가족은 일을 나눠 해요. 저는 제 방을 청소하고 동생은 설거지를 해요.", role: "A" },
+      { en: "Which household chore do you dislike the most?", ko: "어떤 집안일을 가장 싫어하시나요?", role: "Q" },
+      { en: "I dislike folding clothes. It is boring and takes a long time.", ko: "빨래를 개는 일이 제일 싫어요. 지루하고 시간도 오래 걸려요.", role: "A" },
+      { en: "Do you think children should help with housework? Why?", ko: "아이들도 집안일을 도와야 한다고 생각하시나요? 왜 그런가요?", role: "Q" },
+      { en: "Yes, I do. Children learn to take care of themselves. Working together also makes the family closer.", ko: "네, 그렇게 생각해요. 아이들이 스스로를 돌보는 법을 배우게 돼요. 함께 일하면 가족 사이도 더 가까워져요.", role: "A" }
+    ],
+    vocab: [
+      { en: "housework", ko: "집안일, 가사" },
+      { en: "share", ko: "나누다" },
+      { en: "dishes", ko: "설거지, 접시" },
+      { en: "fold", ko: "개다, 접다" },
+      { en: "take care of", ko: "돌보다" }
+    ] },
+  { id: "IM-P3-10", level: "IM", part: 3, no: 10, title_ko: "노래 부르기 설문",
+    question: "A local radio show is asking people about singing. Answer the questions.",
+    lines: [
+      { en: "How often do you sing?", ko: "노래는 얼마나 자주 부르시나요?", role: "Q" },
+      { en: "I sing in the shower almost every day. I also go to a singing room with friends once a month.", ko: "거의 매일 샤워하면서 노래해요. 한 달에 한 번은 친구들과 노래방에도 가요.", role: "A" },
+      { en: "Where do you feel most comfortable singing?", ko: "어디서 노래할 때 가장 편안하신가요?", role: "Q" },
+      { en: "I feel best at home. I can sing loudly with my headphones on.", ko: "집이 가장 편해요. 헤드폰을 끼고 크게 노래할 수 있거든요.", role: "A" },
+      { en: "Why do you think music makes people happy?", ko: "음악이 사람들을 행복하게 만드는 이유는 무엇이라고 생각하시나요?", role: "Q" },
+      { en: "I think songs express our feelings. When we sing a happy song, we feel happier. It is also fun to sing together.", ko: "노래가 우리 감정을 표현해 주기 때문이라고 생각해요. 신나는 노래를 부르면 기분도 좋아져요. 같이 부르면 더 즐겁고요.", role: "A" }
+    ],
+    vocab: [
+      { en: "shower", ko: "샤워" },
+      { en: "singing room", ko: "노래방" },
+      { en: "loudly", ko: "크게, 소리 높여" },
+      { en: "headphones", ko: "헤드폰" },
+      { en: "express", ko: "표현하다" }
+    ] },
+  { id: "IM-P3-11", level: "IM", part: 3, no: 11, title_ko: "가방 속 소지품 설문",
+    question: "A lifestyle program is asking people what they carry every day. Answer the questions.",
+    lines: [
+      { en: "What do you always carry in your bag?", ko: "가방에 항상 무엇을 넣고 다니시나요?", role: "Q" },
+      { en: "I always carry my wallet, keys, and a small umbrella. I also keep a bottle of water.", ko: "지갑과 열쇠, 작은 우산을 항상 챙겨요. 물병도 하나 들고 다녀요.", role: "A" },
+      { en: "Do you prefer a small bag or a big bag? Why?", ko: "작은 가방과 큰 가방 중 어느 쪽을 더 좋아하시나요? 왜 그런가요?", role: "Q" },
+      { en: "I prefer a small bag. It is light and easy to carry on the bus.", ko: "작은 가방이 더 좋아요. 가볍고 버스에서 들고 다니기 편해요.", role: "A" },
+      { en: "What is one thing you often forget to bring?", ko: "자주 챙기는 것을 잊는 물건 한 가지는 무엇인가요?", role: "Q" },
+      { en: "I often forget my charger. Sometimes my phone battery dies before I get home.", ko: "충전기를 자주 잊어요. 가끔 집에 오기 전에 휴대폰 배터리가 다 닳기도 해요.", role: "A" }
+    ],
+    vocab: [
+      { en: "carry", ko: "가지고 다니다" },
+      { en: "wallet", ko: "지갑" },
+      { en: "umbrella", ko: "우산" },
+      { en: "prefer", ko: "더 좋아하다" },
+      { en: "charger", ko: "충전기" }
+    ] },
+  { id: "IM-P3-12", level: "IM", part: 3, no: 12, title_ko: "아침형·저녁형 생활 설문",
+    question: "A sleep clinic is doing a survey about morning and evening habits. Answer the questions.",
+    lines: [
+      { en: "Are you a morning person or a night person?", ko: "아침형인가요, 저녁형인가요?", role: "Q" },
+      { en: "I am a morning person. I wake up at six and feel fresh right away.", ko: "저는 아침형이에요. 6시에 일어나고 바로 개운해요.", role: "A" },
+      { en: "What do you usually do in the evening?", ko: "저녁에는 보통 무엇을 하시나요?", role: "Q" },
+      { en: "I eat dinner with my family, then read or listen to music. I go to bed around ten.", ko: "가족과 저녁을 먹고 책을 읽거나 음악을 들어요. 10시쯤 잠자리에 들어요.", role: "A" },
+      { en: "Do you think it is healthy to sleep late on weekends?", ko: "주말에 늦게 자는 것이 건강에 좋다고 생각하시나요?", role: "Q" },
+      { en: "I do not think so. Sleeping too late makes Monday harder. I try to get up at a similar time every day.", ko: "그렇지 않은 것 같아요. 늦게 자면 월요일이 더 힘들어요. 매일 비슷한 시간에 일어나려고 해요.", role: "A" }
+    ],
+    vocab: [
+      { en: "fresh", ko: "개운한, 상쾌한" },
+      { en: "wake up", ko: "일어나다, 깨다" },
+      { en: "right away", ko: "바로" },
+      { en: "similar", ko: "비슷한" },
+      { en: "sleep late", ko: "늦잠 자다, 늦게 자다" }
+    ] },
+  { id: "IM-P3-13", level: "IM", part: 3, no: 13, title_ko: "택배 이용 설문",
+    question: "A delivery service is surveying customers about package delivery. Answer the questions.",
+    lines: [
+      { en: "How often do you order packages online?", ko: "온라인으로 택배를 얼마나 자주 주문하시나요?", role: "Q" },
+      { en: "I order about once a week. I usually buy books, clothes, or small things for my room.", ko: "일주일에 한 번 정도 주문해요. 보통 책이나 옷, 방에 둘 작은 물건을 사요.", role: "A" },
+      { en: "Where do you prefer to receive your packages?", ko: "택배를 어디서 받는 것을 더 좋아하시나요?", role: "Q" },
+      { en: "I prefer the parcel box near my apartment. I am often at work when the delivery arrives.", ko: "아파트 근처 택배함에서 받는 걸 더 좋아해요. 택배가 올 때 보통 일하고 있거든요.", role: "A" },
+      { en: "What do you do with the boxes after you open them?", ko: "택배 상자를 뜯은 뒤에는 어떻게 하시나요?", role: "Q" },
+      { en: "I take out the tape and recycle the boxes. Sometimes I keep a strong box to store things.", ko: "테이프를 떼고 상자는 재활용해요. 가끔 튼튼한 상자는 물건을 보관하려고 남겨 둬요.", role: "A" }
+    ],
+    vocab: [
+      { en: "order", ko: "주문하다" },
+      { en: "package", ko: "택배, 소포" },
+      { en: "receive", ko: "받다" },
+      { en: "parcel box", ko: "택배함" },
+      { en: "recycle", ko: "재활용하다" }
+    ] },
+  { id: "IM-P3-14", level: "IM", part: 3, no: 14, title_ko: "일기 쓰기 설문",
+    question: "A school newspaper is asking people about keeping a diary. Answer the questions.",
+    lines: [
+      { en: "Do you write a diary or notes about your day?", ko: "하루에 대한 일기나 메모를 쓰시나요?", role: "Q" },
+      { en: "Yes, I write a short diary before bed. I write about three or four lines every night.", ko: "네, 자기 전에 짧게 일기를 써요. 매일 밤 서너 줄 정도 써요.", role: "A" },
+      { en: "What do you usually write about?", ko: "보통 어떤 내용을 쓰시나요?", role: "Q" },
+      { en: "I write about what I ate, what I studied, and how I felt. I also write one good thing from the day.", ko: "무엇을 먹었는지, 무엇을 공부했는지, 기분이 어땠는지 써요. 그날 좋았던 일 한 가지도 적어요.", role: "A" },
+      { en: "Why do you think writing a diary is useful?", ko: "일기 쓰기가 왜 유용하다고 생각하시나요?", role: "Q" },
+      { en: "It helps me remember special days. It also makes my thoughts clear when I am worried.", ko: "특별한 날을 기억하는 데 도움이 돼요. 걱정될 때 생각을 정리하는 데도 좋아요.", role: "A" }
+    ],
+    vocab: [
+      { en: "diary", ko: "일기" },
+      { en: "line", ko: "줄, 행" },
+      { en: "felt", ko: "느꼈다 (feel의 과거형)" },
+      { en: "useful", ko: "유용한" },
+      { en: "thought", ko: "생각" }
+    ] },
+  { id: "IM-P3-15", level: "IM", part: 3, no: 15, title_ko: "간식과 디저트 설문",
+    question: "A snack brand is asking people about their favorite snacks. Answer the questions.",
+    lines: [
+      { en: "What is your favorite snack after school or work?", ko: "학교나 회사가 끝난 뒤 가장 좋아하는 간식은 무엇인가요?", role: "Q" },
+      { en: "I like fruit and yogurt. Sometimes I eat a small piece of chocolate.", ko: "과일과 요거트를 좋아해요. 가끔 초콜릿을 조금 먹기도 해요.", role: "A" },
+      { en: "When do you usually eat snacks?", ko: "간식은 보통 언제 드시나요?", role: "Q" },
+      { en: "I usually eat a snack at four in the afternoon. It helps me stay awake until dinner.", ko: "보통 오후 4시에 간식을 먹어요. 저녁까지 졸리지 않게 도와줘요.", role: "A" },
+      { en: "Do you prefer sweet snacks or salty snacks? Why?", ko: "단 간식과 짠 간식 중 어느 쪽을 더 좋아하시나요? 왜 그런가요?", role: "Q" },
+      { en: "I prefer sweet snacks. A little chocolate makes me feel happy when I am tired. But I try not to eat too much sugar.", ko: "단 간식을 더 좋아해요. 피곤할 때 초콜릿을 조금 먹으면 기분이 좋아져요. 그래도 설탕을 너무 많이 먹지 않으려고 해요.", role: "A" }
+    ],
+    vocab: [
+      { en: "snack", ko: "간식" },
+      { en: "yogurt", ko: "요거트" },
+      { en: "awake", ko: "깨어 있는" },
+      { en: "salty", ko: "짠" },
+      { en: "tired", ko: "피곤한" }
+    ] },
+  { id: "IH-P3-07", level: "IH", part: 3, no: 7, title_ko: "웨어러블 기기 설문",
+    question: "A technology company is surveying consumers about wearable devices. Answer the three questions.",
+    lines: [
+      { en: "Do you use a smartwatch or another wearable device?", ko: "스마트워치나 다른 웨어러블 기기를 사용하시나요?", role: "Q" },
+      { en: "Yes, I wear a fitness band every day. I bought it last year because I wanted to check my heart rate while running.", ko: "네, 매일 운동용 밴드를 차고 있어요. 달릴 때 심박수를 확인하고 싶어서 작년에 샀어요.", role: "A" },
+      { en: "What features do you find most useful?", ko: "어떤 기능이 가장 유용하다고 생각하시나요?", role: "Q" },
+      { en: "The step counter and sleep tracker are the most useful for me. They show me clearly when I need to move more or go to bed earlier. I also like getting message alerts on my wrist.", ko: "걸음 수 측정과 수면 기록 기능이 가장 유용해요. 더 움직여야 할지 일찍 자야 할지 분명히 보여 주거든요. 손목에서 메시지 알림을 받는 것도 좋아요.", role: "A" },
+      { en: "Do you think wearable devices will become more popular in the future? Why or why not?", ko: "웨어러블 기기가 앞으로 더 널리 쓰일까요? 그 이유는 무엇인가요?", role: "Q" },
+      { en: "I believe they will become more popular, especially among older adults. Because the devices can warn people about health problems early, families feel safer. However, prices need to drop and the data must be kept private.", ko: "특히 고령층에서 더 많이 쓰일 것 같아요. 기기가 건강 문제를 일찍 알려 주면 가족들도 더 안심하니까요. 다만 가격이 내려가야 하고 개인 정보는 안전하게 보호되어야 해요.", role: "A" }
+    ],
+    vocab: [
+      { en: "wearable device", ko: "웨어러블 기기, 착용형 기기" },
+      { en: "fitness band", ko: "운동 밴드" },
+      { en: "heart rate", ko: "심박수" },
+      { en: "feature", ko: "기능" },
+      { en: "alert", ko: "알림, 경고" }
+    ] },
+  { id: "IH-P3-08", level: "IH", part: 3, no: 8, title_ko: "카 셰어링 설문",
+    question: "A city planning office is conducting a survey about car sharing. Answer the questions.",
+    lines: [
+      { en: "Have you ever used a car-sharing service?", ko: "카 셰어링 서비스를 이용해 본 적이 있으신가요?", role: "Q" },
+      { en: "Yes, I have used one several times. I do not own a car, so it is convenient when I need to move heavy things or visit my parents.", ko: "네, 몇 번 이용해 봤어요. 차가 없어서 무거운 물건을 옮길 때나 부모님 댁에 갈 때 편리해요.", role: "A" },
+      { en: "What are the advantages of sharing a car instead of buying one?", ko: "차를 사는 대신 공유하는 것의 장점은 무엇인가요?", role: "Q" },
+      { en: "First, it saves a lot of money. You do not pay for insurance, parking, or regular repairs. In addition, you do not have to worry about finding a parking space in busy areas.", ko: "첫째, 돈을 많이 아낄 수 있어요. 보험료나 주차비, 정기 수리비를 내지 않아도 되거든요. 게다가 번화가에서 주차 자리를 찾을 걱정도 없어요.", role: "A" },
+      { en: "What problems can car sharing cause in cities?", ko: "도시에서 카 셰어링이 어떤 문제를 일으킬 수 있을까요?", role: "Q" },
+      { en: "One problem is that users sometimes leave the cars in inconvenient places, blocking sidewalks or parking spots. Another issue is that many cars may stay parked for a long time. Cities should set clear rules and provide special parking areas to solve these problems.", ko: "이용자가 차를 불편한 곳에 두고 가 보도나 주차 자리를 막는 경우가 문제예요. 차가 오래 주차되어 있는 경우도 많고요. 도시가 분명한 규칙을 정하고 전용 주차 구역을 마련하면 해결될 수 있어요.", role: "A" }
+    ],
+    vocab: [
+      { en: "car-sharing", ko: "차량 공유, 카 셰어링" },
+      { en: "own", ko: "소유하다" },
+      { en: "insurance", ko: "보험" },
+      { en: "parking space", ko: "주차 공간" },
+      { en: "sidewalk", ko: "보도, 인도" }
+    ] },
+  { id: "IH-P3-09", level: "IH", part: 3, no: 9, title_ko: "팟캐스트 듣기 설문",
+    question: "A podcast network is surveying listeners about audio programs. Answer the questions.",
+    lines: [
+      { en: "How often do you listen to podcasts?", ko: "팟캐스트는 얼마나 자주 들으시나요?", role: "Q" },
+      { en: "I listen almost every morning on my way to work. I usually play one short episode about news or business.", ko: "출근길에 거의 매일 아침 들어요. 보통 뉴스나 경제에 관한 짧은 에피소드 하나를 들어요.", role: "A" },
+      { en: "What kind of podcasts do you enjoy?", ko: "어떤 종류의 팟캐스트를 즐기시나요?", role: "Q" },
+      { en: "I enjoy interviews with writers and scientists. They explain complicated ideas in a simple way, and I often learn useful expressions for my English study.", ko: "작가나 과학자와의 인터뷰를 즐겨 들어요. 어려운 내용을 쉽게 설명해 주고 영어 공부에 도움이 되는 표현도 자주 배우거든요.", role: "A" },
+      { en: "Why do you think audio content is becoming more popular?", ko: "오디오 콘텐츠가 더 인기를 얻는 이유는 무엇이라고 생각하시나요?", role: "Q" },
+      { en: "I think people like audio because they can listen while doing other things, such as driving, cooking, or exercising. It is also easier on the eyes than reading on a small screen. For many people, it feels like a friend talking to them.", ko: "운전이나 요리, 운동처럼 다른 일을 하면서 들을 수 있어서 인기가 많다고 생각해요. 작은 화면으로 읽는 것보다 눈이 덜 피곤하고요. 많은 사람에게 친구가 말을 걸어 주는 것처럼 느껴지거든요.", role: "A" }
+    ],
+    vocab: [
+      { en: "episode", ko: "에피소드, 한 회" },
+      { en: "interview", ko: "인터뷰" },
+      { en: "complicated", ko: "복잡한" },
+      { en: "expression", ko: "표현" },
+      { en: "content", ko: "콘텐츠, 내용" }
+    ] },
+  { id: "IH-P3-10", level: "IH", part: 3, no: 10, title_ko: "온라인 강의 설문",
+    question: "An online learning platform is surveying users about online courses. Answer the questions.",
+    lines: [
+      { en: "Have you taken any online courses recently?", ko: "최근에 온라인 강의를 수강한 적이 있으신가요?", role: "Q" },
+      { en: "Yes, I took a six-week photography course last month. It was helpful because I could study at my own pace after work.", ko: "네, 지난달에 6주짜리 사진 강의를 들었어요. 퇴근 후에 제 속도대로 공부할 수 있어서 도움이 됐어요.", role: "A" },
+      { en: "What do you like most about online learning?", ko: "온라인 학습에서 가장 마음에 드는 점은 무엇인가요?", role: "Q" },
+      { en: "I like being able to pause and replay difficult parts. Also, I do not have to spend time traveling to a classroom. Some courses even offer a certificate at the end.", ko: "어려운 부분을 멈추고 다시 돌려 볼 수 있는 점이 좋아요. 교실까지 이동하는 시간을 아낄 수 있고요. 어떤 강의는 마지막에 수료증도 주더라고요.", role: "A" },
+      { en: "What is the biggest challenge of online courses?", ko: "온라인 강의의 가장 큰 어려움은 무엇인가요?", role: "Q" },
+      { en: "The biggest challenge is staying motivated without a teacher watching. It is easy to put off lessons when I am tired. To solve this, I set a fixed time each evening and join a small online study group.", ko: "선생님이 지켜보지 않으면 의욕을 유지하기가 가장 어려워요. 피곤하면 강의를 미루기 쉽거든요. 그래서 매일 저녁 정해진 시간을 정하고 작은 온라인 스터디 모임에 참여하고 있어요.", role: "A" }
+    ],
+    vocab: [
+      { en: "pace", ko: "속도, 페이스" },
+      { en: "pause", ko: "멈추다, 일시 정지하다" },
+      { en: "replay", ko: "다시 재생하다" },
+      { en: "certificate", ko: "수료증, 자격증" },
+      { en: "motivated", ko: "의욕이 있는" }
+    ] },
+  { id: "IH-P3-11", level: "IH", part: 3, no: 11, title_ko: "반려식물 키우기 설문",
+    question: "A gardening shop is doing a survey about houseplants. Answer the questions.",
+    lines: [
+      { en: "Do you have any plants at home?", ko: "집에서 식물을 키우시나요?", role: "Q" },
+      { en: "Yes, I have three plants on my windowsill. There is a small cactus and two leafy plants that my mother gave me.", ko: "네, 창턱에 식물 세 개를 키워요. 작은 선인장 하나와 어머니가 주신 잎이 많은 식물 두 개가 있어요.", role: "A" },
+      { en: "How do you take care of your plants?", ko: "식물을 어떻게 돌보시나요?", role: "Q" },
+      { en: "I water them twice a week and put them near the window so they get enough sunlight. In summer, I also add a little plant food once a month.", ko: "일주일에 두 번 물을 주고 햇빛을 충분히 받도록 창가에 둬요. 여름에는 한 달에 한 번 영양제를 조금 넣어 주기도 해요.", role: "A" },
+      { en: "Why do you think many young people enjoy growing plants?", ko: "요즘 많은 젊은 사람이 식물 키우기를 좋아하는 이유는 무엇이라고 생각하시나요?", role: "Q" },
+      { en: "I think plants make a room warmer and more peaceful. Taking care of something green helps people relax after a stressful day. Many people also share photos of their plants online, so it has become a popular hobby.", ko: "식물이 방을 더 따뜻하고 평화롭게 만들어 주기 때문이라고 생각해요. 초록빛 식물을 돌보면 스트레스 많은 하루 끝에 마음이 편해져요. 식물 사진을 온라인에 공유하는 사람이 많아지면서 인기 있는 취미가 된 것도 있어요.", role: "A" }
+    ],
+    vocab: [
+      { en: "houseplant", ko: "실내 식물, 반려식물" },
+      { en: "windowsill", ko: "창턱" },
+      { en: "leafy", ko: "잎이 많은" },
+      { en: "sunlight", ko: "햇빛" },
+      { en: "peaceful", ko: "평화로운, 조용한" }
+    ] },
+  { id: "IH-P3-12", level: "IH", part: 3, no: 12, title_ko: "온라인 리뷰 설문",
+    question: "A consumer research group is surveying shoppers about online reviews. Answer the questions.",
+    lines: [
+      { en: "Do you read reviews before you buy something online?", ko: "온라인으로 물건을 사기 전에 리뷰를 읽으시나요?", role: "Q" },
+      { en: "Yes, I always read several reviews first. I look for comments about quality and delivery time, not just the star rating.", ko: "네, 항상 몇 개의 리뷰를 먼저 읽어요. 별점만 보지 않고 품질과 배송 시간에 대한 의견을 찾아봐요.", role: "A" },
+      { en: "Do you trust reviews with many photos more than short text reviews?", ko: "사진이 많은 리뷰를 짧은 글 리뷰보다 더 믿으시나요?", role: "Q" },
+      { en: "I trust reviews with photos more because I can see the real product. However, I still read the text to check the size and material. If many people mention the same problem, I avoid that product.", ko: "실제 제품을 볼 수 있어서 사진이 있는 리뷰를 더 믿어요. 그래도 사이즈와 재질을 확인하려고 글도 읽어요. 여러 사람이 같은 문제를 언급하면 그 제품은 피해요.", role: "A" },
+      { en: "What should online stores do to make reviews more helpful?", ko: "온라인 상점이 리뷰를 더 유용하게 만들려면 어떻게 해야 할까요?", role: "Q" },
+      { en: "First, they should show clearly whether a reviewer actually bought the item. Second, they should remove fake or repeated reviews quickly. It would also help to ask buyers specific questions, such as how the item fit or how long delivery took.", ko: "첫째, 작성자가 실제로 그 물건을 샀는지 분명히 보여 줘야 해요. 둘째, 가짜 리뷰나 반복된 리뷰는 빨리 지워야 하고요. 사이즈가 어땠는지, 배송이 얼마나 걸렸는지 같은 구체적인 질문을 하는 것도 도움이 될 거예요.", role: "A" }
+    ],
+    vocab: [
+      { en: "review", ko: "리뷰, 후기" },
+      { en: "quality", ko: "품질, 품질" },
+      { en: "star rating", ko: "별점" },
+      { en: "fake", ko: "가짜의" },
+      { en: "specific", ko: "구체적인" }
+    ] },
+  { id: "IH-P3-13", level: "IH", part: 3, no: 13, title_ko: "미술관 관람 설문",
+    question: "A cultural foundation is surveying people about visiting museums and galleries. Answer the questions.",
+    lines: [
+      { en: "How often do you visit museums or art galleries?", ko: "미술관이나 박물관에 얼마나 자주 가시나요?", role: "Q" },
+      { en: "I visit about once every two months. I usually go with a friend on a quiet weekday afternoon.", ko: "두 달에 한 번 정도 가요. 보통 조용한 평일 오후에 친구와 함께 가요.", role: "A" },
+      { en: "What kind of exhibitions do you enjoy most?", ko: "어떤 전시를 가장 즐겨 보시나요?", role: "Q" },
+      { en: "I enjoy exhibitions of modern painting and design. I also like small history displays because they tell interesting stories about ordinary people.", ko: "현대 회화와 디자인 전시를 즐겨 봐요. 평범한 사람들의 흥미로운 이야기를 들려주는 작은 역사 전시도 좋아해요.", role: "A" },
+      { en: "How can museums attract more young visitors?", ko: "미술관이 더 많은 젊은 방문객을 끌어들이려면 어떻게 해야 할까요?", role: "Q" },
+      { en: "Museums could stay open later in the evening and offer discounted student tickets. They should also use social media and short videos to show the exhibitions in an exciting way. Interactive activities, like drawing or listening to audio guides, would make visits more fun as well.", ko: "미술관이 저녁에 더 늦게까지 열고 학생 할인권을 제공하면 좋을 거예요. 소셜 미디어와 짧은 영상으로 전시를 흥미롭게 보여 주는 것도 필요해요. 그림 그리기나 음성 해설 듣기 같은 체험 활동이 있으면 더 즐거울 거고요.", role: "A" }
+    ],
+    vocab: [
+      { en: "gallery", ko: "미술관, 갤러리" },
+      { en: "exhibition", ko: "전시, 전시회" },
+      { en: "display", ko: "전시, 진열" },
+      { en: "attract", ko: "끌어들이다" },
+      { en: "discounted", ko: "할인된" }
+    ] },
+  { id: "IH-P3-14", level: "IH", part: 3, no: 14, title_ko: "캠핑 경험 설문",
+    question: "An outdoor travel magazine is conducting a survey about camping. Answer the questions.",
+    lines: [
+      { en: "Have you ever been camping?", ko: "캠핑을 가 본 적이 있으신가요?", role: "Q" },
+      { en: "Yes, I went camping with my cousins two summers ago. We stayed at a quiet site near a lake for two nights.", ko: "네, 2년 전 여름에 사촌들과 캠핑을 갔어요. 호수 근처 조용한 캠핑장에서 이틀 밤을 보냈어요.", role: "A" },
+      { en: "What do you need to prepare for a camping trip?", ko: "캠핑 여행을 가려면 무엇을 준비해야 하나요?", role: "Q" },
+      { en: "You need a tent, sleeping bags, and warm clothes for the night. It is also important to bring enough water, food, and a first-aid kit. Since phones may not work well in the mountains, a paper map is useful too.", ko: "텐트와 침낭, 밤에 입을 따뜻한 옷이 필요해요. 물과 음식, 구급약품도 충분히 챙기는 게 중요해요. 산에서는 휴대폰이 잘 안 터질 수 있으니 종이 지도도 있으면 좋아요.", role: "A" },
+      { en: "Why do you think camping is popular these days?", ko: "요즘 캠핑이 인기 있는 이유는 무엇이라고 생각하시나요?", role: "Q" },
+      { en: "Many people want to escape busy city life and spend time in nature. Camping is also a good way to relax and talk with family without screens. In addition, social media has made it easy to share beautiful camping photos, so more people want to try it.", ko: "많은 사람이 바쁜 도시 생활에서 벗어나 자연 속에서 시간을 보내고 싶어 하거든요. 화면 없이 가족과 편하게 이야기하기에도 좋고요. 소셜 미디어 덕분에 멋진 캠핑 사진을 쉽게 공유하게 되어 더 많은 사람이 도전해 보고 싶어 하는 것도 있어요.", role: "A" }
+    ],
+    vocab: [
+      { en: "camping site", ko: "캠핑장" },
+      { en: "tent", ko: "텐트" },
+      { en: "sleeping bag", ko: "침낭" },
+      { en: "first-aid kit", ko: "구급약품 상자" },
+      { en: "escape", ko: "벗어나다, 탈출하다" }
+    ] },
+  { id: "IH-P3-15", level: "IH", part: 3, no: 15, title_ko: "시간 관리 설문",
+    question: "A career center is surveying workers about time management. Answer the questions.",
+    lines: [
+      { en: "How do you plan your day?", ko: "하루 일정은 어떻게 계획하시나요?", role: "Q" },
+      { en: "Every morning, I write down three important tasks in a small notebook. I do the hardest one first, while my mind is still fresh.", ko: "매일 아침 작은 공책에 중요한 일 세 가지를 적어요. 머리가 맑을 때 가장 어려운 일부터 해요.", role: "A" },
+      { en: "What makes it difficult to manage your time?", ko: "시간 관리가 어려워지는 이유는 무엇인가요?", role: "Q" },
+      { en: "Unexpected messages and meetings often interrupt me. Also, I sometimes spend too long on small tasks that are not urgent. When that happens, it is hard to finish my main work before dinner.", ko: "예상하지 못한 메시지와 회의 때문에 자주 방해받아요. 급하지 않은 작은 일에 너무 오래 시간을 쓰기도 해요. 그러면 저녁 전에 중요한 일을 끝내기 어렵더라고요.", role: "A" },
+      { en: "What advice would you give to someone who is always busy?", ko: "항상 바쁜 사람에게 어떤 조언을 해 주고 싶으신가요?", role: "Q" },
+      { en: "I would suggest turning off phone notifications for an hour and working without breaks during that time. It is also helpful to say no to tasks that are not really yours. Finally, you should leave some empty time in your schedule for unexpected problems.", ko: "한 시간 동안 휴대폰 알림을 끄고 그 시간에는 쉬지 않고 집중하라고 말해 주고 싶어요. 정말 자신의 일이 아닌 부탁은 거절하는 것도 도움이 돼요. 마지막으로 예상치 못한 문제를 위해 일정에 여유 시간을 남겨 둬야 해요.", role: "A" }
+    ],
+    vocab: [
+      { en: "task", ko: "과제, 업무" },
+      { en: "unexpected", ko: "예상치 못한" },
+      { en: "interrupt", ko: "방해하다, 중단시키다" },
+      { en: "urgent", ko: "급한, 긴급한" },
+      { en: "notification", ko: "알림" }
+    ] },
+  { id: "AL-P3-07", level: "AL", part: 3, no: 7, title_ko: "알고리즘 추천과 소비 설문",
+    question: "A consumer policy institute is conducting a survey about algorithm recommendations. Answer the questions.",
+    lines: [
+      { en: "How do you think recommendation algorithms affect the way you shop or watch videos?", ko: "추천 알고리즘이 물건을 사거나 영상을 볼 때 어떤 영향을 준다고 생각하시나요?", role: "Q" },
+      { en: "They have a significant influence on my choices. Algorithms show me products and videos based on my past searches, which is convenient, but they also tempt me to buy things I did not plan to purchase.", ko: "제 선택에 상당한 영향을 미칩니다. 알고리즘은 이전 검색 기록을 바탕으로 상품과 영상을 보여 주어 편리하지만, 계획에 없던 물건까지 사고 싶게 만들기도 합니다.", role: "A" },
+      { en: "What are the main risks of relying on personalized recommendations?", ko: "개인화 추천에 지나치게 의존할 때 생기는 주요 위험은 무엇인가요?", role: "Q" },
+      { en: "The biggest risk is losing exposure to diverse viewpoints and products. Users may end up in narrow information bubbles and become less open-minded. In addition, companies collect vast amounts of personal data to sharpen these recommendations, raising serious privacy concerns.", ko: "가장 큰 위험은 다양한 관점과 상품을 접할 기회를 잃는 것입니다. 이용자가 좁은 정보 거품에 갇혀 사고가 덜 유연해질 수 있습니다. 게다가 기업이 추천을 정교하게 만들기 위해 방대한 개인 데이터를 수집하므로 심각한 개인정보 문제도 생깁니다.", role: "A" },
+      { en: "How should governments and technology companies respond to these concerns?", ko: "정부와 기술 기업은 이런 우려에 어떻게 대응해야 할까요?", role: "Q" },
+      { en: "Governments should require companies to explain clearly how recommendations are generated and give users an option to turn them off. Companies themselves should provide more transparent controls and avoid targeting minors with manipulative ads. Combined with digital literacy education, these measures would help people make more independent decisions.", ko: "정부는 기업이 추천이 어떻게 생성되는지 명확히 설명하고 이용자가 추천 기능을 끌 수 있도록 요구해야 합니다. 기업도 더 투명한 설정을 제공하고 미성년자에게 교묘한 광고를 노출하지 않아야 합니다. 디지털 리터러시 교육과 함께 이루어지면 사람들이 더 주체적으로 선택하는 데 도움이 될 것입니다.", role: "A" }
+    ],
+    vocab: [
+      { en: "recommendation algorithm", ko: "추천 알고리즘" },
+      { en: "significant", ko: "상당한, 중요한" },
+      { en: "perspective", ko: "관점, 시각" },
+      { en: "manipulative", ko: "교묘하게 조종하는" },
+      { en: "transparent", ko: "투명한" }
+    ] },
+  { id: "AL-P3-08", level: "AL", part: 3, no: 8, title_ko: "직장 내 멘토링 설문",
+    question: "A business research center is surveying professionals about workplace mentoring. Answer the questions.",
+    lines: [
+      { en: "Have you ever had a mentor at work?", ko: "직장에서 멘토가 있으셨나요?", role: "Q" },
+      { en: "Yes, I was paired with a senior manager when I joined my company. She reviewed my project plans and gave me honest feedback during my first year, which helped me adjust much faster.", ko: "네, 입사했을 때 선배 관리자와 연결되었습니다. 그분은 첫해 동안 제 사업 계획서를 검토하고 솔직한 피드백을 주었는데, 훨씬 빨리 적응하는 데 큰 도움이 되었습니다.", role: "A" },
+      { en: "What qualities make a good mentor?", ko: "좋은 멘토는 어떤 자질을 갖춰야 할까요?", role: "Q" },
+      { en: "A good mentor listens carefully without judging and gives practical advice rather than vague encouragement. It is also important to be patient and willing to share failures as well as successes. Ideally, a mentor should help the mentee discover solutions independently instead of simply providing answers.", ko: "좋은 멘토는 판단하지 않고 잘 경청하며 막연한 격려보다 실질적인 조언을 줍니다. 인내심이 있고 성공뿐 아니라 실패도 기꺼이 나누어야 합니다. 이상적으로는 답을 바로 주기보다 멘티가 스스로 해결 방법을 찾도록 도와야 합니다.", role: "A" },
+      { en: "Should companies formalize mentoring programs for all new employees? Why or why not?", ko: "기업은 모든 신입 직원을 위한 멘토링 프로그램을 공식화해야 할까요? 그 이유는 무엇인가요?", role: "Q" },
+      { en: "I strongly support formal programs, provided they are voluntary and well matched. Structured mentoring reduces confusion for newcomers and strengthens communication between generations. However, forcing busy managers to participate can make the relationship superficial, so companies should train mentors and allow flexible schedules.", ko: "자발적이고 적절히 연결된다는 조건에서 공식 프로그램을 적극 지지합니다. 체계적인 멘토링은 신입 직원의 혼란을 줄이고 세대 간 소통을 강화합니다. 다만 바쁜 관리자에게 강제로 맡기면 관계가 형식적으로 변할 수 있으므로 기업은 멘토를 교육하고 유연한 일정을 허용해야 합니다.", role: "A" }
+    ],
+    vocab: [
+      { en: "mentor", ko: "멘토, 조언자" },
+      { en: "honest feedback", ko: "솔직한 피드백" },
+      { en: "vague", ko: "막연한, 모호한" },
+      { en: "voluntary", ko: "자발적인" },
+      { en: "superficial", ko: "피상적인, 겉치레의" }
+    ] },
+  { id: "AL-P3-09", level: "AL", part: 3, no: 9, title_ko: "탄소 중립 생활 설문",
+    question: "An environmental research group is surveying citizens about low-carbon lifestyles. Answer the questions.",
+    lines: [
+      { en: "What do you personally do to reduce your carbon footprint?", ko: "탄소 발자국을 줄이기 위해 개인적으로 어떤 노력을 하시나요?", role: "Q" },
+      { en: "I try to use public transportation whenever possible and avoid ordering small items online separately. I also reduced my meat consumption to about twice a week and use reusable containers for takeout.", ko: "가능하면 대중교통을 이용하고 작은 물건을 따로따로 주문하지 않으려고 합니다. 육류 섭취도 주 두 번 정도로 줄였고 포장 음식을 살 때는 다회용 용기를 씁니다.", role: "A" },
+      { en: "Which individual actions make the biggest difference, and which are mainly symbolic?", ko: "어떤 개인 행동이 가장 큰 차이를 만들고, 어떤 것은 주로 상징적인가요?", role: "Q" },
+      { en: "Changing how we travel and what we eat probably has the greatest personal impact, because transport and food systems produce huge emissions. In contrast, small gestures like skipping one plastic straw may feel meaningful but make only a tiny numerical difference. Still, symbolic actions can encourage others and support wider habit changes.", ko: "이동 방식과 식습관을 바꾸는 것이 개인적으로 가장 큰 영향을 줄 것입니다. 교통과 식품 시스템이 막대한 배출을 일으키기 때문입니다. 반면 플라스틱 빨대 하나 덜 쓰는 작은 실천은 의미 있게 느껴질 수 있지만 실제 수치는 미미합니다. 그래도 상징적인 행동은 주변에 영향을 주고 더 큰 습관 변화를 이끌 수 있습니다.", role: "A" },
+      { en: "What role should governments and businesses play beyond individual effort?", ko: "개인의 노력을 넘어 정부와 기업은 어떤 역할을 해야 할까요?", role: "Q" },
+      { en: "Governments must create infrastructure and incentives, such as reliable buses, renewable energy grids, and clear carbon labeling. Businesses should redesign packaging and supply chains rather than placing all responsibility on consumers. Without systemic change, individual efforts will eventually reach a limit.", ko: "정부는 안정적인 버스, 재생에너지 전력망, 명확한 탄소 표시제 같은 기반 시설과 인센티브를 만들어야 합니다. 기업은 책임을 소비자에게만 떠넘기지 말고 포장과 공급망을 재설계해야 합니다. 체계적인 변화 없이는 개인의 노력도 결국 한계에 부딪힐 것입니다.", role: "A" }
+    ],
+    vocab: [
+      { en: "carbon footprint", ko: "탄소 발자국" },
+      { en: "consumption", ko: "소비, 섭취" },
+      { en: "reusable", ko: "재사용 가능한" },
+      { en: "emission", ko: "배출, 배출량" },
+      { en: "incentive", ko: "장려책, 인센티브" }
+    ] },
+  { id: "AL-P3-10", level: "AL", part: 3, no: 10, title_ko: "문화 예술 지원 설문",
+    question: "A cultural policy foundation is surveying citizens about public support for the arts. Answer the questions.",
+    lines: [
+      { en: "How important is public funding for arts and culture in your opinion?", ko: "예술과 문화에 대한 공적 지원이 얼마나 중요하다고 생각하시나요?", role: "Q" },
+      { en: "I consider it very important, especially for small organizations and emerging artists. Public funding allows museums, theaters, and community programs to remain accessible to people who cannot afford high ticket prices.", ko: "특히 소규모 단체와 신진 예술가에게 매우 중요하다고 생각합니다. 공적 지원이 있어야 박물관, 극장, 지역 프로그램이 비싼 입장료를 내기 어려운 사람들에게도 열려 있을 수 있습니다.", role: "A" },
+      { en: "Should governments support popular commercial art or focus on experimental work?", ko: "정부는 인기 있는 상업 예술을 지원해야 할까요, 아니면 실험적인 작품에 집중해야 할까요?", role: "Q" },
+      { en: "Public money should mainly support work that the market would otherwise overlook, such as experimental performances, local history projects, and art education. Popular commercial productions can usually fund themselves. Nevertheless, some support for widely loved cultural events is reasonable because they strengthen community identity.", ko: "공적 자금은 시장이 외면하기 쉬운 실험적 공연, 지역사 프로젝트, 예술 교육 등에 주로 쓰여야 합니다. 인기 있는 상업 작품은 대개 스스로 자금을 조달할 수 있습니다. 그래도 널리 사랑받는 문화 행사에 일부 지원하는 것은 지역 공동체의 정체성을 높이므로 합리적입니다.", role: "A" },
+      { en: "How can supporters measure whether arts funding is effective?", ko: "예술 지원이 효과가 있는지 어떻게 평가할 수 있을까요?", role: "Q" },
+      { en: "They should not rely only on ticket sales. Useful indicators include audience diversity, educational outreach, and long-term career development of funded artists. Surveys of local residents can also reveal whether programs are reaching neighborhoods that are usually excluded from cultural activities.", ko: "티켓 판매량만으로 평가해서는 안 됩니다. 관객의 다양성, 교육 프로그램의 확산, 지원받은 예술가의 장기적 성장 같은 지표가 유용합니다. 지역 주민 설문을 통해 평소 문화 활동에서 소외된 동네까지 프로그램이 닿는지도 확인할 수 있습니다.", role: "A" }
+    ],
+    vocab: [
+      { en: "public funding", ko: "공적 지원, 공공 자금" },
+      { en: "emerging", ko: "신진의, 떠오르는" },
+      { en: "accessible", ko: "접근 가능한, 이용하기 쉬운" },
+      { en: "outreach", ko: "지역 사회 활동, 홍보·지원" },
+      { en: "indicator", ko: "지표" }
+    ] },
+  { id: "AL-P3-11", level: "AL", part: 3, no: 11, title_ko: "고령화와 돌봄 기술 설문",
+    question: "A healthcare think tank is surveying people about technology for older adults. Answer the questions.",
+    lines: [
+      { en: "Have you seen technology used to care for older family members?", ko: "가족 중 어르신을 돌보는 데 기술이 쓰이는 것을 본 적이 있으신가요?", role: "Q" },
+      { en: "Yes, my grandmother wears a fall-detection pendant and uses a pill reminder app. When she missed a dose, the app sent a notification to my aunt, which gave everyone peace of mind.", ko: "네, 할머니는 넘어짐 감지 목걸이를 착용하고 약 복용 알림 앱을 쓰십니다. 약을 거르면 앱이 이모에게 알림을 보내서 가족 모두가 안심할 수 있었습니다.", role: "A" },
+      { en: "What benefits and drawbacks do care robots and monitoring systems have?", ko: "돌봄 로봇과 모니터링 시스템에는 어떤 장점과 단점이 있나요?", role: "Q" },
+      { en: "They can reduce the burden on family caregivers and alert staff quickly in emergencies. However, constant monitoring may make older adults feel controlled or embarrassed. Machines also cannot replace warm human conversation, so technology should support caregivers rather than isolate the elderly.", ko: "가족 돌봄자의 부담을 줄이고 응급 상황을 직원에게 빠르게 알릴 수 있습니다. 하지만 끊임없는 모니터링은 어르신이 통제받는다거나 창피하게 느끼게 할 수 있습니다. 기계가 따뜻한 대화를 대신할 수 없으므로 기술은 고령자를 고립시키기보다 돌봄자를 보조하는 방향이어야 합니다.", role: "A" },
+      { en: "How should societies prepare for an aging population in the long term?", ko: "사회는 고령화에 장기적으로 어떻게 대비해야 할까요?", role: "Q" },
+      { en: "Governments should invest in home-care services, accessible housing, and training for care workers. Employers also need flexible policies so people can look after parents without losing their jobs. Finally, older adults should be involved in designing these systems, because they understand their own needs best.", ko: "정부는 재가 돌봄 서비스, 접근성이 좋은 주택, 돌봄 인력 양성에 투자해야 합니다. 기업도 직장을 잃지 않고 부모를 돌볼 수 있도록 유연한 제도를 마련해야 하고요. 마지막으로 어르신 본인이 자신의 필요를 가장 잘 알기 때문에 제도 설계에 함께 참여해야 합니다.", role: "A" }
+    ],
+    vocab: [
+      { en: "fall detection", ko: "낙상 감지, 넘어짐 감지" },
+      { en: "caregiver", ko: "돌봄 제공자, 간병인" },
+      { en: "monitoring", ko: "모니터링, 감시" },
+      { en: "isolate", ko: "고립시키다" },
+      { en: "accessible", ko: "접근하기 쉬운" }
+    ] },
+  { id: "AL-P3-12", level: "AL", part: 3, no: 12, title_ko: "사회적 기업 설문",
+    question: "A social innovation network is surveying people about social enterprises. Answer the questions.",
+    lines: [
+      { en: "Have you ever bought from or worked with a social enterprise?", ko: "사회적 기업의 제품을 사 본 적이 있거나 함께 일해 본 적이 있으신가요?", role: "Q" },
+      { en: "Yes, I regularly buy coffee from a cafe that trains and employs young people who left school early. The drinks are slightly more expensive, but I am happy to support a business with a clear social purpose.", ko: "네, 학교를 일찍 그만둔 청년을 교육하고 고용하는 카페에서 정기적으로 커피를 사 마십니다. 음료 가격은 조금 비싸지만 분명한 사회적 목적을 가진 사업을 돕게 되어 기쁩니다.", role: "A" },
+      { en: "What makes a social enterprise different from a charity?", ko: "사회적 기업은 자선 단체와 어떻게 다른가요?", role: "Q" },
+      { en: "A charity mainly relies on donations and provides services, whereas a social enterprise earns most of its income by selling goods or services. That makes it more financially sustainable and allows it to create stable jobs. However, it must still balance social impact with profitability.", ko: "자선 단체는 주로 기부금에 의존해 서비스를 제공하지만, 사회적 기업은 대부분 상품이나 서비스 판매로 수입을 얻습니다. 그래서 재정적으로 더 지속 가능하고 안정적인 일자리를 만들 수 있습니다. 다만 사회적 성과와 수익성 사이의 균형은 여전히 중요합니다.", role: "A" },
+      { en: "How can governments and consumers better support social enterprises?", ko: "정부와 소비자는 사회적 기업을 어떻게 더 잘 지원할 수 있을까요?", role: "Q" },
+      { en: "Governments can simplify certification, offer tax reductions, and prefer social enterprises in public procurement. Consumers can look for clear labels and share honest reviews. Businesses also benefit from partnerships with larger companies that provide mentoring and stable contracts.", ko: "정부는 인증 절차를 간소화하고 세제 혜택을 주며 공공 조달에서 사회적 기업을 우대할 수 있습니다. 소비자는 분명한 표시를 확인하고 솔직한 후기를 남기면 됩니다. 대기업의 멘토링과 안정적인 계약을 통해 협력하는 것도 큰 도움이 됩니다.", role: "A" }
+    ],
+    vocab: [
+      { en: "social enterprise", ko: "사회적 기업" },
+      { en: "charity", ko: "자선 단체" },
+      { en: "donation", ko: "기부금" },
+      { en: "sustainable", ko: "지속 가능한" },
+      { en: "procurement", ko: "조달, 구매" }
+    ] },
+  { id: "AL-P3-13", level: "AL", part: 3, no: 13, title_ko: "미디어 리터러시 설문",
+    question: "A media education institute is conducting a survey about news literacy. Answer the questions.",
+    lines: [
+      { en: "How do you check whether online news is reliable?", ko: "온라인 뉴스가 믿을 만한지 어떻게 확인하시나요?", role: "Q" },
+      { en: "I first check the author and publication date, then see whether other trusted outlets report the same facts. If a headline makes me angry, I pause and read the whole article before sharing, because strong emotions are often a warning sign.", ko: "먼저 작성자와 게시 날짜를 확인하고 다른 신뢰할 만한 매체가 같은 사실을 보도하는지 살펴봅니다. 제목을 보고 화가 나면 공유하기 전에 잠시 멈추고 기사를 끝까지 읽어요. 강한 감정은 흔히 위험 신호이거든요.", role: "A" },
+      { en: "Why do false stories spread so quickly on social media?", ko: "거짓 이야기가 소셜 미디어에서 왜 이렇게 빨리 퍼질까요?", role: "Q" },
+      { en: "False stories are often designed to trigger shock or outrage, so people react before thinking critically. Algorithms reward high engagement, which pushes sensational posts to more users. In addition, people tend to trust information that confirms their existing beliefs, making them less likely to verify it.", ko: "거짓 이야기는 흔히 충격이나 분노를 유발하도록 만들어져 사람들이 비판적으로 생각하기 전에 반응합니다. 알고리즘이 높은 반응을 우대하므로 자극적인 게시물이 더 많은 사람에게 노출됩니다. 또한 사람들은 자신의 기존 신념을 뒷받침하는 정보를 믿는 경향이 있어 사실 확인을 덜 하게 됩니다.", role: "A" },
+      { en: "What should schools teach students about media?", ko: "학교는 미디어에 대해 학생들에게 무엇을 가르쳐야 할까요?", role: "Q" },
+      { en: "Schools should teach students to verify sources, recognize emotional manipulation, and understand how advertising works. Practical exercises, such as comparing two articles about the same event, are more effective than lectures alone. Students also need to learn how to express disagreement responsibly online.", ko: "학교는 출처 확인, 감정적 조작 알아보기, 광고의 작동 방식 이해를 가르쳐야 합니다. 같은 사건을 다룬 두 기사를 비교하는 실습이 강의만 하는 것보다 효과적입니다. 온라인에서 책임 있게 의견 차이를 표현하는 방법도 배워야 합니다.", role: "A" }
+    ],
+    vocab: [
+      { en: "reliable", ko: "믿을 만한, 신뢰할 수 있는" },
+      { en: "headline", ko: "제목, 헤드라인" },
+      { en: "outrage", ko: "분노, 격분" },
+      { en: "engagement", ko: "참여, 반응" },
+      { en: "verify", ko: "확인하다, 검증하다" }
+    ] },
+  { id: "AL-P3-14", level: "AL", part: 3, no: 14, title_ko: "주거비와 청년 주거 설문",
+    question: "An urban policy institute is surveying residents about housing costs. Answer the questions.",
+    lines: [
+      { en: "How has the cost of housing affected people in your area?", ko: "주거비 상승이 우리 지역 사람들에게 어떤 영향을 주고 있나요?", role: "Q" },
+      { en: "Rents have risen sharply over the past five years, forcing many young workers to live far from the city center. Some have moved back in with their parents, while others share small apartments with several roommates.", ko: "지난 5년간 집세가 크게 올라 많은 청년 노동자가 도심에서 멀리 나가 살고 있습니다. 부모 집으로 돌아간 사람도 있고 여러 명이 작은 아파트를 함께 쓰기도 합니다.", role: "A" },
+      { en: "What are the consequences of high housing costs for a city?", ko: "높은 주거비가 도시에 어떤 결과를 낳나요?", role: "Q" },
+      { en: "When essential workers cannot afford to live near their jobs, commuting becomes longer and companies struggle to hire staff. The city also becomes less diverse as lower-income residents are pushed out. Over time, this weakens the social fabric that makes urban life vibrant.", ko: "필수 인력이 일터 근처에 살 수 없게 되면 통근 시간이 길어지고 기업도 인력 구하기가 어려워집니다. 저소득 주민이 밀려나면서 도시의 구성도 덜 다양해집니다. 시간이 지나면 도시 생활을 활기차게 만드는 사회적 바탕이 약해집니다.", role: "A" },
+      { en: "Which policies would you recommend to make housing more affordable?", ko: "주거비 부담을 낮추기 위해 어떤 정책을 권하고 싶으신가요?", role: "Q" },
+      { en: "Cities should build more public rental housing and reform zoning rules to allow smaller, denser apartments near transit. Short-term rentals should be regulated more strictly so homes stay available for residents. Governments can also offer rent support for low-income households while expanding construction of affordable units.", ko: "도시는 공공 임대주택을 더 지어야 하고 교통 거점 근처에 더 작고 밀도 높은 아파트를 지을 수 있도록 용도 규제를 개선해야 합니다. 단기 임대를 더 엄격히 규제해 주거용 집이 주민에게 남도록 해야 하고요. 정부는 저소득 가구에 임대료 지원을 제공하면서 저렴한 주택 공급을 늘릴 수 있습니다.", role: "A" }
+    ],
+    vocab: [
+      { en: "housing cost", ko: "주거비" },
+      { en: "sharply", ko: "급격히" },
+      { en: "commute", ko: "통근" },
+      { en: "zoning", ko: "용도 지역 규제, 구역 지정" },
+      { en: "affordable", ko: "감당할 수 있는, 저렴한" }
+    ] },
+  { id: "AL-P3-15", level: "AL", part: 3, no: 15, title_ko: "인공지능과 창작 활동 설문",
+    question: "A creative industry forum is surveying people about artificial intelligence and art. Answer the questions.",
+    lines: [
+      { en: "How do you feel about artificial intelligence creating music, stories, or images?", ko: "인공지능이 음악, 이야기, 그림을 만드는 것에 대해 어떻게 생각하시나요?", role: "Q" },
+      { en: "I feel both curious and concerned. These tools can help artists explore ideas quickly and reduce repetitive work, but I worry that companies may replace human creators simply to save money.", ko: "호기심과 우려가 함께 듭니다. 이런 도구는 예술가가 아이디어를 빠르게 탐색하고 반복 작업을 줄이는 데 도움이 될 수 있지만, 기업이 비용을 줄이려고 창작자를 대체할까 봐 걱정됩니다.", role: "A" },
+      { en: "What should be considered when deciding whether AI-generated work can be protected by copyright?", ko: "인공지능이 만든 작품에 저작권을 인정할지 결정할 때 무엇을 고려해야 할까요?", role: "Q" },
+      { en: "The key question is how much meaningful human contribution was involved. If a person gave detailed instructions, selected, and edited the output, some protection may be justified. However, models are trained on existing works, so creators must be fairly compensated and their consent should be respected.", ko: "핵심은 사람이 얼마나 의미 있게 기여했는지입니다. 사람이 구체적으로 지시하고 결과물을 고르고 편집했다면 어느 정도 보호가 정당할 수 있습니다. 하지만 모델은 기존 작품으로 학습되므로 창작자에게 정당한 보상이 주어지고 동의가 존중되어야 합니다.", role: "A" },
+      { en: "How can young people prepare for careers in a world where AI tools are common?", ko: "인공지능 도구가 흔해진 세상에서 젊은이들은 어떻게 직업을 준비해야 할까요?", role: "Q" },
+      { en: "They should learn to use these tools critically instead of depending on them. Skills like asking good questions, judging quality, and combining ideas from different fields will become more valuable. Above all, they should develop their own voice and taste, because those qualities distinguish human creators from machines.", ko: "이런 도구에 의존하기보다 비판적으로 활용하는 법을 배워야 합니다. 좋은 질문을 던지고 품질을 판단하며 여러 분야의 아이디어를 결합하는 능력이 더 중요해질 것입니다. 무엇보다 자신만의 목소리와 안목을 키워야 합니다. 그것이 사람과 기계를 구분해 주기 때문입니다.", role: "A" }
+    ],
+    vocab: [
+      { en: "creator", ko: "창작자" },
+      { en: "contribution", ko: "기여, 기여분" },
+      { en: "justified", ko: "정당화되는" },
+      { en: "compensate", ko: "보상하다" },
+      { en: "distinguish", ko: "구별하다, 구분하다" }
+    ] },
+  { id: "IM-P4-07", level: "IM", part: 4, no: 7, title_ko: "겨울 아이스링크 운영 시간",
+    question: "Harbor Ice Rink — Saturday: 10:00 A.M.–8:00 P.M.; Sunday: 12:00–6:00 P.M.; Skates: $5 (children $3); Location: Harbor Park (changed from North Plaza); Closed on Mondays.",
+    lines: [
+      { en: "What time does the ice rink open on Saturday?", ko: "토요일 아이스링크는 몇 시에 여나요?", role: "Q" },
+      { en: "It opens at ten in the morning.", ko: "오전 10시에 열어요.", role: "A" },
+      { en: "Is the ice rink at North Plaza?", ko: "아이스링크가 노스 플라자에 있나요?", role: "Q" },
+      { en: "Actually, it is at Harbor Park this year. The location has changed from North Plaza.", ko: "사실은 올해 하버 공원에 있어요. 장소가 노스 플라자에서 바뀌었어요.", role: "A" },
+      { en: "What are the Saturday and Sunday hours, and how much are skates?", ko: "토요일과 일요일 운영 시간은 각각 언제이고 스케이트 대여비는 얼마인가요?", role: "Q" },
+      { en: "Saturday is open from 10 A.M. to 8 P.M., and Sunday is from noon to 6 P.M. Skates are five dollars for adults and three dollars for children.", ko: "토요일은 오전 10시부터 오후 8시까지, 일요일은 낮 12시부터 오후 6시까지예요. 스케이트는 어른 5달러, 어린이 3달러예요.", role: "A" }
+    ],
+    vocab: [
+      { en: "ice rink", ko: "아이스링크, 빙상장" },
+      { en: "skates", ko: "스케이트" },
+      { en: "location", ko: "장소, 위치" },
+      { en: "adult", ko: "성인, 어른" },
+      { en: "noon", ko: "정오, 낮 12시" }
+    ] },
+  { id: "IM-P4-08", level: "IM", part: 4, no: 8, title_ko: "커뮤니티 합창단 연습",
+    question: "Riverside Community Choir — Monday: 7:00 P.M., Room 3; Wednesday: 7:30 P.M., Room 5 (changed from Room 3); Concert: Saturday, 6:00 P.M., City Hall; Free to join.",
+    lines: [
+      { en: "When is the choir practice on Monday?", ko: "월요일 합창단 연습은 몇 시인가요?", role: "Q" },
+      { en: "It is at seven in the evening.", ko: "저녁 7시예요.", role: "A" },
+      { en: "Is Wednesday practice in Room 3?", ko: "수요일 연습은 3호실에서 하나요?", role: "Q" },
+      { en: "Actually, it is in Room 5 now. The room has changed from Room 3.", ko: "사실은 이제 5호실에서 해요. 3호실에서 바뀌었어요.", role: "A" },
+      { en: "What time are the Monday and Wednesday practices, and where is the concert?", ko: "월요일과 수요일 연습은 각각 몇 시이고, 연주회는 어디서 하나요?", role: "Q" },
+      { en: "Monday practice is at 7 P.M. and Wednesday is at 7:30 P.M. The concert is on Saturday at 6 P.M. at City Hall.", ko: "월요일 연습은 오후 7시, 수요일은 오후 7시 30분이에요. 연주회는 토요일 오후 6시 시청에서 해요.", role: "A" }
+    ],
+    vocab: [
+      { en: "choir", ko: "합창단" },
+      { en: "practice", ko: "연습" },
+      { en: "concert", ko: "연주회, 공연" },
+      { en: "join", ko: "가입하다, 참여하다" },
+      { en: "room", ko: "방, 호실" }
+    ] },
+  { id: "IM-P4-09", level: "IM", part: 4, no: 9, title_ko: "어린이 체스 교실",
+    question: "Kids Chess Club — Saturday: 10:00 A.M., Pine Room; Sunday: 11:00 A.M., Pine Room (changed from Oak Room); Fee: $20 for 4 classes; Ages: 7–12.",
+    lines: [
+      { en: "Where is the children's chess class on Saturday?", ko: "토요일 어린이 체스 교실은 어디에서 하나요?", role: "Q" },
+      { en: "It is in the Pine Room at ten in the morning.", ko: "오전 10시에 파인 룸에서 해요.", role: "A" },
+      { en: "Is the Sunday class in the Oak Room?", ko: "일요일 수업은 오크 룸에서 하나요?", role: "Q" },
+      { en: "Actually, it is in the Pine Room. The room was changed from the Oak Room.", ko: "사실은 파인 룸에서 해요. 오크 룸에서 파인 룸으로 바뀌었어요.", role: "A" },
+      { en: "What do the Saturday and Sunday classes cost, and who can join?", ko: "토요일과 일요일 수업 비용은 얼마이고 누가 참여할 수 있나요?", role: "Q" },
+      { en: "Both classes cost twenty dollars for four lessons. Children from seven to twelve years old can join.", ko: "두 수업 모두 네 번에 20달러예요. 7살부터 12살까지 아이들이 참여할 수 있어요.", role: "A" }
+    ],
+    vocab: [
+      { en: "chess", ko: "체스" },
+      { en: "class", ko: "수업" },
+      { en: "ages", ko: "연령대" },
+      { en: "lesson", ko: "수업, 레슨" },
+      { en: "join", ko: "참여하다" }
+    ] },
+  { id: "IM-P4-10", level: "IM", part: 4, no: 10, title_ko: "손편지 쓰기 교실",
+    question: "Letter Writing Workshop — Saturday: 2:00 P.M., Room 201; Sunday: 11:00 A.M., Room 204 (moved from Room 201); Fee: $12; Materials included.",
+    lines: [
+      { en: "When does the letter writing workshop start on Saturday?", ko: "토요일 손편지 쓰기 교실은 몇 시에 시작하나요?", role: "Q" },
+      { en: "It starts at two in the afternoon.", ko: "오후 2시에 시작해요.", role: "A" },
+      { en: "Is the Sunday workshop in Room 201?", ko: "일요일 교실은 201호에서 하나요?", role: "Q" },
+      { en: "Actually, it moved to Room 204. The room changed from 201 to 204.", ko: "사실은 204호로 옮겼어요. 201호에서 204호로 바뀌었어요.", role: "A" },
+      { en: "What are the times of both classes, and do we need to bring anything?", ko: "두 수업 시간은 각각 언제이고, 무엇을 가져와야 하나요?", role: "Q" },
+      { en: "Saturday is at 2 P.M. and Sunday is at 11 A.M. You do not need to bring anything, because materials are included for twelve dollars.", ko: "토요일은 오후 2시, 일요일은 오전 11시예요. 12달러에 재료가 포함되어 있으니 따로 가져올 것은 없어요.", role: "A" }
+    ],
+    vocab: [
+      { en: "workshop", ko: "교실, 워크숍" },
+      { en: "moved", ko: "옮겨진" },
+      { en: "materials", ko: "재료" },
+      { en: "included", ko: "포함된" },
+      { en: "bring", ko: "가져오다" }
+    ] },
+  { id: "IM-P4-11", level: "IM", part: 4, no: 11, title_ko: "무료 세차 봉사 행사",
+    question: "Community Car Wash — Sunday: 9:00 A.M.–1:00 P.M., School Parking Lot (changed from Town Square); Free for teachers and seniors; Other cars: $8.",
+    lines: [
+      { en: "Where is the car wash on Sunday?", ko: "일요일 세차 행사는 어디에서 하나요?", role: "Q" },
+      { en: "It is at the school parking lot from nine to one.", ko: "오전 9시부터 오후 1시까지 학교 주차장에서 해요.", role: "A" },
+      { en: "Is the car wash at Town Square?", ko: "세차 행사가 타운 스퀘어에서 하나요?", role: "Q" },
+      { en: "Actually, it is at the school parking lot. The place changed from Town Square.", ko: "사실은 학교 주차장에서 해요. 장소가 타운 스퀘어에서 바뀌었어요.", role: "A" },
+      { en: "How much is the car wash, and who gets it for free?", ko: "세차 비용은 얼마이고 누가 무료로 받나요?", role: "Q" },
+      { en: "It is eight dollars for most cars. Teachers and people over sixty-five can get it for free.", ko: "대부분의 차는 8달러예요. 선생님과 65세 이상 어르신은 무료로 받을 수 있어요.", role: "A" }
+    ],
+    vocab: [
+      { en: "car wash", ko: "세차" },
+      { en: "parking lot", ko: "주차장" },
+      { en: "square", ko: "광장" },
+      { en: "senior", ko: "어르신, 노인" },
+      { en: "free", ko: "무료의" }
+    ] },
+  { id: "IM-P4-12", level: "IM", part: 4, no: 12, title_ko: "아침 등산 모임",
+    question: "Morning Hiking Group — Sunday: 6:00 A.M., East Gate; Distance: 5 km; Meeting Point: East Gate (changed from West Gate); Free; Bring water.",
+    lines: [
+      { en: "What time does the hiking group meet on Sunday?", ko: "일요일 등산 모임은 몇 시에 만나나요?", role: "Q" },
+      { en: "We meet at six in the morning.", ko: "아침 6시에 만나요.", role: "A" },
+      { en: "Do we meet at the West Gate?", ko: "웨스트 게이트에서 만나나요?", role: "Q" },
+      { en: "Actually, we meet at the East Gate now. The meeting point changed from the West Gate.", ko: "사실은 이제 이스트 게이트에서 만나요. 만나는 곳이 웨스트 게이트에서 바뀌었어요.", role: "A" },
+      { en: "How long is the hike, and what should I bring?", ko: "등산 코스는 얼마나 길고 무엇을 가져와야 하나요?", role: "Q" },
+      { en: "It is about five kilometers and takes two hours. It is free, but please bring water and wear good shoes.", ko: "5킬로미터 정도이고 두 시간 걸려요. 무료지만 물을 챙겨 오시고 편한 신발을 신어 주세요.", role: "A" }
+    ],
+    vocab: [
+      { en: "hiking", ko: "등산, 하이킹" },
+      { en: "meet", ko: "만나다" },
+      { en: "gate", ko: "문, 출입구" },
+      { en: "distance", ko: "거리" },
+      { en: "kilometer", ko: "킬로미터" }
+    ] },
+  { id: "IM-P4-13", level: "IM", part: 4, no: 13, title_ko: "주말 플리마켓 이용 안내",
+    question: "Riverside Flea Market — Saturday: 9:00 A.M.–3:00 P.M.; Booth Fee: $15 (changed from $10); Location: Riverside Park; Setup at 8:00 A.M.",
+    lines: [
+      { en: "When does the flea market open on Saturday?", ko: "토요일 플리마켓은 몇 시에 여나요?", role: "Q" },
+      { en: "It opens at nine in the morning and closes at three.", ko: "오전 9시에 열고 오후 3시에 닫아요.", role: "A" },
+      { en: "Is the booth fee ten dollars?", ko: "부스 이용료가 10달러인가요?", role: "Q" },
+      { en: "Actually, it is fifteen dollars this year. The fee changed from ten dollars.", ko: "사실은 올해 15달러예요. 이용료가 10달러에서 바뀌었어요.", role: "A" },
+      { en: "Where is the market, and when can sellers set up?", ko: "시장은 어디서 열리고 판매자는 언제 준비할 수 있나요?", role: "Q" },
+      { en: "It is at Riverside Park. Sellers can set up their tables at eight in the morning.", ko: "리버사이드 공원에서 열어요. 판매자는 아침 8시에 테이블을 준비할 수 있어요.", role: "A" }
+    ],
+    vocab: [
+      { en: "flea market", ko: "벼룩시장, 플리마켓" },
+      { en: "booth", ko: "부스, 판매대" },
+      { en: "fee", ko: "요금, 이용료" },
+      { en: "seller", ko: "판매자" },
+      { en: "set up", ko: "설치하다, 준비하다" }
+    ] },
+  { id: "IM-P4-14", level: "IM", part: 4, no: 14, title_ko: "세탁소 주말 픽업 안내",
+    question: "Bright Clean Laundry — Saturday: 9:00 A.M.–5:00 P.M.; Sunday: 10:00 A.M.–2:00 P.M. (changed from closed); Pickup Fee: $2; Location: Oak Street.",
+    lines: [
+      { en: "What are the Saturday hours at Bright Clean Laundry?", ko: "브라이트 클린 세탁소의 토요일 운영 시간은 어떻게 되나요?", role: "Q" },
+      { en: "We are open from nine in the morning to five in the afternoon.", ko: "오전 9시부터 오후 5시까지 열어요.", role: "A" },
+      { en: "Is the laundry closed on Sunday?", ko: "일요일에는 문을 닫나요?", role: "Q" },
+      { en: "Actually, we are open on Sunday now. We changed from closed to ten to two.", ko: "사실은 이제 일요일에도 열어요. 휴무에서 오전 10시부터 오후 2시까지로 바뀌었어요.", role: "A" },
+      { en: "How much is pickup, and where is the shop?", ko: "픽업 서비스는 얼마이고 가게는 어디에 있나요?", role: "Q" },
+      { en: "Pickup is two dollars. The shop is on Oak Street, next to the flower shop.", ko: "픽업은 2달러예요. 가게는 꽃집 옆 오크 가에 있어요.", role: "A" }
+    ],
+    vocab: [
+      { en: "laundry", ko: "세탁소, 빨래" },
+      { en: "closed", ko: "문을 닫은, 휴무인" },
+      { en: "pickup", ko: "찾아가는 서비스, 픽업" },
+      { en: "shop", ko: "가게" },
+      { en: "next to", ko: "~옆에" }
+    ] },
+  { id: "IM-P4-15", level: "IM", part: 4, no: 15, title_ko: "주말 테니스 코트 예약",
+    question: "Valley Tennis Courts — Saturday: $8 per hour; Sunday: $10 per hour (changed from $12); Hours: 7:00 A.M.–9:00 P.M.; Book online or at the office.",
+    lines: [
+      { en: "How much does a tennis court cost on Saturday?", ko: "토요일 테니스 코트는 한 시간에 얼마인가요?", role: "Q" },
+      { en: "It is eight dollars per hour.", ko: "한 시간에 8달러예요.", role: "A" },
+      { en: "Is Sunday twelve dollars per hour?", ko: "일요일은 한 시간에 12달러인가요?", role: "Q" },
+      { en: "Actually, Sunday is ten dollars now. The price changed from twelve dollars.", ko: "사실은 이제 일요일이 10달러예요. 가격이 12달러에서 바뀌었어요.", role: "A" },
+      { en: "What are the court hours, and how can I book one?", ko: "코트 운영 시간은 언제이고 어떻게 예약하나요?", role: "Q" },
+      { en: "The courts are open from seven in the morning to nine at night. You can book online or at the office.", ko: "코트는 아침 7시부터 밤 9시까지 열어요. 온라인이나 사무실에서 예약할 수 있어요.", role: "A" }
+    ],
+    vocab: [
+      { en: "tennis court", ko: "테니스 코트" },
+      { en: "per hour", ko: "한 시간당" },
+      { en: "price", ko: "가격" },
+      { en: "book", ko: "예약하다" },
+      { en: "office", ko: "사무실" }
+    ] },
+  { id: "IH-P4-07", level: "IH", part: 4, no: 7, title_ko: "시립 동물원 야간 개장",
+    question: "City Zoo Summer Nights — Friday: 6:00 P.M.–9:30 P.M.; Saturday: 5:30 P.M.–9:30 P.M. (changed from 7:00 P.M.); Last entry: 8:30 P.M.; Members free, others $9; Lion talk at 7:00 P.M. in the outdoor theater.",
+    lines: [
+      { en: "What time does the zoo open on Friday evening?", ko: "금요일 저녁 동물원은 몇 시에 문을 여나요?", role: "Q" },
+      { en: "It opens at six p.m. and closes at nine thirty.", ko: "오후 6시에 열고 오후 9시 30분에 닫아요.", role: "A" },
+      { en: "Does the zoo open at seven p.m. on Saturday?", ko: "토요일에는 오후 7시에 여나요?", role: "Q" },
+      { en: "Actually, it opens at five thirty now. The opening time changed from seven to five thirty.", ko: "사실은 이제 오후 5시 30분에 열어요. 개장 시간이 7시에서 5시 30분으로 바뀌었어요.", role: "A" },
+      { en: "What time is the lion talk, and where is it held?", ko: "사자 이야기 행사는 몇 시에 어디서 하나요?", role: "Q" },
+      { en: "The lion talk is at seven p.m. in the outdoor theater. Please remember that the last entry is at eight thirty.", ko: "사자 이야기는 오후 7시 야외 극장에서 해요. 마지막 입장은 오후 8시 30분이라는 점도 기억해 주세요.", role: "A" }
+    ],
+    vocab: [
+      { en: "summer nights", ko: "여름 야간 개장" },
+      { en: "last entry", ko: "마지막 입장" },
+      { en: "outdoor theater", ko: "야외 극장" },
+      { en: "opening time", ko: "개장 시간" },
+      { en: "changed", ko: "바뀐, 변경된" }
+    ] },
+  { id: "IH-P4-08", level: "IH", part: 4, no: 8, title_ko: "시민 오케스트라 오디션",
+    question: "Northside Civic Orchestra — Auditions: Saturday, 1:00 P.M., Music Hall; Sunday callbacks: 3:00 P.M., Room 12 (changed from Room 8); Prepare: one short piece; Results by email.",
+    lines: [
+      { en: "When and where are the orchestra auditions?", ko: "오케스트라 오디션은 언제 어디서 하나요?", role: "Q" },
+      { en: "The first auditions are on Saturday at one p.m. in the Music Hall.", ko: "첫 오디션은 토요일 오후 1시 뮤직 홀에서 해요.", role: "A" },
+      { en: "Are Sunday callbacks in Room 8?", ko: "일요일 2차 오디션은 8호실에서 하나요?", role: "Q" },
+      { en: "Actually, the callbacks are in Room 12. The room changed from Room 8.", ko: "사실은 2차 오디션이 12호실에서 진행돼요. 8호실에서 바뀌었어요.", role: "A" },
+      { en: "What should musicians prepare for the audition?", ko: "연주자들은 오디션을 위해 무엇을 준비해야 하나요?", role: "Q" },
+      { en: "You need to prepare one short piece of your choice and bring two copies of the music. The result will be sent by email.", ko: "원하는 짧은 곡 한 개를 준비하고 악보 두 부를 가져오세요. 결과는 이메일로 보내 드려요.", role: "A" }
+    ],
+    vocab: [
+      { en: "civic orchestra", ko: "시민 오케스트라" },
+      { en: "audition", ko: "오디션" },
+      { en: "callback", ko: "2차 오디션, 재시험" },
+      { en: "piece", ko: "곡, 작품" },
+      { en: "result", ko: "결과" }
+    ] },
+  { id: "IH-P4-09", level: "IH", part: 4, no: 9, title_ko: "겨울 스키 강습 일정",
+    question: "Pine Ridge Ski School — Saturday: Beginner class 9:00 A.M., Intermediate 11:00 A.M.; Sunday: Kids class 10:00 A.M. (changed from 9:00 A.M.); Meet at the Ski Shop; Rental: $20.",
+    lines: [
+      { en: "What time is the beginner ski class on Saturday?", ko: "토요일 초급 스키 강습은 몇 시인가요?", role: "Q" },
+      { en: "The beginner class starts at nine in the morning at the Ski Shop.", ko: "초급 강습은 아침 9시 스키 숍에서 시작해요.", role: "A" },
+      { en: "Does the kids class start at nine a.m. on Sunday?", ko: "일요일 어린이 강습은 오전 9시에 시작하나요?", role: "Q" },
+      { en: "Actually, it starts at ten a.m. on Sunday. The time changed from nine to ten.", ko: "사실은 일요일에 오전 10시에 시작해요. 시간이 9시에서 10시로 바뀌었어요.", role: "A" },
+      { en: "How much is ski rental, and where do students meet?", ko: "스키 대여는 얼마이고 학생들은 어디서 만나나요?", role: "Q" },
+      { en: "Rental is twenty dollars, and all classes meet in front of the Ski Shop fifteen minutes early.", ko: "대여비는 20달러이고 모든 강습은 15분 전 스키 숍 앞에서 모여요.", role: "A" }
+    ],
+    vocab: [
+      { en: "ski", ko: "스키, 스키를 타다" },
+      { en: "beginner", ko: "초급자, 초보" },
+      { en: "intermediate", ko: "중급의" },
+      { en: "rental", ko: "대여, 임대" },
+      { en: "meet", ko: "모이다, 만나다" }
+    ] },
+  { id: "IH-P4-10", level: "IH", part: 4, no: 10, title_ko: "대학 입학 설명회",
+    question: "Greenwood College Open House — Saturday: Welcome 9:30 A.M., Main Hall; Campus tours 11:00 A.M.; Financial Aid talk 1:00 P.M. (moved from 2:00 P.M.); Parking: Lot C.",
+    lines: [
+      { en: "What time does the college open house begin?", ko: "대학 입학 설명회는 몇 시에 시작하나요?", role: "Q" },
+      { en: "It begins at nine thirty a.m. with a welcome talk in the Main Hall.", ko: "오전 9시 30분 메인 홀 환영사로 시작해요.", role: "A" },
+      { en: "Is the financial aid talk at two p.m.?", ko: "학비 지원 설명회는 오후 2시인가요?", role: "Q" },
+      { en: "Actually, it moved to the afternoon at one. The time changed from two to one.", ko: "사실은 오후 1시로 옮겨졌어요. 시간이 2시에서 1시로 바뀌었어요.", role: "A" },
+      { en: "When are the campus tours, and where should visitors park?", ko: "캠퍼스 투어는 언제이고 방문객은 어디에 주차해야 하나요?", role: "Q" },
+      { en: "Campus tours start at eleven a.m., and visitors should park in Lot C behind the library.", ko: "캠퍼스 투어는 오전 11시에 시작하고 방문객은 도서관 뒤 C 주차장에 주차해 주세요.", role: "A" }
+    ],
+    vocab: [
+      { en: "open house", ko: "설명회, 개방 행사" },
+      { en: "campus tour", ko: "캠퍼스 투어" },
+      { en: "financial aid", ko: "학비 지원, 장학금" },
+      { en: "welcome", ko: "환영사, 환영" },
+      { en: "park", ko: "주차하다" }
+    ] },
+  { id: "IH-P4-11", level: "IH", part: 4, no: 11, title_ko: "미술 공예 박람회",
+    question: "Spring Craft Fair — Saturday: 10:00 A.M.–6:00 P.M., Convention Hall; Sunday: 10:00 A.M.–5:00 P.M.; Woodworking demo 2:00 P.M. (changed from 1:00 P.M.); Free entry.",
+    lines: [
+      { en: "Where is the Spring Craft Fair held?", ko: "봄 공예 박람회는 어디에서 열리나요?", role: "Q" },
+      { en: "It is held at the Convention Hall on Saturday and Sunday.", ko: "토요일과 일요일 컨벤션 홀에서 열려요.", role: "A" },
+      { en: "Is the woodworking demonstration at one p.m.?", ko: "목공 시연은 오후 1시인가요?", role: "Q" },
+      { en: "Actually, it is at two p.m. on Saturday. The time changed from one to two.", ko: "사실은 토요일 오후 2시예요. 시간이 1시에서 2시로 바뀌었어요.", role: "A" },
+      { en: "What are the fair hours on both days, and is there an entry fee?", ko: "이틀 행사 시간은 각각 어떻게 되고 입장료가 있나요?", role: "Q" },
+      { en: "Saturday is open from ten to six, and Sunday from ten to five. Entry is free for everyone.", ko: "토요일은 10시부터 6시까지, 일요일은 10시부터 5시까지예요. 입장은 모두 무료예요.", role: "A" }
+    ],
+    vocab: [
+      { en: "craft fair", ko: "공예 박람회" },
+      { en: "convention hall", ko: "컨벤션 홀, 전시장" },
+      { en: "demonstration", ko: "시연, 시범" },
+      { en: "entry", ko: "입장" },
+      { en: "free", ko: "무료의" }
+    ] },
+  { id: "IH-P4-12", level: "IH", part: 4, no: 12, title_ko: "지역 수영 대회 자원봉사 일정",
+    question: "Bay Swim Meet Volunteers — Saturday: 7:00 A.M. check-in, Pool Entrance; Sunday: 8:00 A.M. (changed from 7:00 A.M.); Briefing 30 minutes before; Shifts 4 hours.",
+    lines: [
+      { en: "What time should volunteers check in on Saturday?", ko: "토요일 자원봉사자는 몇 시에 도착해야 하나요?", role: "Q" },
+      { en: "Please check in at seven a.m. at the pool entrance.", ko: "오전 7시 수영장 입구에서 도착 확인을 해 주세요.", role: "A" },
+      { en: "Is Sunday check-in also at seven a.m.?", ko: "일요일 도착 시간도 오전 7시인가요?", role: "Q" },
+      { en: "Actually, Sunday check-in is at eight a.m. The time changed from seven to eight.", ko: "사실은 일요일 도착 시간이 오전 8시예요. 7시에서 8시로 바뀌었어요.", role: "A" },
+      { en: "How long is each shift, and when is the briefing?", ko: "근무 시간은 얼마나 되고 사전 교육은 언제 하나요?", role: "Q" },
+      { en: "Each shift lasts four hours, and the briefing is thirty minutes before your shift starts.", ko: "근무는 한 조당 4시간이고 사전 교육은 근무 시작 30분 전에 해요.", role: "A" }
+    ],
+    vocab: [
+      { en: "volunteer", ko: "자원봉사자" },
+      { en: "check in", ko: "도착 확인하다, 등록하다" },
+      { en: "briefing", ko: "사전 설명, 브리핑" },
+      { en: "shift", ko: "근무 조, 교대 시간" },
+      { en: "pool", ko: "수영장" }
+    ] },
+  { id: "IH-P4-13", level: "IH", part: 4, no: 13, title_ko: "사진 동호회 전시 준비 일정",
+    question: "Photo Club Exhibition — Print drop-off: Wednesday 5:00–8:00 P.M., Art Room; Frame night: Thursday 6:30 P.M., Art Room (changed from Studio 2); Opening: Saturday 4:00 P.M.",
+    lines: [
+      { en: "When can members drop off their photos for the exhibition?", ko: "회원들은 전시 사진을 언제 제출할 수 있나요?", role: "Q" },
+      { en: "Members can bring prints on Wednesday between five and eight p.m. at the Art Room.", ko: "회원은 수요일 오후 5시부터 8시까지 아트 룸에 인화 사진을 가져오면 돼요.", role: "A" },
+      { en: "Is frame night in Studio 2?", ko: "액자 작업의 밤은 스튜디오 2에서 하나요?", role: "Q" },
+      { en: "Actually, it is in the Art Room this time. The place changed from Studio 2.", ko: "사실은 이번에는 아트 룸에서 해요. 장소가 스튜디오 2에서 바뀌었어요.", role: "A" },
+      { en: "What time does frame night start, and when is the exhibition opening?", ko: "액자 작업은 몇 시에 시작하고 전시 개막은 언제인가요?", role: "Q" },
+      { en: "Frame night starts at six thirty p.m. on Thursday, and the opening is on Saturday at four p.m.", ko: "액자 작업은 목요일 오후 6시 30분에 시작하고 개막은 토요일 오후 4시예요.", role: "A" }
+    ],
+    vocab: [
+      { en: "drop off", ko: "맡기다, 제출하다" },
+      { en: "print", ko: "인화 사진, 인쇄물" },
+      { en: "frame", ko: "액자, 틀" },
+      { en: "exhibition", ko: "전시회" },
+      { en: "opening", ko: "개막" }
+    ] },
+  { id: "IH-P4-14", level: "IH", part: 4, no: 14, title_ko: "주말 건축 모형 교실",
+    question: "Mini City Model Workshop — Saturday: 10:00 A.M., Design Lab; Sunday: 1:00 P.M., Design Lab (changed from Room 4); Fee: $18; Ages 10 and up; Register by Thursday.",
+    lines: [
+      { en: "When does the model building workshop start on Saturday?", ko: "토요일 모형 만들기 교실은 몇 시에 시작하나요?", role: "Q" },
+      { en: "It starts at ten in the morning in the Design Lab.", ko: "오전 10시 디자인 랩에서 시작해요.", role: "A" },
+      { en: "Is Sunday's workshop in Room 4?", ko: "일요일 교실은 4호실에서 하나요?", role: "Q" },
+      { en: "Actually, Sunday's workshop is in the Design Lab too. The room changed from Room 4.", ko: "사실은 일요일 교실도 디자인 랩에서 해요. 4호실에서 바뀌었어요.", role: "A" },
+      { en: "How much is the fee, and who can take the class?", ko: "수강료는 얼마이고 누가 들을 수 있나요?", role: "Q" },
+      { en: "The fee is eighteen dollars, and children ten years old and older can join. Please register by Thursday.", ko: "수강료는 18달러이고 10살 이상이면 참여할 수 있어요. 목요일까지 등록해 주세요.", role: "A" }
+    ],
+    vocab: [
+      { en: "model", ko: "모형, 모델" },
+      { en: "design lab", ko: "디자인 랩, 설계실" },
+      { en: "fee", ko: "수강료, 요금" },
+      { en: "register", ko: "등록하다" },
+      { en: "and up", ko: "~이상" }
+    ] },
+  { id: "IH-P4-15", level: "IH", part: 4, no: 15, title_ko: "시민 정원 가꾸기 워크숍",
+    question: "Community Garden Workshop — Saturday: 9:30 A.M., Greenhouse; Sunday: 10:30 A.M., Greenhouse (changed from 9:30 A.M.); Tools provided; Bring gloves; Free for residents.",
+    lines: [
+      { en: "Where is the community garden workshop held on Saturday?", ko: "토요일 정원 가꾸기 워크숍은 어디에서 하나요?", role: "Q" },
+      { en: "It is at the Greenhouse at nine thirty a.m.", ko: "오전 9시 30분 그린하우스에서 해요.", role: "A" },
+      { en: "Does the Sunday workshop start at nine thirty?", ko: "일요일 워크숍도 9시 30분에 시작하나요?", role: "Q" },
+      { en: "Actually, Sunday starts at ten thirty a.m. The time changed from nine thirty to ten thirty.", ko: "사실은 일요일은 오전 10시 30분에 시작해요. 9시 30분에서 10시 30분으로 바뀌었어요.", role: "A" },
+      { en: "Do we need to bring tools, and is there a cost?", ko: "도구를 가져가야 하나요, 그리고 비용이 있나요?", role: "Q" },
+      { en: "Tools are provided, but please bring your own gloves. The workshop is free for local residents.", ko: "도구는 제공되지만 장갑은 직접 챙겨 주세요. 지역 주민에게는 무료예요.", role: "A" }
+    ],
+    vocab: [
+      { en: "greenhouse", ko: "온실, 그린하우스" },
+      { en: "tool", ko: "도구, 공구" },
+      { en: "provide", ko: "제공하다" },
+      { en: "gloves", ko: "장갑" },
+      { en: "local resident", ko: "지역 주민" }
+    ] },
+  { id: "AL-P4-07", level: "AL", part: 4, no: 7, title_ko: "미래 교통 박람회",
+    question: "Future Mobility Expo — Thursday: Opening 10:00 A.M., Hall B (changed from Hall A); Autonomous Bus Demo 1:30 P.M.; Friday: Policy Panel 11:00 A.M., Room 301; Registration free for students; Public day Saturday 9:00 A.M.–5:00 P.M.",
+    lines: [
+      { en: "When and where does the Future Mobility Expo open on Thursday?", ko: "목요일 미래 교통 박람회는 언제 어디서 개막하나요?", role: "Q" },
+      { en: "The opening ceremony begins at ten a.m. in Hall B.", ko: "개막식은 오전 10시 B홀에서 시작합니다.", role: "A" },
+      { en: "I understood the opening ceremony would be in Hall A.", ko: "개막식이 A홀에서 열린다고 알고 있었는데요.", role: "Q" },
+      { en: "Actually, it has been moved to Hall B because more exhibitors are expected. The venue changed from Hall A to Hall B.", ko: "사실은 더 많은 전시 업체가 참가할 예정이라 B홀로 옮겨졌습니다. 장소가 A홀에서 B홀로 변경되었습니다.", role: "A" },
+      { en: "Could you tell me about the autonomous bus demonstration and the Friday policy panel?", ko: "자율주행 버스 시연과 금요일 정책 토론에 대해 알려 주시겠어요?", role: "Q" },
+      { en: "Certainly. The autonomous bus demonstration is at one thirty p.m. on Thursday, and the policy panel is at eleven a.m. on Friday in Room 301. Registration is free for students.", ko: "물론입니다. 자율주행 버스 시연은 목요일 오후 1시 30분에, 정책 토론은 금요일 오전 11시 301호에서 열립니다. 학생은 무료로 등록할 수 있습니다.", role: "A" }
+    ],
+    vocab: [
+      { en: "expo", ko: "박람회" },
+      { en: "exhibitor", ko: "참가 업체, 전시자" },
+      { en: "venue", ko: "장소, 행사장" },
+      { en: "autonomous", ko: "자율주행의, 자율적인" },
+      { en: "demonstration", ko: "시연" }
+    ] },
+  { id: "AL-P4-08", level: "AL", part: 4, no: 8, title_ko: "시민 참여 예산 설명회",
+    question: "Participatory Budgeting Forum — Wednesday: 7:00 P.M., Civic Center; Neighborhood Grants Q&A 8:00 P.M.; Saturday Workshop 10:00 A.M. (changed from 11:00 A.M.), Room 105; Voting opens Monday.",
+    lines: [
+      { en: "When is the participatory budgeting forum this week?", ko: "이번 주 시민 참여 예산 설명회는 언제인가요?", role: "Q" },
+      { en: "It is on Wednesday at seven p.m. at the Civic Center.", ko: "수요일 오후 7시 시민회관에서 열립니다.", role: "A" },
+      { en: "Is the Saturday workshop at eleven in the morning?", ko: "토요일 워크숍은 오전 11시인가요?", role: "Q" },
+      { en: "Actually, it now starts at ten a.m. The time was changed from eleven to ten.", ko: "사실은 이제 오전 10시에 시작합니다. 시간이 11시에서 10시로 변경되었습니다.", role: "A" },
+      { en: "What happens after the main forum, and when can residents vote?", ko: "본 설명회 이후에는 어떤 일이 있고 주민들은 언제 투표할 수 있나요?", role: "Q" },
+      { en: "A neighborhood grants question-and-answer session follows at eight p.m., and the Saturday workshop is in Room 105. Online voting opens next Monday and runs for two weeks.", ko: "오후 8시에는 지역 보조금 질의응답이 이어지고 토요일 워크숍은 105호에서 열립니다. 온라인 투표는 다음 주 월요일에 시작해 2주간 진행됩니다.", role: "A" }
+    ],
+    vocab: [
+      { en: "participatory", ko: "참여형의, 시민 참여의" },
+      { en: "budgeting", ko: "예산 편성" },
+      { en: "civic center", ko: "시민회관" },
+      { en: "grant", ko: "보조금, 지원금" },
+      { en: "voting", ko: "투표" }
+    ] },
+  { id: "AL-P4-09", level: "AL", part: 4, no: 9, title_ko: "지역 예술 기금 심사 일정",
+    question: "Regional Arts Fund Review — Tuesday: Panel Session 1:00 P.M., Gallery Annex (changed from Conference Room); Thursday: Final Decisions 3:00 P.M.; Public presentations Friday 9:30 A.M.; Applicants notified by November 20.",
+    lines: [
+      { en: "Where is the first Arts Fund panel session on Tuesday?", ko: "화요일 첫 예술 기금 심사는 어디에서 열리나요?", role: "Q" },
+      { en: "It takes place at one p.m. in the Gallery Annex.", ko: "오후 1시 갤러리 별관에서 열립니다.", role: "A" },
+      { en: "Wasn't the panel session scheduled in the Conference Room?", ko: "심사가 회의실에서 예정되어 있지 않았나요?", role: "Q" },
+      { en: "Actually, it was moved to the Gallery Annex to accommodate the public. The location changed from the Conference Room.", ko: "사실은 주민 공개를 위해 갤러리 별관으로 옮겨졌습니다. 장소가 회의실에서 변경되었습니다.", role: "A" },
+      { en: "What are the dates for the final decisions, public presentations, and applicant notifications?", ko: "최종 결정, 공개 발표, 신청자 통보 날짜는 각각 언제인가요?", role: "Q" },
+      { en: "The final decisions are on Thursday at three p.m., public presentations are Friday at nine thirty a.m., and applicants will be notified by November twentieth.", ko: "최종 결정은 목요일 오후 3시, 공개 발표는 금요일 오전 9시 30분이며 신청자에게는 11월 20일까지 통보됩니다.", role: "A" }
+    ],
+    vocab: [
+      { en: "panel", ko: "심사위원단, 패널" },
+      { en: "annex", ko: "별관, 부속 건물" },
+      { en: "accommodate", ko: "수용하다, 편의를 도모하다" },
+      { en: "notification", ko: "통보, 알림" },
+      { en: "applicant", ko: "신청자" }
+    ] },
+  { id: "AL-P4-10", level: "AL", part: 4, no: 10, title_ko: "재생 에너지 투자 포럼",
+    question: "Renewable Energy Investment Forum — Friday: Registration 8:30 A.M., Riverfront Hotel; Keynote 9:15 A.M., Grand Ballroom (changed from East Hall); Solar Panel 2:00 P.M.; Investor Meetings 4:30 P.M.; Fee $75.",
+    lines: [
+      { en: "What time does registration open for the renewable energy forum?", ko: "재생 에너지 포럼 등록은 몇 시에 시작하나요?", role: "Q" },
+      { en: "Registration opens at eight thirty a.m. at the Riverfront Hotel.", ko: "오전 8시 30분 리버프런트 호텔에서 등록을 시작합니다.", role: "A" },
+      { en: "Is the keynote speech in the East Hall?", ko: "기조연설은 이스트 홀에서 하나요?", role: "Q" },
+      { en: "Actually, it is in the Grand Ballroom this year. The venue changed from the East Hall.", ko: "사실은 올해 그랜드 볼룸에서 진행됩니다. 장소가 이스트 홀에서 변경되었습니다.", role: "A" },
+      { en: "Could you confirm the afternoon schedule and the registration fee?", ko: "오후 일정과 등록비를 확인해 주시겠어요?", role: "Q" },
+      { en: "The solar panel begins at two p.m., followed by investor meetings at four thirty p.m. The registration fee is seventy-five dollars, including lunch and all materials.", ko: "태양광 패널은 오후 2시에 시작하고 오후 4시 30분에 투자자 미팅이 이어집니다. 등록비는 점심과 모든 자료를 포함해 75달러입니다.", role: "A" }
+    ],
+    vocab: [
+      { en: "renewable energy", ko: "재생 에너지" },
+      { en: "keynote", ko: "기조연설" },
+      { en: "panel", ko: "토론회, 패널" },
+      { en: "registration fee", ko: "등록비" },
+      { en: "confirm", ko: "확인하다" }
+    ] },
+  { id: "AL-P4-11", level: "AL", part: 4, no: 11, title_ko: "디지털 인문학 워크숍",
+    question: "Digital Humanities Workshop — Monday: Introduction 10:00 A.M., Library Lab 2; Tuesday: Text Analysis 1:30 P.M. (changed from 10:00 A.M.); Wednesday: Project Showcase 3:00 P.M.; Free; Laptop required.",
+    lines: [
+      { en: "When does the Digital Humanities Workshop begin on Monday?", ko: "월요일 디지털 인문학 워크숍은 몇 시에 시작하나요?", role: "Q" },
+      { en: "It begins at ten a.m. in Library Lab 2.", ko: "오전 10시 도서관 2호 실습실에서 시작합니다.", role: "A" },
+      { en: "Is Tuesday's text analysis session at ten in the morning?", ko: "화요일 텍스트 분석 수업은 오전 10시인가요?", role: "Q" },
+      { en: "Actually, it has been moved to one thirty p.m. The time changed from ten to one thirty.", ko: "사실은 오후 1시 30분으로 옮겨졌습니다. 시간이 10시에서 1시 30분으로 변경되었습니다.", role: "A" },
+      { en: "What is scheduled for Wednesday, and do participants need to bring anything?", ko: "수요일에는 무엇이 예정되어 있고 참가자는 무엇을 준비해야 하나요?", role: "Q" },
+      { en: "Wednesday is the project showcase at three p.m. The workshop is free, but you must bring your own laptop.", ko: "수요일 오후 3시에는 프로젝트 발표회가 있습니다. 워크숍은 무료이지만 개인 노트북은 꼭 가져와야 합니다.", role: "A" }
+    ],
+    vocab: [
+      { en: "humanities", ko: "인문학" },
+      { en: "text analysis", ko: "텍스트 분석" },
+      { en: "showcase", ko: "발표회, 전시" },
+      { en: "participant", ko: "참가자" },
+      { en: "laptop", ko: "노트북" }
+    ] },
+  { id: "AL-P4-12", level: "AL", part: 4, no: 12, title_ko: "도시 물 순환 심포지엄",
+    question: "Urban Water Symposium — Thursday: 9:00 A.M.–4:30 P.M., Conference Center; Flood Modeling Talk 10:30 A.M., Hall 2 (changed from Hall 1); Field Visit Friday 9:00 A.M.; Advance registration required.",
+    lines: [
+      { en: "Where and when is the Urban Water Symposium held?", ko: "도시 물 순환 심포지엄은 언제 어디서 열리나요?", role: "Q" },
+      { en: "It is on Thursday from nine a.m. to four thirty p.m. at the Conference Center.", ko: "목요일 오전 9시부터 오후 4시 30분까지 컨퍼런스 센터에서 열립니다.", role: "A" },
+      { en: "Is the flood modeling talk in Hall 1?", ko: "홍수 모델링 강연은 1홀에서 하나요?", role: "Q" },
+      { en: "Actually, it is in Hall 2 because of the larger audience. The room changed from Hall 1.", ko: "사실은 청중이 많아 2홀에서 진행합니다. 장소가 1홀에서 변경되었습니다.", role: "A" },
+      { en: "What time does the flood modeling talk start, and what is planned for Friday?", ko: "홍수 모델링 강연은 몇 시에 시작하고 금요일에는 무엇이 예정되어 있나요?", role: "Q" },
+      { en: "The talk starts at ten thirty a.m., and a field visit to the water treatment plant is on Friday at nine a.m. Advance registration is required for both.", ko: "강연은 오전 10시 30분에 시작하고 정수장 현장 견학은 금요일 오전 9시에 있습니다. 두 행사 모두 사전 등록이 필요합니다.", role: "A" }
+    ],
+    vocab: [
+      { en: "symposium", ko: "심포지엄, 학술 토론회" },
+      { en: "flood modeling", ko: "홍수 모델링" },
+      { en: "field visit", ko: "현장 견학" },
+      { en: "water treatment plant", ko: "정수장, 하수 처리장" },
+      { en: "advance registration", ko: "사전 등록" }
+    ] },
+  { id: "AL-P4-13", level: "AL", part: 4, no: 13, title_ko: "중소기업 수출 상담회",
+    question: "Small Business Export Fair — Wednesday: 10:00 A.M.–5:00 P.M., Trade Center; Buyer Meetings 1:00 P.M., Room 205 (changed from Room 202); Thursday: Logistics Seminar 11:00 A.M.; Free for registered companies.",
+    lines: [
+      { en: "When does the Small Business Export Fair open?", ko: "중소기업 수출 상담회는 언제 시작하나요?", role: "Q" },
+      { en: "It opens at ten a.m. on Wednesday at the Trade Center and runs until five p.m.", ko: "수요일 오전 10시 트레이드 센터에서 시작해 오후 5시까지 열립니다.", role: "A" },
+      { en: "Are the buyer meetings in Room 202?", ko: "구매자 상담은 202호에서 하나요?", role: "Q" },
+      { en: "Actually, they are in Room 205 this year. The room changed from 202 to 205.", ko: "사실은 올해 205호에서 진행합니다. 장소가 202호에서 205호로 변경되었습니다.", role: "A" },
+      { en: "When are the buyer meetings and the logistics seminar?", ko: "구매자 상담과 물류 세미나는 각각 언제인가요?", role: "Q" },
+      { en: "Buyer meetings begin at one p.m. on Wednesday, and the logistics seminar is on Thursday at eleven a.m. Registration is free for registered companies.", ko: "구매자 상담은 수요일 오후 1시에 시작하고 물류 세미나는 목요일 오전 11시에 있습니다. 등록된 기업은 무료로 참가할 수 있습니다.", role: "A" }
+    ],
+    vocab: [
+      { en: "export", ko: "수출" },
+      { en: "buyer", ko: "구매자, 바이어" },
+      { en: "logistics", ko: "물류" },
+      { en: "seminar", ko: "세미나" },
+      { en: "registered", ko: "등록된" }
+    ] },
+  { id: "AL-P4-14", level: "AL", part: 4, no: 14, title_ko: "박물관 기증 유물 전시 개막",
+    question: "Harbor Museum Donation Exhibition — Friday: Press Preview 4:00 P.M., East Gallery; Public Opening Saturday 10:00 A.M.; Curator Talk 2:00 P.M. (moved from 1:00 P.M.); Free with museum ticket.",
+    lines: [
+      { en: "When is the press preview for the donation exhibition?", ko: "기증 유물 전시 언론 공개는 언제인가요?", role: "Q" },
+      { en: "The press preview is on Friday at four p.m. in the East Gallery.", ko: "언론 공개는 금요일 오후 4시 동쪽 갤러리에서 있습니다.", role: "A" },
+      { en: "Did the curator talk move from one p.m. to two p.m.?", ko: "큐레이터 해설이 오후 1시에서 2시로 옮겨졌나요?", role: "Q" },
+      { en: "Yes, exactly. The talk was moved from one p.m. to two p.m. on Saturday.", ko: "네, 맞습니다. 해설은 토요일 오후 1시에서 오후 2시로 옮겨졌습니다.", role: "A" },
+      { en: "What time does the exhibition open to the public, and is there an extra fee?", ko: "전시는 몇 시에 일반에 공개되고 추가 요금이 있나요?", role: "Q" },
+      { en: "It opens to the public on Saturday at ten a.m. Admission is free with a regular museum ticket.", ko: "토요일 오전 10시에 일반에 공개됩니다. 일반 박물관 입장권이 있으면 추가 요금 없이 관람할 수 있습니다.", role: "A" }
+    ],
+    vocab: [
+      { en: "donation", ko: "기증, 기부" },
+      { en: "press preview", ko: "언론 공개, 사전 공개" },
+      { en: "curator", ko: "큐레이터, 학예사" },
+      { en: "public", ko: "일반 대중" },
+      { en: "admission", ko: "입장료, 입장" }
+    ] },
+  { id: "AL-P4-15", level: "AL", part: 4, no: 15, title_ko: "시민 과학 프로젝트 설명회",
+    question: "Citizen Science Project Briefing — Saturday: Orientation 10:00 A.M., Science Center; Bird Count Training 1:00 P.M., Lab 3 (changed from Lab 1); Kit pickup Sunday 2:00 P.M.; Free.",
+    lines: [
+      { en: "Where is the citizen science orientation on Saturday?", ko: "토요일 시민 과학 오리엔테이션은 어디에서 하나요?", role: "Q" },
+      { en: "The orientation is at ten a.m. at the Science Center.", ko: "오리엔테이션은 오전 10시 사이언스 센터에서 합니다.", role: "A" },
+      { en: "Is the bird count training in Lab 1?", ko: "조류 관찰 교육은 실험실 1에서 하나요?", role: "Q" },
+      { en: "Actually, it is in Lab 3 because the group is larger than expected. The room changed from Lab 1.", ko: "사실은 예상보다 인원이 많아 실험실 3에서 합니다. 장소가 실험실 1에서 변경되었습니다.", role: "A" },
+      { en: "When is the bird count training, and when can participants pick up their kits?", ko: "조류 관찰 교육은 언제이고 참가자는 언제 키트를 받을 수 있나요?", role: "Q" },
+      { en: "Bird count training starts at one p.m. on Saturday, and kits can be picked up on Sunday at two p.m. The program is free for all participants.", ko: "조류 관찰 교육은 토요일 오후 1시에 시작하고 키트는 일요일 오후 2시에 받을 수 있습니다. 프로그램은 모든 참가자에게 무료입니다.", role: "A" }
+    ],
+    vocab: [
+      { en: "citizen science", ko: "시민 과학" },
+      { en: "orientation", ko: "오리엔테이션, 안내 교육" },
+      { en: "bird count", ko: "조류 개체 수 조사" },
+      { en: "kit", ko: "키트, 준비물 세트" },
+      { en: "participant", ko: "참가자" }
+    ] },
+  { id: "IM-P5-07", level: "IM", part: 5, no: 7, title_ko: "학교에서 휴대폰을 허용해야 할까요?",
+    question: "Should students be allowed to use mobile phones at school?",
+    lines: [
+      { en: "I think students should use phones only during breaks at school.", ko: "학교에서는 쉬는 시간에만 휴대폰을 쓰도록 허용해야 한다고 생각해요." },
+      { en: "First, phones are useful for safety.", ko: "첫째, 휴대폰은 안전에 유용해요." },
+      { en: "For example, students can call their parents if they need help after school.", ko: "예를 들어 방과 후에 도움이 필요하면 부모님께 전화할 수 있어요." },
+      { en: "Second, however, phones can interrupt classes.", ko: "둘째, 하지만 휴대폰은 수업을 방해할 수 있어요." },
+      { en: "Some students play games or send messages during lessons.", ko: "수업 시간에 게임을 하거나 메시지를 보내는 학생도 있어요." },
+      { en: "So, schools should make clear rules and collect phones during class.", ko: "그래서 학교는 분명한 규칙을 만들고 수업 중에는 휴대폰을 걷어야 해요." },
+      { en: "This way, students can use phones safely and still focus on learning.", ko: "이렇게 하면 학생들이 안전하게 휴대폰을 쓰면서도 공부에 집중할 수 있어요." }
+    ],
+    vocab: [
+      { en: "allow", ko: "허용하다" },
+      { en: "break", ko: "쉬는 시간" },
+      { en: "interrupt", ko: "방해하다" },
+      { en: "rule", ko: "규칙" },
+      { en: "focus on", ko: "~에 집중하다" }
+    ] },
+  { id: "IM-P5-08", level: "IM", part: 5, no: 8, title_ko: "아이들이 TV를 많이 봐도 될까요?",
+    question: "Is it bad for children to watch a lot of television?",
+    lines: [
+      { en: "I think watching too much TV is bad for children.", ko: "아이들이 TV를 너무 많이 보는 것은 좋지 않다고 생각해요." },
+      { en: "First, it is not good for their eyes and health.", ko: "첫째, 눈과 건강에 좋지 않아요." },
+      { en: "For example, children may sit for hours and forget to exercise.", ko: "예를 들어 아이들이 몇 시간씩 앉아 있다가 운동하는 것을 잊을 수 있어요." },
+      { en: "Second, some TV shows are not good for young children.", ko: "둘째, 어떤 TV 프로그램은 어린아이들에게 좋지 않아요." },
+      { en: "They can see violence or hear words they should not use.", ko: "폭력 장면을 보거나 써서는 안 되는 말을 들을 수 있어요." },
+      { en: "So, parents should limit TV time and watch together with their children.", ko: "그래서 부모님이 TV 보는 시간을 제한하고 아이들과 함께 봐야 해요." },
+      { en: "Good programs can be fun, but children also need to play outside.", ko: "좋은 프로그램은 재미있을 수 있지만 아이들은 밖에서 노는 것도 필요해요." }
+    ],
+    vocab: [
+      { en: "health", ko: "건강" },
+      { en: "limit", ko: "제한하다" },
+      { en: "violence", ko: "폭력" },
+      { en: "program", ko: "프로그램" },
+      { en: "play outside", ko: "밖에서 놀다" }
+    ] },
+  { id: "IM-P5-09", level: "IM", part: 5, no: 9, title_ko: "대중교통에서 음식을 먹어도 될까요?",
+    question: "Should people be allowed to eat food on public transportation?",
+    lines: [
+      { en: "I think people should not eat strong-smelling food on buses and trains.", ko: "버스와 지하철에서 냄새가 강한 음식은 먹지 말아야 한다고 생각해요." },
+      { en: "First, food smells can bother other passengers.", ko: "첫째, 음식 냄새가 다른 승객에게 불편을 줄 수 있어요." },
+      { en: "For example, when someone eats fried chicken on a bus, the smell stays for a long time.", ko: "예를 들어 누군가 버스에서 치킨을 먹으면 냄새가 오래 남아요." },
+      { en: "Second, people can spill drinks or leave trash on the seats.", ko: "둘째, 음료를 쏟거나 좌석에 쓰레기를 남길 수 있어요." },
+      { en: "This makes the bus dirty and harder to clean.", ko: "그러면 버스가 더러워지고 청소하기도 힘들어져요." },
+      { en: "However, drinking water or eating a small snack should be fine.", ko: "하지만 물을 마시거나 작은 간식을 먹는 것은 괜찮아요." },
+      { en: "So, public transport should have simple rules about food.", ko: "그래서 대중교통에는 음식에 관한 간단한 규칙이 있어야 해요." }
+    ],
+    vocab: [
+      { en: "public transportation", ko: "대중교통" },
+      { en: "bother", ko: "불편을 주다, 괴롭히다" },
+      { en: "passenger", ko: "승객" },
+      { en: "spill", ko: "쏟다, 흘리다" },
+      { en: "trash", ko: "쓰레기" }
+    ] },
+  { id: "IM-P5-10", level: "IM", part: 5, no: 10, title_ko: "가족이 매일 저녁을 함께 먹어야 할까요?",
+    question: "Should families eat dinner together every day?",
+    lines: [
+      { en: "I think families should try to eat dinner together most days.", ko: "가족은 가능한 한 거의 매일 저녁을 함께 먹어야 한다고 생각해요." },
+      { en: "First, dinner time is a good chance to talk.", ko: "첫째, 저녁 시간은 대화할 좋은 기회예요." },
+      { en: "For example, children can tell their parents about school and their friends.", ko: "예를 들어 아이들이 부모님께 학교와 친구들 이야기를 할 수 있어요." },
+      { en: "Second, eating together helps families eat better food.", ko: "둘째, 함께 식사하면 더 좋은 음식을 먹게 돼요." },
+      { en: "Homemade meals are often healthier than fast food.", ko: "집에서 만든 식사가 패스트푸드보다 건강한 경우가 많아요." },
+      { en: "Of course, busy families may not always have time every single day.", ko: "물론 바쁜 가족은 매일 시간을 내기 어려울 수 있어요." },
+      { en: "Still, sharing dinner even three or four times a week makes a family closer.", ko: "그래도 일주일에 서너 번이라도 저녁을 함께 먹으면 가족이 더 가까워져요." }
+    ],
+    vocab: [
+      { en: "bring closer", ko: "더 가깝게 만들다" },
+      { en: "chance", ko: "기회" },
+      { en: "homemade", ko: "집에서 만든" },
+      { en: "healthy", ko: "건강한" },
+      { en: "busy", ko: "바쁜" }
+    ] },
+  { id: "IM-P5-11", level: "IM", part: 5, no: 11, title_ko: "작은 가방으로 여행해도 될까요?",
+    question: "Is it a good idea to travel with only a small bag?",
+    lines: [
+      { en: "I think traveling with only a small bag is a good idea for short trips.", ko: "짧은 여행이라면 작은 가방 하나만 들고 떠나는 것이 좋다고 생각해요." },
+      { en: "First, a small bag is easy to carry.", ko: "첫째, 작은 가방은 들고 다니기 편해요." },
+      { en: "For example, you can walk up stairs or take a bus without waiting for a suitcase.", ko: "예를 들어 큰 캐리어를 기다리지 않고 계단을 오르거나 버스를 탈 수 있어요." },
+      { en: "Second, you spend less time packing and unpacking.", ko: "둘째, 짐을 싸고 푸는 시간이 줄어들어요." },
+      { en: "You can also save money on airline baggage fees.", ko: "항공사 수하물 요금도 아낄 수 있어요." },
+      { en: "However, you must check the weather carefully and take only useful things.", ko: "하지만 날씨를 잘 확인하고 꼭 필요한 것만 챙겨야 해요." },
+      { en: "So, for a weekend trip, a small bag is simple and smart.", ko: "그래서 주말여행에는 작은 가방이 간단하고 좋은 선택이에요." }
+    ],
+    vocab: [
+      { en: "short trip", ko: "짧은 여행" },
+      { en: "suitcase", ko: "여행 가방, 캐리어" },
+      { en: "pack", ko: "짐을 싸다" },
+      { en: "baggage fee", ko: "수하물 요금" },
+      { en: "useful", ko: "유용한, 쓸모 있는" }
+    ] },
+  { id: "IM-P5-12", level: "IM", part: 5, no: 12, title_ko: "공공장소에 무료 와이파이를 늘려야 할까요?",
+    question: "Should cities provide more free public Wi-Fi?",
+    lines: [
+      { en: "I think cities should provide free Wi-Fi in more public places.", ko: "도시는 더 많은 공공장소에 무료 와이파이를 제공해야 한다고 생각해요." },
+      { en: "First, it helps students and workers who need the internet.", ko: "첫째, 인터넷이 필요한 학생과 직장인에게 도움이 돼요." },
+      { en: "For example, a student can finish homework at a park or a library.", ko: "예를 들어 학생이 공원이나 도서관에서 숙제를 끝낼 수 있어요." },
+      { en: "Second, visitors can find maps and bus times easily.", ko: "둘째, 방문객이 지도와 버스 시간을 쉽게 찾을 수 있어요." },
+      { en: "This is good for tourism and local shops.", ko: "관광과 지역 상점에도 좋아요." },
+      { en: "However, the city must keep the network safe and protect personal information.", ko: "하지만 도시는 네트워크를 안전하게 관리하고 개인정보를 보호해야 해요." },
+      { en: "So, free Wi-Fi is useful if it is safe and well managed.", ko: "그래서 무료 와이파이는 안전하고 잘 관리된다면 유용해요." }
+    ],
+    vocab: [
+      { en: "public place", ko: "공공장소" },
+      { en: "provide", ko: "제공하다" },
+      { en: "find", ko: "찾다" },
+      { en: "network", ko: "네트워크, 망" },
+      { en: "manage", ko: "관리하다" }
+    ] },
+  { id: "IM-P5-13", level: "IM", part: 5, no: 13, title_ko: "온라인으로 친구를 사귀는 것은 좋을까요?",
+    question: "Is it a good way to make friends online?",
+    lines: [
+      { en: "I think making friends online can be good, but people must be careful.", ko: "온라인으로 친구를 사귀는 것은 좋을 수 있지만 조심해야 한다고 생각해요." },
+      { en: "First, it is easy to meet people with the same hobbies.", ko: "첫째, 같은 취미를 가진 사람을 만나기 쉬워요." },
+      { en: "For example, I joined an English study group online and met kind friends.", ko: "예를 들어 저는 온라인 영어 스터디에 들어가 착한 친구들을 만났어요." },
+      { en: "Second, online friends can live in other cities or countries.", ko: "둘째, 온라인 친구는 다른 도시나 나라에 살 수도 있어요." },
+      { en: "So, we can learn about different cultures.", ko: "그래서 다른 문화도 배울 수 있어요." },
+      { en: "However, some people online may tell lies, so we should not share private information.", ko: "하지만 온라인에서는 거짓말하는 사람도 있을 수 있으니 개인정보를 공유하면 안 돼요." },
+      { en: "Therefore, online friendship is fine when we use safe apps and meet in public places.", ko: "따라서 안전한 앱을 쓰고 공공장소에서 만난다면 온라인 친구 사귀기는 괜찮아요." }
+    ],
+    vocab: [
+      { en: "make friends", ko: "친구를 사귀다" },
+      { en: "hobby", ko: "취미" },
+      { en: "culture", ko: "문화" },
+      { en: "tell lies", ko: "거짓말하다" },
+      { en: "private information", ko: "개인정보" }
+    ] },
+  { id: "IM-P5-14", level: "IM", part: 5, no: 14, title_ko: "도시에서 길거리 공연을 허용해야 할까요?",
+    question: "Should street performances be allowed in cities?",
+    lines: [
+      { en: "I think street performances should be allowed in cities with some rules.", ko: "도시에서 몇 가지 규칙을 정한다면 길거리 공연을 허용해야 한다고 생각해요." },
+      { en: "First, street shows make the city fun and lively.", ko: "첫째, 길거리 공연은 도시를 즐겁고 활기차게 만들어요." },
+      { en: "For example, people can stop and listen to music while they shop.", ko: "예를 들어 사람들이 쇼핑하다가 잠시 멈춰 음악을 들을 수 있어요." },
+      { en: "Second, young artists can share their talent and earn some money.", ko: "둘째, 젊은 예술가들이 재능을 나누고 용돈을 벌 수도 있어요." },
+      { en: "However, loud music can bother nearby shops and residents.", ko: "하지만 큰 음악 소리는 근처 상점과 주민에게 불편을 줄 수 있어요." },
+      { en: "So, performers should need a simple permit and follow a time limit.", ko: "그래서 공연자는 간단한 허가를 받고 시간 제한을 지켜야 해요." },
+      { en: "Then, everyone can enjoy street performances without trouble.", ko: "그러면 모두가 불편 없이 길거리 공연을 즐길 수 있어요." }
+    ],
+    vocab: [
+      { en: "street performance", ko: "길거리 공연" },
+      { en: "lively", ko: "활기찬" },
+      { en: "talent", ko: "재능" },
+      { en: "permit", ko: "허가, 허가증" },
+      { en: "time limit", ko: "시간 제한" }
+    ] },
+  { id: "IM-P5-15", level: "IM", part: 5, no: 15, title_ko: "스마트폰 없이 하루를 보내는 것은 좋을까요?",
+    question: "Is it good to spend one day a week without a smartphone?",
+    lines: [
+      { en: "I think spending one day a week without a smartphone is a good idea.", ko: "일주일에 하루는 스마트폰 없이 보내는 것이 좋다고 생각해요." },
+      { en: "First, it gives our eyes and mind a rest.", ko: "첫째, 눈과 마음에 휴식을 줄 수 있어요." },
+      { en: "For example, we can read a book, take a walk, or talk with family.", ko: "예를 들어 책을 읽거나 산책을 하거나 가족과 이야기할 수 있어요." },
+      { en: "Second, we can notice things around us more clearly.", ko: "둘째, 주변을 더 잘 알게 돼요." },
+      { en: "Many people look at their phones even when they eat or walk.", ko: "많은 사람이 먹을 때나 걸을 때도 휴대폰을 봐요." },
+      { en: "However, we should tell family and friends in advance so they do not worry.", ko: "하지만 가족과 친구가 걱정하지 않도록 미리 알려야 해요." },
+      { en: "So, a phone-free day can make our life calmer and happier.", ko: "그래서 스마트폰 없는 하루는 우리 생활을 더 차분하고 행복하게 만들 수 있어요." }
+    ],
+    vocab: [
+      { en: "rest", ko: "휴식" },
+      { en: "take a walk", ko: "산책하다" },
+      { en: "notice", ko: "알아차리다, 알아보다" },
+      { en: "in advance", ko: "미리" },
+      { en: "calm", ko: "차분한, 조용한" }
+    ] },
+  { id: "IH-P5-07", level: "IH", part: 5, no: 7, title_ko: "도시에서 자전거를 더 장려해야 할까요?",
+    question: "Should cities encourage more people to ride bicycles?",
+    lines: [
+      { en: "I strongly believe cities should encourage more people to ride bicycles.", ko: "도시는 더 많은 사람이 자전거를 타도록 장려해야 한다고 생각해요." },
+      { en: "First, cycling is good for both personal health and the environment.", ko: "첫째, 자전거 타기는 개인의 건강과 환경 모두에 좋아요." },
+      { en: "For example, riding to work instead of driving gives people daily exercise and reduces air pollution.", ko: "예를 들어 운전 대신 자전거로 출근하면 매일 운동이 되고 대기 오염도 줄어들어요." },
+      { en: "Second, bicycles can reduce traffic problems during busy hours.", ko: "둘째, 자전거는 혼잡한 시간대의 교통 문제를 줄일 수 있어요." },
+      { en: "Many short car trips can easily be replaced by a bike ride.", ko: "짧은 자동차 이동은 대부분 자전거로 쉽게 바꿀 수 있거든요." },
+      { en: "However, cities must build safe bike lanes and enough parking areas first.", ko: "하지만 도시는 먼저 안전한 자전거 도로와 충분한 주차 공간을 만들어야 해요." },
+      { en: "They should also offer bike-sharing programs and free safety classes.", ko: "자전거 공유 프로그램과 무료 안전 교육을 제공하는 것도 필요해요." },
+      { en: "For these reasons, supporting cycling is a simple way to build a healthier city.", ko: "이런 이유로 자전거 이용을 지원하는 것은 더 건강한 도시를 만드는 간단한 방법이에요." }
+    ],
+    vocab: [
+      { en: "encourage", ko: "장려하다" },
+      { en: "air pollution", ko: "대기 오염" },
+      { en: "replace", ko: "대체하다" },
+      { en: "bike lane", ko: "자전거 도로" },
+      { en: "bike-sharing", ko: "자전거 공유" }
+    ] },
+  { id: "IH-P5-08", level: "IH", part: 5, no: 8, title_ko: "미술관을 무료로 개방해야 할까요?",
+    question: "Should museums and art galleries be free for everyone?",
+    lines: [
+      { en: "I think public museums should be free for everyone, or at least for students and seniors.", ko: "공립 미술관은 모두에게 무료이거나 최소한 학생과 어르신에게는 무료여야 한다고 생각해요." },
+      { en: "First, art should not be limited to people with enough money.", ko: "첫째, 예술은 돈이 충분한 사람만 즐기는 것이어서는 안 돼요." },
+      { en: "For example, many families cannot afford to visit a museum if tickets cost twenty dollars each.", ko: "예를 들어 입장권이 한 장에 20달러라면 많은 가족이 미술관을 찾기 어려워요." },
+      { en: "Second, free entry helps children and young people develop an interest in culture.", ko: "둘째, 무료 입장은 아이들과 젊은 사람들이 문화에 관심을 갖도록 도와줘요." },
+      { en: "When visits are easy, art becomes a normal part of daily life.", ko: "방문이 쉬워지면 예술이 일상의 자연스러운 일부가 돼요." },
+      { en: "Of course, museums need money to pay staff and protect their collections.", ko: "물론 미술관도 직원 월급을 주고 소장품을 보호하려면 돈이 필요해요." },
+      { en: "Therefore, governments should provide stable funding so museums can stay open without charging admission.", ko: "따라서 정부가 안정적으로 지원해 미술관이 입장료 없이도 문을 열 수 있게 해야 해요." },
+      { en: "This is an investment in education and public happiness.", ko: "이것은 교육과 시민의 행복을 위한 투자예요." }
+    ],
+    vocab: [
+      { en: "free of charge", ko: "무료의" },
+      { en: "afford", ko: "감당하다, 여유가 있다" },
+      { en: "collection", ko: "소장품" },
+      { en: "stable funding", ko: "안정적인 지원금" },
+      { en: "admission", ko: "입장료" }
+    ] },
+  { id: "IH-P5-09", level: "IH", part: 5, no: 9, title_ko: "유급 휴가를 늘려야 할까요?",
+    question: "Should companies offer more paid vacation days to employees?",
+    lines: [
+      { en: "I think companies should offer more paid vacation days to their employees.", ko: "기업은 직원들에게 더 많은 유급 휴가를 주어야 한다고 생각해요." },
+      { en: "First, rest is necessary for good work and good health.", ko: "첫째, 좋은 일과 건강을 위해서는 휴식이 꼭 필요해요." },
+      { en: "For example, employees who take regular breaks return with more energy and better ideas.", ko: "예를 들어 정기적으로 휴식을 취하는 직원은 더 많은 에너지와 좋은 아이디어를 가지고 돌아와요." },
+      { en: "Second, generous vacation policies help companies keep good workers.", ko: "둘째, 넉넉한 휴가 제도는 회사가 좋은 인재를 붙잡는 데 도움이 돼요." },
+      { en: "Many workers now care about work-life balance when choosing a job.", ko: "요즘 많은 직장인이 일자리를 고를 때 일과 생활의 균형을 중요하게 생각해요." },
+      { en: "However, small companies may struggle if too many workers are away at the same time.", ko: "하지만 작은 회사는 직원들이 동시에 많이 쉬면 어려울 수 있어요." },
+      { en: "So, companies should plan schedules carefully and allow workers to choose their days.", ko: "그래서 회사는 일정을 잘 계획하고 직원이 휴가 날짜를 고를 수 있게 해야 해요." },
+      { en: "In the long run, more vacation days can make a company stronger.", ko: "장기적으로 보면 더 많은 휴가는 회사를 더 강하게 만들 수 있어요." }
+    ],
+    vocab: [
+      { en: "paid vacation", ko: "유급 휴가" },
+      { en: "employee", ko: "직원" },
+      { en: "generous", ko: "넉넉한, 후한" },
+      { en: "work-life balance", ko: "일과 생활의 균형" },
+      { en: "in the long run", ko: "장기적으로" }
+    ] },
+  { id: "IH-P5-10", level: "IH", part: 5, no: 10, title_ko: "중고 물건 거래는 좋은가요?",
+    question: "Is buying and selling used items a good practice?",
+    lines: [
+      { en: "I believe buying and selling used items is a very good practice for several reasons.", ko: "중고 물건을 사고파는 것은 여러 이유에서 아주 좋은 일이라고 생각해요." },
+      { en: "First, it saves money for buyers and earns extra money for sellers.", ko: "첫째, 사는 사람은 돈을 아끼고 파는 사람은 용돈을 벌 수 있어요." },
+      { en: "For example, a student can buy a used textbook for half the original price.", ko: "예를 들어 학생이 정가의 절반으로 중고 교재를 살 수 있어요." },
+      { en: "Second, reuse is good for the environment.", ko: "둘째, 재사용은 환경에 좋아요." },
+      { en: "When one person uses a product again, we produce less waste and use fewer resources.", ko: "한 사람이 물건을 다시 쓰면 쓰레기와 자원 사용이 줄어들어요." },
+      { en: "However, there are some risks, such as broken products or dishonest sellers.", ko: "하지만 고장 난 물건이나 정직하지 않은 판매자 같은 위험도 있어요." },
+      { en: "So, people should meet in safe public places and check items carefully before paying.", ko: "그래서 사람들은 안전한 공공장소에서 만나고 돈을 내기 전에 물건을 꼼꼼히 확인해야 해요." },
+      { en: "With a little care, second-hand shopping is practical and environmentally friendly.", ko: "조금만 조심하면 중고 거래는 실용적이고 환경에도 좋아요." }
+    ],
+    vocab: [
+      { en: "used item", ko: "중고 물건" },
+      { en: "earn", ko: "벌다" },
+      { en: "reuse", ko: "재사용" },
+      { en: "dishonest", ko: "부정직한, 믿지 못할" },
+      { en: "second-hand", ko: "중고의" }
+    ] },
+  { id: "IH-P5-11", level: "IH", part: 5, no: 11, title_ko: "학교에서 예술 수업을 늘려야 할까요?",
+    question: "Should schools spend more time on art and music classes?",
+    lines: [
+      { en: "I think schools should give more time to art and music classes.", ko: "학교는 미술과 음악 수업에 시간을 더 늘려야 한다고 생각해요." },
+      { en: "First, art and music help students express their feelings and reduce stress.", ko: "첫째, 미술과 음악은 학생들이 감정을 표현하고 스트레스를 줄이는 데 도움이 돼요." },
+      { en: "For example, after a long math test, drawing or playing music can help students relax.", ko: "예를 들어 긴 수학 시험을 본 뒤 그림을 그리거나 음악을 연주하면 마음을 가라앉힐 수 있어요." },
+      { en: "Second, creative subjects teach teamwork and patience.", ko: "둘째, 창의적인 과목은 협동심과 인내심을 가르쳐 줘요." },
+      { en: "In a school band or a group art project, students must listen to each other.", ko: "학교 밴드나 모둠 미술 작업에서는 서로의 말을 잘 들어야 하거든요." },
+      { en: "Some people worry that extra art classes take time away from core subjects.", ko: "어떤 사람들은 예술 수업을 늘리면 주요 과목 시간이 줄어든다고 걱정해요." },
+      { en: "However, creative activities can actually improve concentration and problem-solving skills.", ko: "하지만 창의적인 활동은 오히려 집중력과 문제 해결 능력을 키워 줄 수 있어요." },
+      { en: "For these reasons, a balanced school day should include more art and music.", ko: "이런 이유로 균형 잡힌 학교 생활에는 미술과 음악이 더 많이 포함되어야 해요." }
+    ],
+    vocab: [
+      { en: "express", ko: "표현하다" },
+      { en: "reduce stress", ko: "스트레스를 줄이다" },
+      { en: "patience", ko: "인내심" },
+      { en: "core subject", ko: "주요 과목" },
+      { en: "concentration", ko: "집중력" }
+    ] },
+  { id: "IH-P5-12", level: "IH", part: 5, no: 12, title_ko: "동물원을 없애야 할까요?",
+    question: "Should zoos be closed because they keep animals in cages?",
+    lines: [
+      { en: "I do not think all zoos should be closed, but they must change the way they care for animals.", ko: "모든 동물원을 없애야 한다고는 생각하지 않지만 동물을 돌보는 방식을 바꿔야 한다고 생각해요." },
+      { en: "First, good zoos can protect rare animals and help them have babies safely.", ko: "첫째, 좋은 동물원은 희귀 동물을 보호하고 안전하게 새끼를 낳도록 도울 수 있어요." },
+      { en: "For example, some endangered species exist today mainly because zoos raised them.", ko: "예를 들어 어떤 멸종 위기 동물은 동물원이 키워 냈기 때문에 오늘날까지 남아 있어요." },
+      { en: "Second, zoos teach children to love and respect nature.", ko: "둘째, 동물원은 아이들에게 자연을 사랑하고 존중하는 마음을 가르쳐 줘요." },
+      { en: "Many children see wild animals for the first time at a zoo.", ko: "많은 아이들이 동물원에서 처음으로 야생동물을 보거든요." },
+      { en: "However, animals in small cages often feel stressed and lonely.", ko: "하지만 좁은 우리에 갇힌 동물은 스트레스와 외로움을 느끼기 쉬워요." },
+      { en: "Therefore, zoos should provide large natural habitats and stop showing animals that are not suited to captivity.", ko: "따라서 동물원은 넓고 자연에 가까운 서식지를 제공하고 사육에 맞지 않는 동물은 전시하지 말아야 해요." },
+      { en: "This way, zoos can be places of care and education, not just entertainment.", ko: "이렇게 하면 동물원은 단순한 오락이 아니라 돌봄과 교육의 장소가 될 수 있어요." }
+    ],
+    vocab: [
+      { en: "endangered species", ko: "멸종 위기 종" },
+      { en: "raise", ko: "기르다, 키우다" },
+      { en: "respect", ko: "존중하다" },
+      { en: "habitat", ko: "서식지" },
+      { en: "captivity", ko: "사육, 포로 상태" }
+    ] },
+  { id: "IH-P5-13", level: "IH", part: 5, no: 13, title_ko: "명절에 선물을 주는 문화는 좋은가요?",
+    question: "Is the tradition of giving gifts during holidays a good thing?",
+    lines: [
+      { en: "I think giving gifts during holidays is meaningful, as long as people do not feel pressured.", ko: "사람들이 부담을 느끼지 않는 선이라면 명절에 선물을 주는 문화는 의미 있다고 생각해요." },
+      { en: "First, gifts show care and gratitude to family and friends.", ko: "첫째, 선물은 가족과 친구에게 마음과 고마움을 표현하는 방법이에요." },
+      { en: "For example, a small handwritten card or a box of fruit can make a relative very happy.", ko: "예를 들어 작은 손편지나 과일 한 상자만으로도 가족이 매우 기뻐할 수 있어요." },
+      { en: "Second, holiday gift exchanges keep family traditions alive.", ko: "둘째, 명절 선물 교환은 가족 전통을 이어 가는 데 도움이 돼요." },
+      { en: "Children learn to think about what others need and like.", ko: "아이들은 다른 사람이 무엇을 필요로 하고 좋아하는지 생각하는 법을 배워요." },
+      { en: "However, expensive gifts can create stress and unfair comparisons.", ko: "하지만 비싼 선물은 부담과 불필요한 비교를 만들 수 있어요." },
+      { en: "Some people give gifts only because they feel they have to.", ko: "어떤 사람들은 꼭 해야 한다는 생각에 억지로 선물을 하기도 해요." },
+      { en: "So, I believe simple gifts and shared time are better than costly presents.", ko: "그래서 비싼 선물보다 작고 정성스러운 선물과 함께 보내는 시간이 더 좋다고 생각해요." }
+    ],
+    vocab: [
+      { en: "meaningful", ko: "의미 있는" },
+      { en: "pressured", ko: "부담을 느끼는" },
+      { en: "gratitude", ko: "감사, 고마움" },
+      { en: "tradition", ko: "전통" },
+      { en: "costly", ko: "값비싼, 비용이 많이 드는" }
+    ] },
+  { id: "IH-P5-14", level: "IH", part: 5, no: 14, title_ko: "종이책이 전자책보다 좋을까요?",
+    question: "Is reading paper books better than reading e-books?",
+    lines: [
+      { en: "I think paper books and e-books each have strengths, but paper books are better for deep reading.", ko: "종이책과 전자책은 각각 장점이 있지만 깊이 읽기에는 종이책이 더 낫다고 생각해요." },
+      { en: "First, paper books do not tire our eyes as much as screens.", ko: "첫째, 종이책은 화면만큼 눈이 피로하지 않아요." },
+      { en: "For example, many people can read a novel for an hour on paper but get a headache after thirty minutes on a phone.", ko: "예를 들어 많은 사람이 종이책으로는 한 시간 소설을 읽어도 휴대폰으로는 30분 후에 머리가 아파지곤 해요." },
+      { en: "Second, paper books have fewer distractions.", ko: "둘째, 종이책은 방해 요소가 적어요." },
+      { en: "On a tablet, a message or video notification can stop the reader every few minutes.", ko: "태블릿에서는 메시지나 영상 알림이 몇 분마다 독서를 끊을 수 있거든요." },
+      { en: "However, e-books are lighter and let readers carry hundreds of books anywhere.", ko: "하지만 전자책은 가볍고 어디든 책 수백 권을 들고 다닐 수 있어요." },
+      { en: "They are also cheaper and easier to find in a hurry.", ko: "가격도 더 저렴하고 급할 때 찾기도 쉬워요." },
+      { en: "Still, I prefer paper for serious reading and use e-books when I travel.", ko: "그래도 진지하게 읽을 때는 종이책을 선호하고 여행할 때는 전자책을 이용해요." }
+    ],
+    vocab: [
+      { en: "strength", ko: "장점" },
+      { en: "deep reading", ko: "깊이 읽기, 정독" },
+      { en: "tire", ko: "피로하게 하다" },
+      { en: "distraction", ko: "방해 요소" },
+      { en: "in a hurry", ko: "급할 때, 서둘러" }
+    ] },
+  { id: "IH-P5-15", level: "IH", part: 5, no: 15, title_ko: "패스트푸드 광고를 규제해야 할까요?",
+    question: "Should governments limit advertising for fast food?",
+    lines: [
+      { en: "I believe governments should limit fast food advertising, especially the ads aimed at children.", ko: "정부는 특히 아이들을 겨냥한 패스트푸드 광고를 제한해야 한다고 생각해요." },
+      { en: "First, such ads make children want unhealthy food.", ko: "첫째, 그런 광고는 아이들이 건강에 나쁜 음식을 먹고 싶게 만들어요." },
+      { en: "For example, colorful toys and cartoon characters make meal sets look more attractive than healthy snacks.", ko: "예를 들어 알록달록한 장난감과 만화 캐릭터는 세트 메뉴를 건강한 간식보다 더 매력적으로 보이게 해요." },
+      { en: "Second, reducing ads can help lower childhood obesity.", ko: "둘째, 광고를 줄이면 어린이 비만을 낮추는 데 도움이 될 수 있어요." },
+      { en: "Children often cannot tell the difference between an advertisement and useful information.", ko: "아이들은 광고와 유용한 정보를 구별하지 못할 때가 많아요." },
+      { en: "Of course, some people say that parents, not the government, should control what children eat.", ko: "물론 정부가 아니라 부모가 아이들 먹는 것을 관리해야 한다는 사람도 있어요." },
+      { en: "While parents are responsible, it is unfair to expect them to fight powerful advertising alone.", ko: "부모에게 책임이 있지만 강력한 광고에 맞서라고 부모에게만 떠넘기는 것은 공정하지 않아요." },
+      { en: "Therefore, clear rules on children's fast food ads are a reasonable public health measure.", ko: "따라서 어린이 대상 패스트푸드 광고에 분명한 규제를 두는 것은 합리적인 공중보건 조치예요." }
+    ],
+    vocab: [
+      { en: "aim at", ko: "~을 겨냥하다" },
+      { en: "attractive", ko: "매력적인" },
+      { en: "obesity", ko: "비만" },
+      { en: "regulate", ko: "규제하다" },
+      { en: "reasonable", ko: "합리적인" }
+    ] },
+  { id: "AL-P5-07", level: "AL", part: 5, no: 7, title_ko: "기본 소득을 도입해야 할까요?",
+    question: "Should governments provide a universal basic income?",
+    lines: [
+      { en: "I believe a universal basic income deserves serious consideration, although it is not a simple solution.", ko: "기본 소득은 간단한 해결책은 아니지만 진지하게 검토할 가치가 있다고 생각합니다." },
+      { en: "First, it would provide a secure foundation for people facing unstable work.", ko: "첫째, 불안정한 일자리에 놓인 사람들에게 안정적인 바탕을 마련해 줄 것입니다." },
+      { en: "For example, freelancers and workers in the gig economy often earn unpredictable incomes, and a modest monthly payment could help them cover essentials without fear.", ko: "예를 들어 프리랜서나 플랫폼 노동자는 수입이 불규칙한 경우가 많은데, 소액의 월 지급금은 그들이 두려움 없이 기본 생활비를 충당하는 데 도움이 될 수 있습니다." },
+      { en: "Second, it can simplify welfare systems and reduce the stigma of receiving benefits.", ko: "둘째, 복지 제도를 단순화하고 지원금을 받는 데 따르는 낙인을 줄일 수 있습니다." },
+      { en: "When support is automatic, people do not need to prove poverty to receive help.", ko: "지원이 자동으로 이루어지면 가난을 증명하지 않고도 도움을 받을 수 있습니다." },
+      { en: "However, critics rightly point out that a large basic income would be extremely expensive.", ko: "하지만 비판론자들이 지적하듯 거액의 기본 소득은 재정 부담이 매우 큽니다." },
+      { en: "Governments would need to raise taxes or cut existing programs, which could harm important public services.", ko: "정부가 세금을 올리거나 기존 사업을 줄여야 하고, 그러면 중요한 공공 서비스가 약해질 수 있습니다." },
+      { en: "Moreover, some people worry that unconditional payments might discourage work.", ko: "또한 조건 없는 지급이 일할 의욕을 떨어뜨릴 수 있다는 우려도 있습니다." },
+      { en: "For these reasons, a carefully tested pilot program combined with strong public services is wiser than introducing a full system immediately.", ko: "이런 이유로 강력한 공공 서비스와 함께 신중히 검증한 시범 사업이 곧바로 전면 도입하는 것보다 현명합니다." }
+    ],
+    vocab: [
+      { en: "universal basic income", ko: "보편적 기본 소득" },
+      { en: "unstable", ko: "불안정한" },
+      { en: "unpredictable", ko: "예측할 수 없는" },
+      { en: "stigma", ko: "낙인, 수치" },
+      { en: "pilot program", ko: "시범 사업" }
+    ] },
+  { id: "AL-P5-08", level: "AL", part: 5, no: 8, title_ko: "고령화 사회에 이민을 늘려야 할까요?",
+    question: "Should countries accept more immigrants to address aging populations?",
+    lines: [
+      { en: "I think well-managed immigration can be an important part of the response to an aging population, but it is not a complete answer.", ko: "잘 관리된 이민은 고령화 대응의 중요한 부분이 될 수 있지만 완전한 해답은 아니라고 생각합니다." },
+      { en: "First, many countries face serious labor shortages in healthcare, construction, and technology.", ko: "첫째, 많은 나라가 의료, 건설, 기술 분야에서 심각한 인력 부족을 겪고 있습니다." },
+      { en: "For example, hospitals and eldercare centers often cannot find enough local workers, even though demand keeps growing.", ko: "예를 들어 병원과 요양 시설은 수요가 계속 늘어나는데도 충분한 국내 인력을 구하지 못하는 경우가 많습니다." },
+      { en: "Second, immigrants tend to be younger and can support pension systems through taxes and spending.", ko: "둘째, 이민자는 상대적으로 젊은 경우가 많아 세금과 소비를 통해 연금 제도를 지탱할 수 있습니다." },
+      { en: "However, rapid immigration can strain housing, schools, and social services if planning is poor.", ko: "하지만 계획이 부실하면 급격한 이민이 주택, 학교, 사회 서비스에 부담을 줄 수 있습니다." },
+      { en: "Countries must also invest in language training and recognize foreign qualifications so newcomers can contribute fully.", ko: "또한 나라들은 언어 교육에 투자하고 해외 자격을 인정해 새로 온 사람들이 온전히 기여할 수 있도록 해야 합니다." },
+      { en: "At the same time, governments should raise birth rates and extend working lives through better childcare and flexible retirement.", ko: "동시에 정부는 더 나은 보육과 유연한 퇴직 제도로 출산율을 높이고 근로 기간을 늘려야 합니다." },
+      { en: "Therefore, immigration is valuable when paired with integration policies and long-term planning.", ko: "따라서 이민은 통합 정책 및 장기 계획과 함께할 때 가치가 있습니다." }
+    ],
+    vocab: [
+      { en: "aging population", ko: "고령화 인구, 고령화 사회" },
+      { en: "labor shortage", ko: "인력 부족" },
+      { en: "pension", ko: "연금" },
+      { en: "strain", ko: "부담을 주다, 압박하다" },
+      { en: "qualification", ko: "자격, 자격증" }
+    ] },
+  { id: "AL-P5-09", level: "AL", part: 5, no: 9, title_ko: "유전자 편집 기술을 허용해야 할까요?",
+    question: "Should gene editing be allowed to prevent serious diseases?",
+    lines: [
+      { en: "I support allowing gene editing for serious medical purposes, but only under strict ethical oversight.", ko: "심각한 의료 목적의 유전자 편집은 엄격한 윤리 감독 아래에서만 허용해야 한다고 생각합니다." },
+      { en: "First, it could prevent devastating inherited diseases before a child is born.", ko: "첫째, 아이가 태어나기 전에 치명적인 유전질환을 예방할 수 있습니다." },
+      { en: "For example, scientists may be able to correct a faulty gene that causes a life-threatening heart condition.", ko: "예를 들어 과학자들이 생명을 위협하는 심장 질환을 일으키는 결함 유전자를 교정할 수 있게 될지도 모릅니다." },
+      { en: "Second, such treatments could reduce long-term suffering for families and lower healthcare costs.", ko: "둘째, 이런 치료는 가족의 장기적인 고통을 줄이고 의료비 부담도 낮출 수 있습니다." },
+      { en: "However, the same technology could be misused to select physical traits or enhance abilities.", ko: "하지만 같은 기술이 외모 특성을 고르거나 능력을 강화하는 데 악용될 수도 있습니다." },
+      { en: "This raises serious concerns about inequality, because only wealthy families might afford such enhancements.", ko: "이런 강화를 부유한 가정만 감당할 수 있다면 불평등에 대한 심각한 우려가 생깁니다." },
+      { en: "In addition, unintended changes to human genes could affect future generations in ways we do not yet understand.", ko: "또한 의도하지 않은 유전자 변화가 아직 이해하지 못하는 방식으로 미래 세대에 영향을 줄 수도 있습니다." },
+      { en: "Therefore, research should continue carefully with public transparency, international agreements, and clear limits on non-medical use.", ko: "따라서 연구는 대중에 투명하게 공개하고 국제적 합의와 비의료적 사용에 대한 분명한 한도를 두며 신중히 계속되어야 합니다." }
+    ],
+    vocab: [
+      { en: "gene editing", ko: "유전자 편집" },
+      { en: "oversight", ko: "감독, 감시" },
+      { en: "inherited", ko: "유전된" },
+      { en: "trait", ko: "특성, 형질" },
+      { en: "transparency", ko: "투명성" }
+    ] },
+  { id: "AL-P5-10", level: "AL", part: 5, no: 10, title_ko: "회사가 직원 기기를 감시해도 될까요?",
+    question: "Should employers be allowed to monitor employees' personal devices?",
+    lines: [
+      { en: "I believe employers should not monitor personal devices, except in very limited circumstances where safety or security is directly at risk.", ko: "안전이나 보안이 직접 위험에 처한 매우 제한적인 상황을 제외하면 기업은 직원의 개인 기기를 감시해서는 안 된다고 생각합니다." },
+      { en: "First, personal phones contain private messages, photos, and health information unrelated to work.", ko: "첫째, 개인 휴대폰에는 업무와 무관한 사적인 메시지, 사진, 건강 정보가 들어 있습니다." },
+      { en: "For example, reading an employee's messages after work hours violates basic privacy and damages trust.", ko: "예를 들어 퇴근 후 직원의 메시지를 읽는 것은 기본적인 사생활을 침해하고 신뢰를 훼손합니다." },
+      { en: "Second, constant surveillance can make workers anxious and less creative.", ko: "둘째, 끊임없는 감시는 직원을 불안하게 하고 창의성을 떨어뜨릴 수 있습니다." },
+      { en: "Companies that treat employees like suspects often struggle to keep talented people.", ko: "직원을 의심 대상으로 대하는 기업은 유능한 인재를 붙잡기 어려운 경우가 많습니다." },
+      { en: "Of course, employers have a legitimate need to protect confidential data and company systems.", ko: "물론 기업은 기밀 정보와 회사 시스템을 보호할 정당한 필요가 있습니다." },
+      { en: "They can meet this need by providing separate work devices with clear usage policies, rather than watching personal phones.", ko: "기업은 개인 휴대폰을 감시하기보다 명확한 사용 규정이 있는 별도의 업무 기기를 제공하여 이 필요를 충족할 수 있습니다." },
+      { en: "Any monitoring should be transparent, limited to work accounts, and explained before employees agree to it.", ko: "어떤 감시든 투명해야 하고 업무 계정으로 제한되어야 하며 직원이 동의하기 전에 설명되어야 합니다." }
+    ],
+    vocab: [
+      { en: "circumstance", ko: "상황, 경우" },
+      { en: "violate", ko: "침해하다, 위반하다" },
+      { en: "surveillance", ko: "감시, 감찰" },
+      { en: "legitimate", ko: "정당한" },
+      { en: "confidential", ko: "기밀의, 비밀의" }
+    ] },
+  { id: "AL-P5-11", level: "AL", part: 5, no: 11, title_ko: "도심에서 자동차를 금지해야 할까요?",
+    question: "Should cities ban private cars from city centers?",
+    lines: [
+      { en: "I believe cities should greatly restrict private cars in central areas, although a complete ban may not suit every city.", ko: "도시는 중심 지역에서 개인 차량을 크게 제한해야 하지만 완전한 금지가 모든 도시에 맞지는 않을 수 있다고 생각합니다." },
+      { en: "First, fewer cars would improve air quality and public health.", ko: "첫째, 차가 줄어들면 대기 질과 시민 건강이 좋아질 것입니다." },
+      { en: "For example, streets filled with cars produce exhaust and noise that harm residents, especially children and older people.", ko: "예를 들어 차로 가득 찬 거리는 배기가스와 소음을 만들어 어린이와 노인 등 주민의 건강을 해칩니다." },
+      { en: "Second, car-free centers can become safer and more pleasant for walking and local business.", ko: "둘째, 차 없는 도심은 걷기 더 안전하고 쾌적해지며 지역 상점에도 도움이 됩니다." },
+      { en: "Cafes and shops often gain more customers when people can walk freely.", ko: "사람들이 자유롭게 걸을 수 있으면 카페와 상점에 손님이 더 많아지는 경우가 많습니다." },
+      { en: "However, restrictions must not punish people with disabilities or those who live far from public transport.", ko: "하지만 규제가 장애인이나 대중교통에서 먼 곳에 사는 사람들에게 불이익을 주어서는 안 됩니다." },
+      { en: "Cities should first provide frequent buses, safe bike paths, and accessible parking near the center.", ko: "도시는 먼저 자주 다니는 버스, 안전한 자전거 도로, 중심가 근처의 접근성 좋은 주차 공간을 마련해야 합니다." },
+      { en: "Exceptions should also be made for delivery vehicles, emergency services, and residents with special needs.", ko: "배달 차량, 응급 차량, 특별한 도움이 필요한 주민에게는 예외를 두어야 합니다." },
+      { en: "With such support, limiting cars in city centers is a practical step toward sustainable urban life.", ko: "이런 지원이 함께라면 도심 차량 제한은 지속 가능한 도시 생활로 가는 실용적인 걸음입니다." }
+    ],
+    vocab: [
+      { en: "restrict", ko: "제한하다" },
+      { en: "exhaust", ko: "배기가스" },
+      { en: "pleasant", ko: "쾌적한, 즐거운" },
+      { en: "disability", ko: "장애" },
+      { en: "sustainable", ko: "지속 가능한" }
+    ] },
+  { id: "AL-P5-12", level: "AL", part: 5, no: 12, title_ko: "해외 원조를 늘려야 할까요?",
+    question: "Should wealthy countries give more foreign aid to developing countries?",
+    lines: [
+      { en: "I think wealthy countries should increase well-designed foreign aid, while also paying attention to how it is used.", ko: "부유한 국가는 원조가 어떻게 쓰이는지에도 주의하면서 잘 설계된 해외 원조를 늘려야 한다고 생각합니다." },
+      { en: "First, aid can save lives in urgent crises such as famine, disease, and natural disasters.", ko: "첫째, 원조는 기근, 질병, 자연재해 같은 긴급 위기에서 생명을 구할 수 있습니다." },
+      { en: "For example, vaccines, clean water systems, and emergency food supplies have produced enormous improvements in child survival.", ko: "예를 들어 백신, 깨끗한 물 공급 시설, 긴급 식량 지원은 아동 생존율을 크게 높였습니다." },
+      { en: "Second, investing in education and healthcare helps poorer countries grow and eventually trade with richer ones.", ko: "둘째, 교육과 의료에 투자하면 가난한 국가가 성장해 결국 부유한 국가와 교역할 수 있게 됩니다." },
+      { en: "This creates long-term benefits for everyone, not only the recipients.", ko: "이는 수혜국만이 아니라 모두에게 장기적인 이익을 줍니다." },
+      { en: "However, aid can be wasted through corruption or tied to the interests of donor countries rather than real local needs.", ko: "하지만 원조는 부패로 낭비되거나 현지의 실제 필요보다 공여국의 이익에 묶일 수 있습니다." },
+      { en: "Therefore, donors should work with local communities, publish clear results, and coordinate with each other to avoid duplication.", ko: "따라서 공여국은 지역 공동체와 협력하고 결과를 투명하게 공개하며 중복을 피하기 위해 서로 조율해야 합니다." },
+      { en: "Support for agriculture and small businesses is often more effective than short-term donations alone.", ko: "농업과 소규모 사업 지원은 단기 기부만 하는 것보다 더 효과적인 경우가 많습니다." },
+      { en: "For these reasons, increasing responsible, transparent aid is both morally right and globally beneficial.", ko: "이런 이유로 책임 있고 투명한 원조를 늘리는 것은 도덕적으로 옳고 세계적으로도 이롭습니다." }
+    ],
+    vocab: [
+      { en: "foreign aid", ko: "해외 원조" },
+      { en: "famine", ko: "기근" },
+      { en: "recipient", ko: "수혜자, 수령국" },
+      { en: "corruption", ko: "부패" },
+      { en: "duplication", ko: "중복" }
+    ] },
+  { id: "AL-P5-13", level: "AL", part: 5, no: 13, title_ko: "대학 입학 표준시험을 없애야 할까요?",
+    question: "Should universities stop using standardized entrance exams in admissions?",
+    lines: [
+      { en: "I think universities should reduce the weight of standardized entrance exams, but removing them completely requires other fair measures.", ko: "대학은 표준시험 입학시험의 비중을 줄여야 하지만 완전히 없애려면 다른 공정한 장치가 필요하다고 생각합니다." },
+      { en: "First, a single exam cannot show a student's creativity, effort, or potential to grow.", ko: "첫째, 시험 한 번으로 학생의 창의성, 노력, 성장 가능성을 모두 보여 줄 수 없습니다." },
+      { en: "For example, a student who started a small community project may have stronger leadership than someone who only memorized test answers.", ko: "예를 들어 작은 지역 프로젝트를 시작한 학생이 시험 답만 외운 학생보다 뛰어난 리더십을 가질 수 있습니다." },
+      { en: "Second, expensive private tutoring gives wealthy students an unfair advantage on standardized tests.", ko: "둘째, 비싼 사교육이 표준시험에서 부유한 학생에게 불공정한 우위를 줍니다." },
+      { en: "However, without a common measure, admission officers may rely on subjective impressions or favor students from famous schools.", ko: "하지만 공통 기준이 없으면 입학 담당자가 주관적 인상에 의존하거나 유명 학교 출신 학생을 우대할 수 있습니다." },
+      { en: "A fair system should therefore combine grades, essays, interviews, and evidence of long-term activities.", ko: "따라서 공정한 제도는 성적, 에세이, 면접, 장기 활동 증빙을 함께 활용해야 합니다." },
+      { en: "Universities should also provide training for reviewers and collect data to check for bias.", ko: "대학은 심사위원 교육을 제공하고 편향이 없는지 확인하는 자료를 수집해야 합니다." },
+      { en: "In conclusion, moving beyond exam-centered admissions is desirable if universities also ensure transparency and equal opportunity.", ko: "결론적으로 대학이 투명성과 기회의 평등을 함께 보장한다면 시험 중심 입시에서 벗어나는 것은 바람직합니다." }
+    ],
+    vocab: [
+      { en: "standardized exam", ko: "표준화 시험" },
+      { en: "admission", ko: "입학, 입시" },
+      { en: "potential", ko: "잠재력" },
+      { en: "subjective", ko: "주관적인" },
+      { en: "bias", ko: "편향, 편견" }
+    ] },
+  { id: "AL-P5-14", level: "AL", part: 5, no: 14, title_ko: "의료 데이터를 연구에 공유해도 될까요?",
+    question: "Should hospitals share anonymized patient data for medical research?",
+    lines: [
+      { en: "I support sharing anonymized patient data for research, provided that privacy and strict oversight are guaranteed.", ko: "개인정보 보호와 엄격한 감독이 보장된다는 조건에서 연구를 위한 익명화된 환자 데이터 공유를 지지합니다." },
+      { en: "First, large datasets help doctors identify patterns that are impossible to see in a single hospital.", ko: "첫째, 대규모 데이터는 의사들이 한 병원에서는 발견할 수 없는 패턴을 찾도록 도와줍니다." },
+      { en: "For example, analyzing thousands of cases can reveal which treatment works best for rare diseases or specific age groups.", ko: "예를 들어 수천 건의 사례를 분석하면 희귀질환이나 특정 연령대에 어떤 치료가 가장 효과적인지 밝혀낼 수 있습니다." },
+      { en: "Second, data sharing can speed up the development of new medicines and reduce unnecessary repeated tests.", ko: "둘째, 데이터 공유는 신약 개발을 앞당기고 불필요한 반복 검사를 줄일 수 있습니다." },
+      { en: "However, anonymized data is not always completely anonymous, because experts can sometimes re-identify individuals by combining details.", ko: "하지만 익명화된 데이터도 항상 완전히 익명인 것은 아닙니다. 전문가가 세부 정보를 조합해 개인을 다시 식별할 수 있는 경우가 있기 때문입니다." },
+      { en: "Patients should also know clearly how their information will be used, and they should be able to refuse.", ko: "또한 환자는 자신의 정보가 어떻게 쓰이는지 분명히 알고 거부할 수 있어야 합니다." },
+      { en: "Therefore, hospitals need strong security systems, independent ethics review, and penalties for misuse.", ko: "따라서 병원은 강력한 보안 체계, 독립적인 윤리 심의, 오용에 대한 처벌을 마련해야 합니다." },
+      { en: "With these safeguards, sharing medical data can save lives while respecting patients' rights.", ko: "이런 안전장치가 있다면 의료 데이터 공유는 환자의 권리를 존중하면서 생명을 구할 수 있습니다." }
+    ],
+    vocab: [
+      { en: "anonymized", ko: "익명화된" },
+      { en: "guarantee", ko: "보장하다" },
+      { en: "reveal", ko: "밝히다, 드러내다" },
+      { en: "re-identify", ko: "다시 식별하다" },
+      { en: "safeguard", ko: "안전장치, 보호 조치" }
+    ] },
+  { id: "AL-P5-15", level: "AL", part: 5, no: 15, title_ko: "AI 번역 시대에도 외국어를 배워야 할까요?",
+    question: "Should people still learn foreign languages in the age of AI translation?",
+    lines: [
+      { en: "I firmly believe people should continue learning foreign languages even though AI translation is improving rapidly.", ko: "인공지능 번역이 빠르게 발전하더라도 사람들은 계속 외국어를 배워야 한다고 굳게 믿습니다." },
+      { en: "First, language is deeply connected to culture, humor, and relationships in ways machines still miss.", ko: "첫째, 언어는 문화, 유머, 인간관계와 깊이 연결되어 있는데 기계는 아직 이런 부분을 놓칩니다." },
+      { en: "For example, a joke or a polite expression often depends on tone and shared context that a translation app cannot fully capture.", ko: "예를 들어 농담이나 정중한 표현은 말투와 공유된 맥락에 달려 있어 번역 앱이 온전히 담아내지 못하는 경우가 많습니다." },
+      { en: "Second, speaking another language builds trust and confidence in business and travel.", ko: "둘째, 다른 언어를 말할 수 있으면 비즈니스와 여행에서 신뢰와 자신감을 쌓을 수 있습니다." },
+      { en: "When you make the effort to speak someone's language, the other person feels respected.", ko: "상대의 언어로 말하려고 노력하면 상대방은 존중받는다고 느낍니다." },
+      { en: "However, AI translation is extremely useful for quick tasks, such as reading menus, signs, or basic emails.", ko: "하지만 인공지능 번역은 메뉴, 표지판, 간단한 이메일을 읽는 것처럼 빠른 작업에 매우 유용합니다." },
+      { en: "It can also help learners practice and access information they could not read otherwise.", ko: "학습자가 연습하고 평소에는 읽지 못했던 정보를 접하는 데도 도움을 줍니다." },
+      { en: "Still, relying only on translation makes people passive and limits their ability to form real connections.", ko: "그래도 번역에만 의존하면 사람들은 수동적으로 변하고 진짜 관계를 맺는 능력이 제한됩니다." },
+      { en: "Therefore, we should use AI as a helpful tool while continuing to value the human skill of learning languages.", ko: "따라서 우리는 AI를 유용한 도구로 활용하면서 언어를 배우는 인간의 능력을 계속 소중히 여겨야 합니다." }
+    ],
+    vocab: [
+      { en: "rapidly", ko: "빠르게" },
+      { en: "capture", ko: "담아내다, 포착하다" },
+      { en: "context", ko: "맥락, 상황" },
+      { en: "rely on", ko: "의존하다" },
+      { en: "passive", ko: "수동적인" }
     ] }
 ];
