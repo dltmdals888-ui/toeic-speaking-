@@ -97,6 +97,52 @@ function tplPillClass(v) {
   if (!isFinite(n)) return 'pill navy';
   return n >= 2.5 ? 'pill ok' : n >= 1.5 ? 'pill warn' : 'pill bad';
 }
+function tplScoreNum(v) {
+  if (v === null || v === undefined || v === '') return NaN;
+  const n = Number(v);
+  return isFinite(n) ? Math.max(0, Math.min(3, n)) : NaN;
+}
+function tplScoreAll() {
+  const m = store.get('tpl_score', {});
+  return (m && typeof m === 'object' && !Array.isArray(m)) ? m : {};
+}
+function tplScoreKey(setId, idx) { return String(setId || '') + '#' + Number(idx || 0); }
+function tplSavedScore(setId, idx) {
+  const r = tplScoreAll()[tplScoreKey(setId, idx)];
+  return (r && typeof r === 'object') ? r : null;
+}
+function tplSaveBest(setId, idx, pron, into) {
+  const m = tplScoreAll();
+  const k = tplScoreKey(setId, idx);
+  const old = (m[k] && typeof m[k] === 'object') ? m[k] : {};
+  const op = Number(old.pron), oi = Number(old.into);
+  const np = tplScoreNum(pron), ni = tplScoreNum(into);
+  const next = {
+    pron: isFinite(np) ? (isFinite(op) ? Math.max(op, np) : np) : (isFinite(op) ? op : null),
+    into: isFinite(ni) ? (isFinite(oi) ? Math.max(oi, ni) : ni) : (isFinite(oi) ? oi : null)
+  };
+  if (next.pron == null && next.into == null) return;
+  m[k] = next;
+  store.set('tpl_score', m);
+}
+function tplNormWords(text, raw) {
+  const out = [];
+  if (Array.isArray(raw)) {
+    raw.forEach(x => {
+      if (typeof x === 'string') { const w = x.trim(); if (w) out.push({ w, ok: false, tip_ko: '' }); return; }
+      if (!x || typeof x !== 'object') return;
+      const w = String(x.w == null ? '' : x.w).trim();
+      if (!w) return;
+      out.push({ w, ok: x.ok !== false, tip_ko: String(x.tip_ko == null ? '' : x.tip_ko).trim() });
+    });
+  }
+  // 문장 단어 순서대로 다시 맞춘다(AI가 일부 단어만 돌려줘도 문장이 잘리지 않게)
+  const key = w => String(w).toLowerCase().replace(/[^a-z0-9']/g, '');
+  const sent = String(text || '').split(/\s+/).filter(Boolean);
+  if (!sent.length) return out;
+  const bad = new Map(); out.filter(x => !x.ok).forEach(x => { const k = key(x.w); if (k && !bad.has(k)) bad.set(k, x.tip_ko); });
+  return sent.map(w => { const k = key(w); return bad.has(k) ? { w, ok: false, tip_ko: bad.get(k) } : { w, ok: true, tip_ko: '' }; });
+}
 function tplModeBtn(s, mode, label, prog) {
   const done = !!(prog && prog[s.id] && prog[s.id][mode]);
   return h('button', {
@@ -459,6 +505,17 @@ function viewTemplateListen(id) {
 }
 
 /* ---------- 쉐도잉 · 테스트 공통 ---------- */
+async function tplNativeAudioPart(text) {
+  if (typeof voice === 'undefined' || !voice) return null;
+  try { await voice.loadIndex(); } catch (e) {}
+  try {
+    if (!voice.has(text)) return null;
+    const r = await fetch(voice.url(text));
+    if (!r || r.ok === false) return null;
+    const b = await r.blob();
+    return { inline_data: { mime_type: 'audio/mp3', data: await blobToB64(b) } };
+  } catch (e) { return null; }
+}
 async function tplTestCheck(text, blob) {
   let part;
   try {
@@ -467,11 +524,29 @@ async function tplTestCheck(text, blob) {
   } catch (e) {
     part = { inline_data: { mime_type: (blob.type || 'audio/mp4').split(';')[0], data: await blobToB64(blob) } };
   }
-  const prompt = 'A Korean learner is trying to say this English sentence for TOEIC Speaking template practice:\n"' + text + '"\n' +
-    'Listen to the recording carefully. Transcribe what the learner actually said and compare it with the target sentence.\n' +
-    'Return ONLY JSON: {"transcript":"what the learner said in English","match":0-100,"pronunciation":0-3,"intonation":0-3,"missing_words":["words from the target sentence that were missing or wrong"],"feedback_ko":"1~2문장, 부드러운 존댓말, 구체적인 조언"}\n' +
-    '"match" is the percentage of target words that were correctly spoken. Rate pronunciation and intonation from 0 to 3.';
-  return gemini([{ text: prompt }, part]);
+  const native = await tplNativeAudioPart(text);
+  const prompt = 'You are grading a Korean learner\'s English pronunciation and intonation for TOEIC Speaking template practice.\n' +
+    'Target sentence: "' + text + '"\n' +
+    'Audio order: the FIRST audio is the native speaker model reading the target sentence; the SECOND audio is the Korean learner. If only one audio is provided, it is the learner alone — compare it with the target sentence.\n' +
+    'Listen to both carefully. Compare the learner\'s pronunciation, stress, intonation, and pausing with the native model. Transcribe what the learner actually said.\n' +
+    'Scoring rubric (0 to 3, half points allowed such as 2.5):\n' +
+    '- 3 = almost the same as the native speaker\n' +
+    '- 2 = easy to understand, but noticeably different in a few places\n' +
+    '- 1 = several words sound quite different or are hard to follow\n' +
+    '- 0 = almost impossible to understand\n' +
+    'For intonation, judge sentence-final rise/fall, listing intonation (A, B, and C = rise, rise, fall), and stress on key content words.\n' +
+    '"match" (0-100) reflects the percentage of target words spoken correctly; missing or wrong words lower it.\n' +
+    'Return ONLY JSON with this exact shape:\n' +
+    '{"pronunciation":0-3,"intonation":0-3,"fluency":0-3,"match":0-100,' +
+    '"words":[{"w":"each word of the target sentence, in order, exactly as written","ok":true,"tip_ko":"short Korean tip when ok is false, e.g. th는 혀를 이 사이에"}],' +
+    '"stress_ko":"one short Korean line about stress and intonation differences, e.g. available은 두 번째 음절 -vai-에 힘",' +
+    '"pause_ko":"one short Korean line about pausing and phrasing differences",' +
+    '"feedback_ko":"two gentle polite Korean sentences: one praise and one thing to fix"}\n' +
+    'Rules: list every word of the target sentence in order in "words". Set ok to false for missing, wrong, or mispronounced words, and give each false word a short Korean tip in tip_ko. Use 0.5 steps for the scores.';
+  const parts = [{ text: prompt }];
+  if (native) parts.push(native);
+  parts.push(part);
+  return gemini(parts);
 }
 
 function viewTemplatePractice(id, mode) {
@@ -499,6 +574,10 @@ function viewTemplatePractice(id, mode) {
   let recBusy = false;
   let hintsUsed = 0;
   let answered = false;
+  const lineBest = {};
+  const lineReds = {};
+  const redMap = new Map();
+  let lastRecUrl = '';
 
   // 접기 가능한 정보 카드
   const infoBody = tplInfoBody(set);
@@ -645,15 +724,89 @@ function viewTemplatePractice(id, mode) {
     }
   }
 
+  function setScoreBadges(pron, into) {
+    const p = tplScoreNum(pron), i = tplScoreNum(into);
+    if (isFinite(p)) {
+      pronBadge.textContent = '발음 ' + tplFmt3(p) + '/3.0';
+      pronBadge.className = tplPillClass(p);
+    } else {
+      pronBadge.textContent = '발음 ?/3.0';
+      pronBadge.className = 'pill navy';
+    }
+    if (isFinite(i)) {
+      intonBadge.textContent = '억양 ' + tplFmt3(i) + '/3.0';
+      intonBadge.className = tplPillClass(i);
+    } else {
+      intonBadge.textContent = '억양 ?/3.0';
+      intonBadge.className = 'pill navy';
+    }
+  }
+
+  function renderGradedSentence(text, r) {
+    const words = tplNormWords(text, r && r.words);
+    enBox.style.display = 'flex';
+    enBox.style.flexWrap = 'wrap';
+    enBox.style.gap = '2px 8px';
+    enBox.style.justifyContent = 'center';
+    enBox.style.textAlign = 'center';
+    enBox.textContent = '';
+    words.forEach(item => {
+      if (item.ok) {
+        enBox.appendChild(h('span', { style: 'display:inline-block' }, item.w));
+      } else {
+        enBox.appendChild(h('button', {
+          style: 'display:inline-block;border:0;background:none;padding:0;font:inherit;color:var(--bad);' +
+            'text-decoration:underline;text-decoration-color:var(--bad);text-decoration-thickness:2px;text-underline-offset:3px;cursor:pointer',
+          title: item.tip_ko || '다시 듣기',
+          onclick: () => {
+            toast(item.tip_ko || ('\'' + item.w + '\' 발음을 다시 들어 보세요'));
+            speak(item.w);
+          }
+        }, item.w));
+      }
+    });
+  }
+
+  function collectRedWords(r, line, atIdx) {
+    if (!line) return;
+    const bad = tplNormWords(line.en, r && r.words).filter(x => !x.ok);
+    lineReds[atIdx] = bad.map(x => ({ w: x.w, tip_ko: x.tip_ko || '' }));
+    redMap.clear();
+    Object.keys(lineReds).forEach(k => {
+      (lineReds[k] || []).forEach(x => {
+        const key = x.w.toLowerCase();
+        const old = redMap.get(key);
+        if (!old) redMap.set(key, { w: x.w, tip_ko: x.tip_ko || '' });
+        else if (!old.tip_ko && x.tip_ko) old.tip_ko = x.tip_ko;
+      });
+    });
+  }
+
+  function playMyRecording(blob) {
+    if (!blob) { toast('녹음이 없어요'); return; }
+    try { stopSpeak(); } catch (e) {}
+    try { if (lastRecUrl) URL.revokeObjectURL(lastRecUrl); } catch (e) {}
+    try {
+      lastRecUrl = URL.createObjectURL(blob);
+      const a = player.get();
+      clearTimeout(player.idleT);
+      a.loop = false;
+      a.playbackRate = 1; a.defaultPlaybackRate = 1;
+      try { a.pause(); } catch (e) {}
+      a.src = lastRecUrl;
+      const p = a.play();
+      if (p && p.catch) p.catch(() => toast('녹음을 재생하지 못했어요', 2500));
+    } catch (e) { toast('녹음을 재생하지 못했어요', 2500); }
+  }
+
   function resetLineUI() {
     hintsUsed = 0;
     answered = false;
     recording = false;
     recBusy = false;
-    pronBadge.textContent = '발음 ?/3.0';
-    pronBadge.className = 'pill navy';
-    intonBadge.textContent = '억양 ?/3.0';
-    intonBadge.className = 'pill navy';
+    const saved = tplSavedScore(set.id, idx);
+    if (saved) setScoreBadges(saved.pron, saved.into);
+    else setScoreBadges(null, null);
     resultBox.textContent = '';
     resultBox.style.display = 'none';
     revealBox.textContent = '';
@@ -700,57 +853,113 @@ function viewTemplatePractice(id, mode) {
     resetLineUI();
   }
   function nextLine() {
-    if (idx >= lines.length - 1) { go('#templates'); return; }
+    if (idx >= lines.length - 1) { showSetSummary(); return; }
     idx++;
     showLine(true);
   }
 
-  function renderResultShadow(r) {
+  function renderGradeResult(r, blob, text) {
     resultBox.textContent = '';
     resultBox.style.display = 'block';
+    const pron = tplScoreNum(r && r.pronunciation);
+    const into = tplScoreNum(r && r.intonation);
+    const flu = tplScoreNum(r && r.fluency);
+    const rawMatch = r && r.match;
+    const matchN = (rawMatch === null || rawMatch === undefined || rawMatch === '') ? NaN : Number(rawMatch);
+    const hasMatch = isFinite(matchN);
     resultBox.appendChild(h('div', { class: 'row between', style: 'flex-wrap:wrap;gap:6px' },
       h('b', null, '채점 결과'),
-      (r && typeof r.fluency === 'number') ? h('span', { class: 'muted small' }, '유창성 ' + tplFmt3(r.fluency) + '/3.0') : null
+      isFinite(flu) ? h('span', { class: 'muted small' }, '유창성 ' + tplFmt3(flu) + '/3.0') : null
     ));
-    const words = Array.isArray(r && r.words) ? r.words.map(w => String(w == null ? '' : w).trim()).filter(Boolean) : [];
-    if (words.length) {
-      resultBox.appendChild(h('div', { class: 'sec-t' }, '틀린 단어'));
-      resultBox.appendChild(h('div', { class: 'chips' }, words.map(w => h('span', { class: 'pill bad en' }, w))));
+    if (hasMatch) {
+      const m = Math.max(0, Math.min(100, Math.round(matchN)));
+      resultBox.appendChild(h('div', { class: 'center', style: 'font-size:24px;font-weight:800;margin-top:4px' }, '일치율 ' + m + '%'));
+      const transcript = r && r.transcript ? String(r.transcript).trim() : '';
+      if (transcript) {
+        resultBox.appendChild(h('div', { class: 'muted small', style: 'margin-top:4px;text-align:center' }, 'AI가 들은 문장: ' + transcript));
+      }
+    }
+    const words = tplNormWords(text, r && r.words);
+    const bad = words.filter(w => !w.ok);
+    if (bad.length) {
+      resultBox.appendChild(h('div', { class: 'sec-t' }, '고칠 단어 (' + bad.length + ')'));
+      resultBox.appendChild(h('div', { class: 'muted small', style: 'margin-bottom:6px' }, '빨간 단어를 누르면 요령을 보여 주고 그 단어만 읽어 줘요.'));
+      resultBox.appendChild(h('div', { class: 'chips' }, bad.map(w => h('button', {
+        class: 'pill bad en',
+        style: 'border:0;cursor:pointer',
+        onclick: () => {
+          toast(w.tip_ko || ('\'' + w.w + '\' 발음을 다시 들어 보세요'));
+          speak(w.w);
+        }
+      }, w.w))));
+    }
+    if (r && r.stress_ko) {
+      resultBox.appendChild(h('div', { class: 'box', style: 'margin-top:8px' }, h('b', null, '강세·억양'), ' ', String(r.stress_ko)));
+    }
+    if (r && r.pause_ko) {
+      resultBox.appendChild(h('div', { class: 'box', style: 'margin-top:6px' }, h('b', null, '끊어 읽기'), ' ', String(r.pause_ko)));
     }
     if (r && r.feedback_ko) {
-      resultBox.appendChild(h('div', { class: 'box', style: 'margin-top:8px' }, String(r.feedback_ko)));
+      resultBox.appendChild(h('div', { class: 'box', style: 'margin-top:6px' }, String(r.feedback_ko)));
     }
-    resultBox.appendChild(h('div', { class: 'row', style: 'gap:8px;margin-top:12px' },
-      h('button', { class: 'btn ghost', style: 'flex:1', onclick: retry }, '다시'),
-      h('button', { class: 'btn', style: 'flex:1', onclick: nextLine }, idx >= lines.length - 1 ? '🎉 끝내기' : '다음 문장 ▶')
+    resultBox.appendChild(h('div', { class: 'row', style: 'gap:8px;margin-top:12px;flex-wrap:wrap' },
+      h('button', { class: 'btn sm ghost', onclick: () => speak(text) }, '🔊 성우 다시 듣기'),
+      h('button', { class: 'btn sm ghost', onclick: () => playMyRecording(blob) }, '▶ 내 녹음 듣기')
+    ));
+    resultBox.appendChild(h('div', { class: 'row', style: 'gap:8px;margin-top:8px;flex-wrap:wrap' },
+      h('button', { class: 'btn ghost', style: 'flex:1', onclick: retry }, '↺ 다시 해 보기'),
+      h('button', { class: 'btn', style: 'flex:1', onclick: nextLine }, idx >= lines.length - 1 ? '📊 세트 결과 보기' : '다음 문장 ▶')
     ));
   }
 
-  function renderResultTest(r) {
-    resultBox.textContent = '';
-    resultBox.style.display = 'block';
-    let match = Number(r && r.match);
-    if (!isFinite(match)) match = 0;
-    match = Math.max(0, Math.min(100, Math.round(match)));
-    resultBox.appendChild(h('div', { class: 'center', style: 'font-size:24px;font-weight:800' }, '일치율 ' + match + '%'));
-    const transcript = r && r.transcript ? String(r.transcript).trim() : '';
-    if (transcript) {
-      resultBox.appendChild(h('div', { class: 'muted small', style: 'margin-top:4px;text-align:center' }, 'AI가 들은 문장: ' + transcript));
-    }
-    const missing = Array.isArray(r && r.missing_words)
-      ? r.missing_words.map(w => String(w == null ? '' : w).trim()).filter(Boolean)
-      : [];
-    if (missing.length) {
-      resultBox.appendChild(h('div', { class: 'sec-t' }, '빠진 단어'));
-      resultBox.appendChild(h('div', { class: 'chips' }, missing.map(w => h('span', { class: 'pill bad en' }, w))));
-    }
-    if (r && r.feedback_ko) {
-      resultBox.appendChild(h('div', { class: 'box', style: 'margin-top:8px' }, String(r.feedback_ko)));
-    }
-    resultBox.appendChild(h('div', { class: 'row', style: 'gap:8px;margin-top:12px' },
-      h('button', { class: 'btn ghost', style: 'flex:1', onclick: retry }, '다시'),
-      h('button', { class: 'btn', style: 'flex:1', onclick: nextLine }, idx >= lines.length - 1 ? '🎉 끝내기' : '다음 문장 ▶')
-    ));
+  function showSetSummary() {
+    clearTimeout(autoTimer);
+    speakToken++;
+    try { stopSpeak(); } catch (e) {}
+    setPlayUI(false);
+    const recs = Object.keys(lineBest).map(k => lineBest[k]).filter(Boolean);
+    const pArr = recs.map(x => x.pron).filter(v => typeof v === 'number' && isFinite(v));
+    const iArr = recs.map(x => x.into).filter(v => typeof v === 'number' && isFinite(v));
+    const avgP = pArr.length ? pArr.reduce((a, b) => a + b, 0) / pArr.length : NaN;
+    const avgI = iArr.length ? iArr.reduce((a, b) => a + b, 0) / iArr.length : NaN;
+    const reds = Array.from(redMap.values());
+    const avgPill = (label, v) => h('span', { class: tplPillClass(v), style: 'font-size:14px' }, label + ' ' + (isFinite(v) ? v.toFixed(1) + '/3.0' : '?/3.0'));
+    const noteText = () => '발음 주의 단어: ' + reds.map(x => x.w + (x.tip_ko ? ' (' + x.tip_ko + ')' : '')).join(', ');
+    const saveBtn = h('button', {
+      class: 'btn sm',
+      onclick: () => {
+        if (!reds.length) { toast('저장할 빨간 단어가 없어요'); return; }
+        addMyLine(noteText(), '템플릿 발음 · ' + (set.title_ko || set.id));
+      }
+    }, '📌 마이노트 저장');
+    mount(
+      topbar('[' + set.level + '] Part ' + set.part + ' 세트 결과', () => go('#templates')),
+      h('div', { class: 'card' },
+        h('h3', null, set.title_ko || '세트 결과'),
+        h('div', { class: 'row', style: 'gap:8px;flex-wrap:wrap;margin:8px 0' },
+          avgPill('평균 발음', avgP),
+          avgPill('평균 억양', avgI)
+        ),
+        h('div', { class: 'muted small' }, '이번에 채점한 문장: ' + recs.length + ' / ' + lines.length)
+      ),
+      h('div', { class: 'card' },
+        h('h3', null, '🔴 빨간 단어 모음'),
+        reds.length
+          ? h('div', { class: 'chips', style: 'margin-bottom:8px' }, reds.map(x => h('button', {
+              class: 'pill bad en',
+              style: 'border:0;cursor:pointer',
+              onclick: () => { if (x.tip_ko) toast(x.tip_ko); speak(x.w); }
+            }, x.w)))
+          : h('p', { class: 'muted' }, '빨간 단어가 없어요. 아주 좋아요!'),
+        reds.length ? h('div', { class: 'muted small', style: 'margin:6px 0' }, '단어를 누르면 요령을 보여 주고 그 단어만 읽어 줘요.') : null,
+        saveBtn
+      ),
+      h('div', { class: 'row', style: 'gap:8px;margin-top:10px' },
+        h('button', { class: 'btn ghost', style: 'flex:1', onclick: () => viewTemplatePractice(id, mode) }, '↺ 세트 다시 하기'),
+        h('button', { class: 'btn', style: 'flex:1', onclick: () => go('#templates') }, '템플릿 목록으로')
+      )
+    );
+    tplStopFn = () => { try { stopSpeak(); } catch (e) {} };
   }
 
   function recFail(e) {
@@ -763,27 +972,38 @@ function viewTemplatePractice(id, mode) {
     recBtn.style.opacity = '1';
   }
 
+  function applyGradeResult(r, blob, atIdx, line) {
+    const pron = tplScoreNum(r && r.pronunciation);
+    const into = tplScoreNum(r && r.intonation);
+    setScoreBadges(isFinite(pron) ? pron : null, isFinite(into) ? into : null);
+    if (isFinite(pron) || isFinite(into)) {
+      tplSaveBest(set.id, atIdx, isFinite(pron) ? pron : null, isFinite(into) ? into : null);
+      const old = lineBest[atIdx] || {};
+      lineBest[atIdx] = {
+        pron: isFinite(pron) ? (typeof old.pron === 'number' ? Math.max(old.pron, pron) : pron) : old.pron,
+        into: isFinite(into) ? (typeof old.into === 'number' ? Math.max(old.into, into) : into) : old.into
+      };
+    }
+    collectRedWords(r, line, atIdx);
+    renderGradedSentence(line.en, r);
+    renderGradeResult(r || {}, blob, line.en);
+  }
+
   async function gradeShadow(blob) {
     if (typeof S === 'undefined' || !S.apiKey) { toast('AI 키가 필요해요. 설정에서 키를 넣어 주세요', 3500); recStatus.textContent = 'AI 키를 넣으면 채점할 수 있어요'; recBusy = false; recBtn.disabled = false; recBtn.textContent = '🎙️'; return; }
     const atIdx = idx;
-    const target = lines[atIdx].en;
+    const line = lines[atIdx];
     recStatus.textContent = 'AI가 듣는 중…';
     try {
-      const r = await shadowCheck(target, blob);
+      const r = await tplTestCheck(line.en, blob);
       if (atIdx !== idx) return;
-      const pron = Number(r && r.pronunciation);
-      const into = Number(r && r.intonation);
-      pronBadge.textContent = '발음 ' + tplFmt3(pron) + '/3.0';
-      pronBadge.className = tplPillClass(pron);
-      intonBadge.textContent = '억양 ' + tplFmt3(into) + '/3.0';
-      intonBadge.className = tplPillClass(into);
       answered = true;
       recBusy = false;
       recBtn.disabled = true;
       recBtn.textContent = '✓';
       recBtn.style.opacity = '.55';
       recStatus.textContent = '채점을 마쳤어요';
-      renderResultShadow(r || {});
+      applyGradeResult(r, blob, atIdx, line);
       if (atIdx === lines.length - 1) tplMark(set.id, 'shadow');
     } catch (e) {
       if (atIdx !== idx) return;
@@ -799,21 +1019,14 @@ function viewTemplatePractice(id, mode) {
     try {
       const r = await tplTestCheck(line.en, blob);
       if (atIdx !== idx) return;
-      revealBox.textContent = line.en;
-      revealBox.style.display = 'block';
-      const pron = Number(r && r.pronunciation);
-      const into = Number(r && r.intonation);
-      pronBadge.textContent = '발음 ' + tplFmt3(pron) + '/3.0';
-      pronBadge.className = tplPillClass(pron);
-      intonBadge.textContent = '억양 ' + tplFmt3(into) + '/3.0';
-      intonBadge.className = tplPillClass(into);
+      revealBox.style.display = 'none';
       answered = true;
       recBusy = false;
       recBtn.disabled = true;
       recBtn.textContent = '✓';
       recBtn.style.opacity = '.55';
       recStatus.textContent = '채점을 마쳤어요';
-      renderResultTest(r || {});
+      applyGradeResult(r, blob, atIdx, line);
       if (atIdx === lines.length - 1) tplMark(set.id, 'test');
     } catch (e) {
       if (atIdx !== idx) return;
@@ -863,6 +1076,7 @@ function viewTemplatePractice(id, mode) {
     speakToken++;
     speakingNow = false;
     clearTimeout(autoTimer);
+    try { if (lastRecUrl) URL.revokeObjectURL(lastRecUrl); } catch (e) {}
     if (recording) {
       recording = false;
       try { rec.stop().then(() => rec.release()).catch(() => {}); } catch (e) {}
