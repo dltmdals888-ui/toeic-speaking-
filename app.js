@@ -6,7 +6,7 @@
 'use strict';
 
 const APP_NAME = '말문';
-const VERSION = '3.3.1';
+const VERSION = '3.4.0';
 const $app = document.getElementById('app');
 const FAST = /[?&]fast=1/.test(location.search) ? 0.08 : 1; // 점검용: 시간 줄이기
 
@@ -481,6 +481,20 @@ async function listModels(key) {
   const j = await r.json();
   return (j.models || []).filter(m => (m.supportedGenerationMethods || []).includes('generateContent')).map(m => m.name.replace(/^models\//, ''));
 }
+// 빠른 채점용(템플릿 한 문장): flash-lite 계열, 없으면 기본 모델
+async function resolveFastModel() {
+  const c = store.get('fast_model_cache', null);
+  if (c && c.k === S.apiKey.slice(-6) && Date.now() - c.t < 3 * 864e5) return c.m;
+  let pick = null;
+  try {
+    const ms = await listModels(S.apiKey);
+    if (ms.includes('gemini-flash-lite-latest')) pick = 'gemini-flash-lite-latest';
+    else { const lite = ms.filter(n => /flash-lite/.test(n) && !/(image|tts|live|audio|embed)/.test(n)).sort((a, b) => verNum(b) - verNum(a) || a.length - b.length); pick = lite[0] || null; }
+  } catch (e) {}
+  if (!pick) return resolveModel();
+  store.set('fast_model_cache', { m: pick, t: Date.now(), k: S.apiKey.slice(-6) });
+  return pick;
+}
 async function resolveModel(force) {
   if (S.model && S.model !== 'auto') return S.model;
   const c = store.get('model_cache', null);
@@ -505,9 +519,9 @@ function parseJSON(t) {
 async function gemini(parts, opts = {}) {
   if (!S.apiKey) throw new Error('NO_KEY');
   const st = opts.onStatus || (() => {});
-  let model = await withTimeout(resolveModel(), 20000, '모델 목록을 못 받았어요');
-  let thinking = store.get('no_thinking_cfg', false) ? null : { thinkingLevel: 'low' }; // 생각 토큰 줄여 비용 절약
-  const mkBody = () => ({ contents: [{ role: 'user', parts }], generationConfig: Object.assign({ temperature: 0.2, responseMimeType: opts.json === false ? 'text/plain' : 'application/json' }, thinking ? { thinkingConfig: thinking } : {}) });
+  let model = await withTimeout(opts.fast ? resolveFastModel() : resolveModel(), 20000, '모델 목록을 못 받았어요');
+  let thinking = opts.fast ? { thinkingLevel: 'minimal' } : store.get('no_thinking_cfg', false) ? null : { thinkingLevel: 'low' }; // 생각 토큰 줄여 비용·시간 절약
+  const mkBody = () => ({ contents: [{ role: 'user', parts }], generationConfig: Object.assign({ temperature: 0.2, responseMimeType: opts.json === false ? 'text/plain' : 'application/json' }, opts.maxOut ? { maxOutputTokens: opts.maxOut } : {}, thinking ? { thinkingConfig: thinking } : {}) });
   let body = mkBody();
   let triedRefresh = false;
   const tries = opts.tries || 5;
@@ -529,7 +543,7 @@ async function gemini(parts, opts = {}) {
     if (r.status === 404 || r.status === 400) {
       const t = await r.text();
       if (/API key not valid|API_KEY_INVALID|PERMISSION_DENIED/i.test(t)) throw new Error('키가 맞지 않아요. 설정에서 키를 확인해 주세요');
-      if (thinking && /thinking/i.test(t)) { thinking = null; store.set('no_thinking_cfg', true); body = mkBody(); continue; }
+      if (thinking && /thinking/i.test(t)) { thinking = null; if (!opts.fast) store.set('no_thinking_cfg', true); body = mkBody(); continue; }
       if (triedRefresh || S.model !== 'auto') throw new Error('요청 오류 ' + r.status + ': ' + t.slice(0, 160));
       if (/model|not found|not supported/i.test(t)) { triedRefresh = true; store.del('model_cache'); model = await resolveModel(true); continue; }
       throw new Error('요청 오류 ' + r.status + ': ' + t.slice(0, 160));

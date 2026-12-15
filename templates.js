@@ -517,6 +517,7 @@ async function tplNativeAudioPart(text) {
   } catch (e) { return null; }
 }
 async function tplTestCheck(text, blob, onStatus) {
+  const nativeP = tplNativeAudioPart(text); // 성우 음성 준비와 내 녹음 변환을 동시에
   let part;
   try {
     const w = await toWav16k(blob);
@@ -524,29 +525,21 @@ async function tplTestCheck(text, blob, onStatus) {
   } catch (e) {
     part = { inline_data: { mime_type: (blob.type || 'audio/mp4').split(';')[0], data: await blobToB64(blob) } };
   }
-  const native = await tplNativeAudioPart(text);
-  const prompt = 'You are grading a Korean learner\'s English pronunciation and intonation for TOEIC Speaking template practice.\n' +
-    'Target sentence: "' + text + '"\n' +
-    'Audio order: the FIRST audio is the native speaker model reading the target sentence; the SECOND audio is the Korean learner. If only one audio is provided, it is the learner alone — compare it with the target sentence.\n' +
-    'Listen to both carefully. Compare the learner\'s pronunciation, stress, intonation, and pausing with the native model. Transcribe what the learner actually said.\n' +
-    'Scoring rubric (0 to 3, half points allowed such as 2.5):\n' +
-    '- 3 = almost the same as the native speaker\n' +
-    '- 2 = easy to understand, but noticeably different in a few places\n' +
-    '- 1 = several words sound quite different or are hard to follow\n' +
-    '- 0 = almost impossible to understand\n' +
-    'For intonation, judge sentence-final rise/fall, listing intonation (A, B, and C = rise, rise, fall), and stress on key content words.\n' +
-    '"match" (0-100) reflects the percentage of target words spoken correctly; missing or wrong words lower it.\n' +
-    'Return ONLY JSON with this exact shape:\n' +
-    '{"pronunciation":0-3,"intonation":0-3,"fluency":0-3,"match":0-100,' +
-    '"words":[{"w":"each word of the target sentence, in order, exactly as written","ok":true,"tip_ko":"short Korean tip when ok is false, e.g. th는 혀를 이 사이에"}],' +
-    '"stress_ko":"one short Korean line about stress and intonation differences, e.g. available은 두 번째 음절 -vai-에 힘",' +
-    '"pause_ko":"one short Korean line about pausing and phrasing differences",' +
-    '"feedback_ko":"two gentle polite Korean sentences: one praise and one thing to fix"}\n' +
-    'Rules: list every word of the target sentence in order in "words". Set ok to false for missing, wrong, or mispronounced words, and give each false word a short Korean tip in tip_ko. Use 0.5 steps for the scores.';
+  const native = await nativeP;
+  const prompt = 'Grade a Korean learner saying this English sentence: "' + text + '"\n' +
+    (native ? 'Audio 1 = native model. Audio 2 = learner. Compare the learner with the model.\n' : 'The audio is the learner.\n') +
+    'Scores 0-3 in 0.5 steps (3 = like a native, 2 = clear but some differences, 1 = several words unclear, 0 = hard to understand). Intonation = sentence-final rise/fall, list intonation, stress on key words. match = % of target words said correctly.\n' +
+    'Return ONLY compact JSON: {"pronunciation":n,"intonation":n,"fluency":n,"match":n,"bad":[{"w":"wrong or missing word as written in the sentence","tip_ko":"짧은 한국어 요령"}],"stress_ko":"강세·억양 차이 한 줄","feedback_ko":"칭찬 반 문장 + 고칠 점 반 문장"}. "bad" has at most 4 items; empty if none. Keep Korean short.';
   const parts = [{ text: prompt }];
   if (native) parts.push(native);
   parts.push(part);
-  return gemini(parts, { onStatus, timeout: 35000, tries: 3 });
+  const t0 = Date.now();
+  const tick = setInterval(() => { if (onStatus) onStatus('AI가 듣는 중… ' + Math.round((Date.now() - t0) / 1000) + '초'); }, 500);
+  try {
+    const r = await gemini(parts, { onStatus, timeout: 15000, tries: 2, fast: true, maxOut: 400 });
+    if (r && Array.isArray(r.bad) && !Array.isArray(r.words)) r.words = r.bad.map(x => ({ w: x && x.w, ok: false, tip_ko: x && x.tip_ko }));
+    return r;
+  } finally { clearInterval(tick); }
 }
 
 function viewTemplatePractice(id, mode) {
