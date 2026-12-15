@@ -11,6 +11,7 @@ function vkey(t) {
 const ctx = { window: {}, console };
 vm.createContext(ctx);
 const load = f => vm.runInContext(fs.readFileSync(path.join(root, f), 'utf8') + '\n;this.__x = {RAW_TESTS: typeof RAW_TESTS!=="undefined"?RAW_TESTS:undefined, TEMPLATES: typeof TEMPLATES!=="undefined"?TEMPLATES:undefined, TEMPLATE_SETS: typeof TEMPLATE_SETS!=="undefined"?TEMPLATE_SETS:undefined};', ctx);
+load('practice-data.js'); const PD = vm.runInContext('typeof PRACTICE_DATA!=="undefined"?PRACTICE_DATA:null', ctx);
 load('questions.js'); const Q = ctx.__x;
 load('templates-data.js'); const T = ctx.__x;
 const app = fs.readFileSync(path.join(root, 'app.js'), 'utf8');
@@ -32,6 +33,12 @@ Q.RAW_TESTS.forEach((r, i) => {
   if (r.info.intro) add(r.info.intro, vi); r.info.qs.forEach(q => add(q, vi));
   add(r.opinion, vo);
 });
+if (PD) {
+  (PD.read || []).forEach((t, i) => add(t, i % 2 ? 'bf_emma' : 'af_heart', 0.95));
+  (PD.respond || []).forEach((r, i) => { const v = ROT[(i + 1) % ROT.length]; add(r.scenario, v); (r.qs || []).forEach(q => add(q, v)); });
+  (PD.info || []).forEach((r, i) => { const v = ROT[(i + 4) % ROT.length]; if (r.intro) add(r.intro, v); (r.qs || []).forEach(q => add(q, v)); });
+  (PD.opinion || []).forEach((q, i) => add(q, ROT[(i + 6) % ROT.length]));
+}
 (Q.TEMPLATES || []).forEach(t => (t.lines || []).forEach(l => add(typeof l === 'string' ? l : l.en, 'af_heart', 0.95)));
 (T.TEMPLATE_SETS || []).forEach(s => {
   if (s.question && /[A-Za-z]/.test(s.question)) add(s.question, 'af_heart', 0.95);
