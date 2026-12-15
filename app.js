@@ -6,7 +6,7 @@
 'use strict';
 
 const APP_NAME = '말문';
-const VERSION = '3.5.0';
+const VERSION = '3.5.1';
 const $app = document.getElementById('app');
 const FAST = /[?&]fast=1/.test(location.search) ? 0.08 : 1; // 점검용: 시간 줄이기
 
@@ -2117,7 +2117,7 @@ function viewSettings() {
     h('button', { class: 'btn', onclick: () => {
       S.apiKey = key.value.trim(); S.model = model.value.trim() || 'auto'; S.ttsRate = parseFloat(rate.value); S.showInfoQ = showQ.checked; S.keepMic = keepMic.checked; S.noise = noiseCb.checked;
       S.azureKey = azKey.value.trim(); S.azureRegion = azReg.value.trim();
-      S.pretest = pretestCb.checked; S.skipDirections = skipDirCb.checked; S.voiceMode = vmode.value; S.aiVoice = aiVoiceCb.checked; store.del('aivoice_off');
+      S.pretest = pretestCb.checked; S.skipDirections = skipDirCb.checked; S.voiceMode = vmode.value; S.aiVoice = aiVoiceCb.checked; store.del('aivoice_off'); store.del('dead_models'); store.del('model_cache'); store.del('fast_model_cache');
       saveSettings(); store.del('model_cache'); toast('저장했어요'); go('#home');
     } }, '저장'),
     h('div', { class: 'card' },
