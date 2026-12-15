@@ -4,7 +4,7 @@ const TEMPLATE_SETS = [
   /* ================= Part 1 · 지문 읽기 ================= */
   // ---------- IM ----------
   { id: 'IM-P1-01', level: 'IM', part: 1, no: 1, title_ko: '지하철 주말 운행 안내',
-    question: '지하철 3호선 주말 운행 변경 안내방송',
+    question: '초록 노선 주말 운행 변경 안내방송',
     lines: [
       { en: 'Attention, passengers on the Green Line.', ko: '초록색 노선을 이용하시는 승객 여러분, 안내 말씀 드립니다.' },
       { en: 'This Saturday, trains will not stop at Central Station because of track repairs.', ko: '이번 토요일에는 선로 보수 공사로 인해 열차가 센트럴역에 서지 않습니다.' },
@@ -299,338 +299,318 @@ const TEMPLATE_SETS = [
     ] },
   /* ================= Part 2 · 사진 묘사 ================= */
   // ---------- IM (p1~p6) ----------
-  { id: 'IM-P2-01', level: 'IM', part: 2, no: 1, title_ko: '노트북을 보며 웃는 동료들', img: 'img/p1.jpg',
+  { id: 'IM-P2-01', level: 'IM', part: 2, no: 1, title_ko: '노트북을 함께 보는 동료 넷', img: 'img/p1.jpg',
     lines: [
-      { en: 'This picture shows a bright office with four coworkers gathered around a desk.', ko: '이 사진은 네 명의 동료가 책상 주위에 모여 있는 밝은 사무실을 보여 줍니다.' },
-      { en: 'They are looking at two laptops and laughing together.', ko: '그들은 노트북 두 대를 보면서 함께 웃고 있습니다.' },
-      { en: 'On the left, a man in a blue shirt is pointing at the screen.', ko: '왼쪽에는 파란 셔츠를 입은 남성이 화면을 가리키고 있습니다.' },
-      { en: 'In the center, two women are leaning forward to see better.', ko: '가운데에는 여성 두 명이 더 잘 보려고 몸을 앞으로 기울이고 있습니다.' },
-      { en: 'On the right, another man is holding a coffee cup and smiling.', ko: '오른쪽에는 또 다른 남성이 커피잔을 들고 미소 짓고 있습니다.' },
-      { en: 'In the background, there are more desks, chairs, and a large window.', ko: '뒤쪽에는 책상과 의자, 큰 창문이 더 있습니다.' },
-      { en: 'The people seem relaxed and happy working as a team.', ko: '사람들은 팀으로 일하며 편안하고 즐거워 보입니다.' }
+      { en: 'This picture was taken in an office.', ko: '이 사진은 사무실에서 찍은 것입니다.' },
+      { en: 'Four people are gathered around a wooden table.', ko: '네 사람이 나무 테이블 주위에 모여 있습니다.' },
+      { en: 'In the center, a man with glasses is sitting and typing on a laptop.', ko: '가운데에는 안경 쓴 남성이 앉아서 노트북으로 타자를 치고 있습니다.' },
+      { en: 'Behind him, a man in a dark shirt is pointing at the screen.', ko: '그 뒤에서는 어두운 셔츠를 입은 남성이 화면을 가리키고 있습니다.' },
+      { en: 'On the left, another man is standing and smiling.', ko: '왼쪽에는 다른 남성이 서서 웃고 있습니다.' },
+      { en: 'On the right, a woman in a denim jacket is looking at the screen.', ko: '오른쪽에는 청재킷을 입은 여성이 화면을 보고 있습니다.' },
+      { en: 'There is a big, colorful painting on the wall behind them.', ko: '그들 뒤 벽에는 알록달록한 큰 그림이 걸려 있습니다.' },
+      { en: 'They look happy working together.', ko: '함께 일하며 즐거워 보입니다.' }
     ],
     vocab: [
-      { en: 'coworkers', ko: '동료들' },
       { en: 'gathered', ko: '모인' },
-      { en: 'leaning', ko: '기대는' },
-      { en: 'screen', ko: '화면' },
-      { en: 'background', ko: '배경' },
-      { en: 'relaxed', ko: '편안한' }
+      { en: 'typing', ko: '타자를 치는' },
+      { en: 'pointing at', ko: '~을 가리키는' },
+      { en: 'denim jacket', ko: '청재킷' },
+      { en: 'colorful', ko: '알록달록한' }
     ] },
-  { id: 'IM-P2-02', level: 'IM', part: 2, no: 2, title_ko: '야외 꽃시장에서 꽃을 고르는 손님들', img: 'img/p2.jpg',
+  { id: 'IM-P2-02', level: 'IM', part: 2, no: 2, title_ko: '거리 꽃 노점에서 꽃을 고르는 손님', img: 'img/p2.jpg',
     lines: [
-      { en: 'This is an outdoor flower market with a small flower shop in the middle.', ko: '이 사진은 가운데에 작은 꽃가게가 있는 야외 꽃시장입니다.' },
-      { en: 'Several customers are standing in front of the shop and looking at the flowers.', ko: '몇몇 손님이 가게 앞에 서서 꽃을 구경하고 있습니다.' },
-      { en: 'On the left, a woman is holding a bunch of pink flowers.', ko: '왼쪽에는 한 여성이 분홍색 꽃다발을 들고 있습니다.' },
-      { en: 'In the center, the shop owner is wrapping flowers for a customer.', ko: '가운데에는 가게 주인이 손님을 위해 꽃을 포장하고 있습니다.' },
-      { en: 'On the right, buckets of colorful flowers line the street.', ko: '오른쪽에는 형형색색의 꽃이 담긴 양동이들이 길가에 늘어서 있습니다.' },
-      { en: 'In the background, there are more shops and people walking by.', ko: '뒤쪽에는 다른 가게들과 지나가는 사람들이 있습니다.' },
-      { en: 'The market looks busy and cheerful on a sunny day.', ko: '화창한 날씨에 시장은 분주하고 활기차 보입니다.' }
+      { en: 'This picture was taken at a flower stand on a city street.', ko: '이 사진은 도시 거리의 꽃 노점에서 찍은 것입니다.' },
+      { en: 'There are many buckets of flowers on the shelves.', ko: '선반 위에 꽃이 담긴 양동이가 많이 있습니다.' },
+      { en: 'Red umbrellas are covering the stand.', ko: '빨간 파라솔이 노점을 덮고 있습니다.' },
+      { en: 'In the middle, a woman is crouching down to look at the flowers.', ko: '가운데에서는 한 여성이 쪼그려 앉아 꽃을 보고 있습니다.' },
+      { en: 'Next to her, a man in a dark jacket is standing.', ko: '그 옆에는 어두운 재킷을 입은 남성이 서 있습니다.' },
+      { en: 'In the background, a white car is parked on the street.', ko: '뒤쪽 길가에는 흰색 차가 주차되어 있습니다.' },
+      { en: 'It looks like a sunny and peaceful day.', ko: '화창하고 평화로운 날 같습니다.' }
     ],
     vocab: [
-      { en: 'outdoor', ko: '야외의' },
-      { en: 'bunch', ko: '다발, 송이' },
-      { en: 'owner', ko: '주인' },
-      { en: 'wrapping', ko: '포장하는' },
-      { en: 'buckets', ko: '양동이들' },
-      { en: 'cheerful', ko: '활기찬, 즐거운' }
+      { en: 'flower stand', ko: '꽃 노점' },
+      { en: 'bucket', ko: '양동이' },
+      { en: 'umbrella', ko: '파라솔, 우산' },
+      { en: 'crouching down', ko: '쪼그려 앉은' },
+      { en: 'parked', ko: '주차된' }
     ] },
-  { id: 'IM-P2-03', level: 'IM', part: 2, no: 3, title_ko: '공유 테이블에서 노트북으로 일하는 사람들', img: 'img/p3.jpg',
+  { id: 'IM-P2-03', level: 'IM', part: 2, no: 3, title_ko: '나무 테이블에서 노트북으로 일하는 사람들', img: 'img/p3.jpg',
     lines: [
-      { en: 'This picture shows a large shared table where several people are working on laptops.', ko: '이 사진은 여러 사람이 긴 공용 테이블에서 노트북으로 작업하는 모습을 보여 줍니다.' },
-      { en: 'A young woman in the center is the most noticeable person.', ko: '가운데에 있는 젊은 여성이 가장 눈에 띕니다.' },
-      { en: 'She is wearing headphones and typing carefully.', ko: '그녀는 헤드폰을 쓰고 신중하게 타이핑하고 있습니다.' },
-      { en: 'On the left, a man is reading something on his computer.', ko: '왼쪽에는 남성이 컴퓨터로 무언가를 읽고 있습니다.' },
-      { en: 'On the right, two people are talking quietly with notebooks open.', ko: '오른쪽에는 두 사람이 노트를 펼쳐 두고 조용히 이야기하고 있습니다.' },
-      { en: 'Behind them, there are big windows and more empty chairs.', ko: '뒤쪽에는 큰 창문과 빈 의자들이 더 있습니다.' },
-      { en: 'The place looks quiet and comfortable for studying or working.', ko: '공부하거나 일하기에 조용하고 편안해 보이는 공간입니다.' }
+      { en: 'This picture was taken in a cafe.', ko: '이 사진은 카페에서 찍은 것입니다.' },
+      { en: 'Several people are working on laptops at a long wooden table.', ko: '여러 사람이 긴 나무 테이블에서 노트북으로 일하고 있습니다.' },
+      { en: 'In the front, a man with headphones is typing on his laptop.', ko: '앞쪽에는 헤드폰을 쓴 남성이 노트북으로 타자를 치고 있습니다.' },
+      { en: 'On the right, a man in a gray T-shirt is looking at his screen.', ko: '오른쪽에는 회색 티셔츠를 입은 남성이 화면을 보고 있습니다.' },
+      { en: 'At the back, another man is also using a laptop.', ko: '뒤쪽에는 또 다른 남성도 노트북을 쓰고 있습니다.' },
+      { en: 'There are glasses of water and a small plant on the table.', ko: '테이블 위에는 물컵과 작은 화분이 있습니다.' },
+      { en: 'Everyone looks busy and focused.', ko: '모두 바쁘고 집중한 모습입니다.' }
     ],
     vocab: [
-      { en: 'shared', ko: '공용의, 함께 쓰는' },
+      { en: 'wooden', ko: '나무로 된' },
       { en: 'headphones', ko: '헤드폰' },
-      { en: 'typing', ko: '타이핑하는' },
-      { en: 'notebooks', ko: '공책들' },
-      { en: 'noticeable', ko: '눈에 띄는' },
-      { en: 'comfortable', ko: '편안한' }
+      { en: 'gray', ko: '회색의' },
+      { en: 'plant', ko: '화분, 식물' },
+      { en: 'focused', ko: '집중한' }
     ] },
-  { id: 'IM-P2-04', level: 'IM', part: 2, no: 4, title_ko: '노점에서 음식을 조리하는 여성', img: 'img/p4.jpg',
+  { id: 'IM-P2-04', level: 'IM', part: 2, no: 4, title_ko: '길거리 노점에서 음식을 만드는 여성', img: 'img/p4.jpg',
     lines: [
-      { en: 'This picture shows a small food stall on a busy street.', ko: '이 사진은 번화가에 있는 작은 음식 노점을 보여 줍니다.' },
-      { en: 'The most noticeable person is a woman cooking at the stall.', ko: '가장 눈에 띄는 사람은 노점에서 요리하는 여성입니다.' },
-      { en: 'She is standing behind a large pan and stirring the food.', ko: '그녀는 큰 팬 뒤에 서서 음식을 젓고 있습니다.' },
-      { en: 'On the left, a few customers are waiting for their order.', ko: '왼쪽에는 몇몇 손님이 주문한 음식을 기다리고 있습니다.' },
-      { en: 'On the right, there are bottles of sauce and plates of fresh ingredients.', ko: '오른쪽에는 소스병과 신선한 재료가 담긴 접시들이 있습니다.' },
-      { en: 'In the background, other shops and people are visible.', ko: '뒤쪽으로는 다른 가게들과 사람들이 보입니다.' },
-      { en: 'The scene looks lively and full of delicious smells.', ko: '현장은 활기차고 맛있는 냄새가 가득할 것 같습니다.' }
+      { en: 'This picture was taken at a street food stall.', ko: '이 사진은 길거리 음식 노점에서 찍은 것입니다.' },
+      { en: 'The first thing I see is a woman cooking food.', ko: '가장 먼저 눈에 띄는 것은 음식을 만드는 여성입니다.' },
+      { en: 'She is wearing a green sweater.', ko: '그녀는 초록색 스웨터를 입고 있습니다.' },
+      { en: 'She is cooking food on a hot grill.', ko: '뜨거운 그릴 위에서 음식을 익히고 있습니다.' },
+      { en: 'In front of her, there are many kinds of food on sticks.', ko: '그녀 앞에는 꼬치에 꽂힌 여러 음식이 있습니다.' },
+      { en: 'A lot of steam is coming from the grill.', ko: '그릴에서 김이 많이 나고 있습니다.' },
+      { en: 'The food looks delicious.', ko: '음식이 맛있어 보입니다.' }
     ],
     vocab: [
-      { en: 'stall', ko: '노점, 좌판' },
-      { en: 'pan', ko: '프라이팬, 냄비' },
-      { en: 'stirring', ko: '젓는' },
-      { en: 'ingredients', ko: '재료들' },
-      { en: 'visible', ko: '보이는' },
-      { en: 'lively', ko: '활기찬' }
+      { en: 'food stall', ko: '음식 노점' },
+      { en: 'grill', ko: '그릴, 철판' },
+      { en: 'on sticks', ko: '꼬치에 꽂힌' },
+      { en: 'steam', ko: '김, 수증기' },
+      { en: 'delicious', ko: '맛있는' }
     ] },
-  { id: 'IM-P2-05', level: 'IM', part: 2, no: 5, title_ko: '카페 창가에서 대화하는 노년 셋', img: 'img/p5.jpg',
+  { id: 'IM-P2-05', level: 'IM', part: 2, no: 5, title_ko: '카페에서 대화하는 나이 든 남녀', img: 'img/p5.jpg',
     lines: [
-      { en: 'This picture shows a cozy cafe with a table next to a large window.', ko: '이 사진은 큰 창문 옆에 테이블이 있는 아늑한 카페를 보여 줍니다.' },
-      { en: 'Three older people are sitting together and having a conversation.', ko: '세 명의 어르신이 함께 앉아 대화를 나누고 있습니다.' },
-      { en: 'On the left, an elderly man is holding a cup and smiling.', ko: '왼쪽에는 어르신 남성이 잔을 들고 미소 짓고 있습니다.' },
-      { en: 'In the center, a woman in glasses is listening to him.', ko: '가운데에는 안경을 쓴 여성이 그의 말을 듣고 있습니다.' },
-      { en: 'On the right, another woman is laughing with her hand on the table.', ko: '오른쪽에는 또 다른 여성이 테이블에 손을 얹고 웃고 있습니다.' },
-      { en: 'On the table, there are cups of tea and a small plate of cake.', ko: '테이블 위에는 찻잔들과 작은 케이크 접시가 있습니다.' },
-      { en: 'Outside the window, you can see trees and a quiet street.', ko: '창문 밖으로는 나무들과 조용한 거리가 보입니다.' },
-      { en: 'The mood is warm and friendly.', ko: '분위기는 따뜻하고 다정합니다.' }
+      { en: 'This picture was taken in a cafe.', ko: '이 사진은 카페에서 찍은 것입니다.' },
+      { en: 'An older man and woman are sitting at a wooden table.', ko: '나이 든 남성과 여성이 나무 테이블에 앉아 있습니다.' },
+      { en: 'The woman has short red hair, and she is smiling.', ko: '여성은 짧은 빨간 머리이고 웃고 있습니다.' },
+      { en: 'The man is wearing a dark vest over a striped shirt.', ko: '남성은 줄무늬 셔츠 위에 어두운 조끼를 입고 있습니다.' },
+      { en: 'There is a small vase with a flower on the table.', ko: '테이블 위에는 꽃이 꽂힌 작은 꽃병이 있습니다.' },
+      { en: 'In the background, another woman is sitting by the window.', ko: '뒤쪽에는 다른 여성이 창가에 앉아 있습니다.' },
+      { en: 'They seem to be having a pleasant conversation.', ko: '즐겁게 대화하는 것 같습니다.' }
     ],
     vocab: [
-      { en: 'cozy', ko: '아늑한' },
-      { en: 'elderly', ko: '연세 드신' },
-      { en: 'conversation', ko: '대화' },
-      { en: 'glasses', ko: '안경' },
-      { en: 'laughing', ko: '웃고 있는' },
-      { en: 'mood', ko: '분위기' }
+      { en: 'older', ko: '나이 든' },
+      { en: 'vest', ko: '조끼' },
+      { en: 'striped', ko: '줄무늬의' },
+      { en: 'vase', ko: '꽃병' },
+      { en: 'pleasant', ko: '즐거운' }
     ] },
-  { id: 'IM-P2-06', level: 'IM', part: 2, no: 6, title_ko: '기찻길 옆 시장에서 장보는 사람들', img: 'img/p6.jpg',
+  { id: 'IM-P2-06', level: 'IM', part: 2, no: 6, title_ko: '기찻길 옆 시장을 걷는 사람들', img: 'img/p6.jpg',
     lines: [
-      { en: 'This picture shows a busy outdoor market next to train tracks.', ko: '이 사진은 기찻길 옆에 있는 분주한 야외 시장을 보여 줍니다.' },
-      { en: 'Many shoppers are walking between small shops along the tracks.', ko: '많은 쇼핑객이 기찻길을 따라 늘어선 작은 가게들 사이를 걷고 있습니다.' },
-      { en: 'On the left, a man is carrying a bag of vegetables.', ko: '왼쪽에는 남성이 채소가 든 가방을 들고 있습니다.' },
-      { en: 'In the center, two women are looking at fresh fruit at a stand.', ko: '가운데에는 두 여성이 노점의 신선한 과일을 살펴보고 있습니다.' },
-      { en: 'On the right, a shop owner is placing boxes near the track.', ko: '오른쪽에는 가게 주인이 기찻길 근처에 상자를 내려놓고 있습니다.' },
-      { en: 'In the background, the train tracks stretch far away.', ko: '뒤쪽으로는 기찻길이 멀리 뻗어 있습니다.' },
-      { en: 'The market seems crowded and active.', ko: '시장은 붐비고 활기차 보입니다.' }
+      { en: 'This picture was taken at a market next to train tracks.', ko: '이 사진은 기찻길 옆 시장에서 찍은 것입니다.' },
+      { en: 'There are many shops on both sides of the tracks.', ko: '선로 양쪽에 가게가 많이 있습니다.' },
+      { en: 'Many people are walking along the tracks.', ko: '많은 사람이 선로를 따라 걷고 있습니다.' },
+      { en: 'On the left, fruits and vegetables are displayed close to the rail.', ko: '왼쪽에는 과일과 채소가 선로 가까이에 진열되어 있습니다.' },
+      { en: 'On the right, an older man in a purple shirt is standing.', ko: '오른쪽에는 보라색 셔츠를 입은 나이 든 남성이 서 있습니다.' },
+      { en: 'Above the shops, there are many power lines.', ko: '가게들 위로 전선이 많이 있습니다.' },
+      { en: 'The market looks busy and interesting.', ko: '시장이 붐비고 흥미로워 보입니다.' }
     ],
     vocab: [
-      { en: 'tracks', ko: '기찻길, 선로' },
-      { en: 'shoppers', ko: '쇼핑객들' },
-      { en: 'vegetables', ko: '채소들' },
-      { en: 'stand', ko: '노점, 가판대' },
-      { en: 'stretch', ko: '뻗다' },
-      { en: 'crowded', ko: '붐비는' }
+      { en: 'train tracks', ko: '기찻길' },
+      { en: 'both sides', ko: '양쪽' },
+      { en: 'displayed', ko: '진열된' },
+      { en: 'power lines', ko: '전선' },
+      { en: 'busy', ko: '붐비는' }
     ] },
   // ---------- IH (p7~p12) ----------
-  { id: 'IH-P2-01', level: 'IH', part: 2, no: 1, title_ko: '책상과 모니터가 있는 사무실 회의 공간', img: 'img/p7.jpg',
+  { id: 'IH-P2-01', level: 'IH', part: 2, no: 1, title_ko: '조명이 많은 사무실에서 대화하는 세 남성', img: 'img/p7.jpg',
     lines: [
-      { en: 'This picture shows a modern office meeting area with several desks and computer monitors.', ko: '이 사진은 여러 책상과 컴퓨터 모니터가 있는 현대적인 사무실 회의 공간을 보여 줍니다.' },
-      { en: 'The most eye-catching feature is a large monitor in the center where a presentation is on display.', ko: '가장 눈에 띄는 것은 가운데에 놓인 큰 모니터로, 화면에 발표 자료가 띄워져 있습니다.' },
-      { en: 'On the left, a man in a dark suit is sitting at a desk and typing on a keyboard.', ko: '왼쪽에는 어두운 정장을 입은 남성이 책상에 앉아 키보드를 두드리고 있습니다.' },
-      { en: 'In the middle, two colleagues are standing near the screen and discussing something.', ko: '가운데에는 두 동료가 화면 근처에 서서 무언가를 논의하고 있습니다.' },
-      { en: 'On the right, there are empty chairs and a small shelf filled with folders.', ko: '오른쪽에는 빈 의자들과 서류철이 가득한 작은 선반이 있습니다.' },
-      { en: 'In the background, glass walls separate the meeting space from another room.', ko: '뒤쪽에는 유리벽이 회의 공간과 다른 방을 구분하고 있습니다.' },
-      { en: 'Overall, the office looks clean, organized, and ready for a meeting.', ko: '전체적으로 사무실은 깔끔하고 정돈되어 있으며 회의 준비가 되어 있어 보입니다.' }
+      { en: 'This picture was taken in a large open office.', ko: '이 사진은 넓게 트인 사무실에서 찍은 것입니다.' },
+      { en: 'The first thing I notice is three men having a discussion near a desk.', ko: '가장 먼저 눈에 띄는 것은 책상 근처에서 이야기를 나누는 세 남성입니다.' },
+      { en: 'One man in a blue shirt is sitting with his hands together and listening carefully.', ko: '파란 셔츠를 입은 남성은 두 손을 모으고 앉아 주의 깊게 듣고 있습니다.' },
+      { en: 'Another man is sitting on a black office chair with his back to the camera.', ko: '다른 남성은 검은 사무용 의자에 앉아 카메라를 등지고 있습니다.' },
+      { en: 'On the left side, there is a long wooden desk with a monitor, a laptop, and a keyboard.', ko: '왼쪽에는 모니터와 노트북, 키보드가 놓인 긴 나무 책상이 있습니다.' },
+      { en: 'In the background, I can see more people working and lots of lights hanging from the ceiling.', ko: '뒤쪽에는 일하는 사람들이 더 보이고 천장에 조명이 많이 매달려 있습니다.' },
+      { en: 'It seems like they are having a casual meeting in a relaxed atmosphere.', ko: '편안한 분위기에서 가볍게 회의를 하는 것 같습니다.' }
     ],
     vocab: [
-      { en: 'monitors', ko: '모니터들' },
-      { en: 'eye-catching', ko: '눈에 띄는' },
-      { en: 'presentation', ko: '발표, 프레젠테이션' },
-      { en: 'colleagues', ko: '동료들' },
-      { en: 'folders', ko: '서류철들' },
-      { en: 'organized', ko: '정돈된' }
-    ] },
-  { id: 'IH-P2-02', level: 'IH', part: 2, no: 2, title_ko: '야외 공예 장터 천막에서 구경하는 여성들', img: 'img/p8.jpg',
-    lines: [
-      { en: 'The photo shows an outdoor craft market with several tents set up in a row.', ko: '이 사진은 천막 여러 개가 줄지어 설치된 야외 공예 장터를 보여 줍니다.' },
-      { en: 'In the front, two women are browsing a table of handmade jewelry.', ko: '앞쪽에는 두 여성이 수제 장신구가 놓인 테이블을 구경하고 있습니다.' },
-      { en: 'On the left, one woman in a red jacket is holding a necklace.', ko: '왼쪽에는 빨간 재킷을 입은 여성이 목걸이를 들고 있습니다.' },
-      { en: 'On the right, her friend is looking at a wooden box with interest.', ko: '오른쪽에는 그녀의 친구가 나무 상자를 흥미롭게 바라보고 있습니다.' },
-      { en: 'Behind the table, the seller is talking with another customer.', ko: '테이블 뒤에서는 판매자가 다른 손님과 이야기하고 있습니다.' },
-      { en: 'Further back, visitors are walking slowly between the tents under the trees.', ko: '더 뒤쪽으로는 방문객들이 나무 아래 천막 사이를 천천히 걷고 있습니다.' },
-      { en: 'The atmosphere looks relaxed and creative.', ko: '분위기는 여유롭고 창의적으로 보입니다.' }
-    ],
-    vocab: [
-      { en: 'craft', ko: '공예' },
-      { en: 'tents', ko: '천막들' },
-      { en: 'browsing', ko: '둘러보는' },
-      { en: 'jewelry', ko: '장신구' },
-      { en: 'necklace', ko: '목걸이' },
+      { en: 'open office', ko: '트인 사무실' },
+      { en: 'discussion', ko: '논의' },
+      { en: 'with his back to', ko: '~을 등진' },
+      { en: 'hanging from the ceiling', ko: '천장에 매달린' },
+      { en: 'casual', ko: '격식 없는' },
       { en: 'atmosphere', ko: '분위기' }
     ] },
-  { id: 'IH-P2-03', level: 'IH', part: 2, no: 3, title_ko: '카페에서 커피 마시며 웃는 여성 셋', img: 'img/p9.jpg',
+  { id: 'IH-P2-02', level: 'IH', part: 2, no: 2, title_ko: '야외 장터 흰 천막을 구경하는 사람들', img: 'img/p8.jpg',
     lines: [
-      { en: 'This photo was taken inside a bright cafe where three women are sitting at a small table.', ko: '이 사진은 세 여성이 작은 테이블에 앉아 있는 밝은 카페 안에서 찍은 것입니다.' },
-      { en: 'The most noticeable person is the woman in the middle, who is laughing loudly.', ko: '가장 눈에 띄는 사람은 가운데에서 크게 웃고 있는 여성입니다.' },
-      { en: 'On the left, a woman with long hair is holding a coffee cup and smiling.', ko: '왼쪽에는 긴 머리의 여성이 커피잔을 들고 미소 짓고 있습니다.' },
-      { en: 'On the right, their friend is leaning on the table and looking at a phone.', ko: '오른쪽에는 친구가 테이블에 기대어 휴대전화를 보고 있습니다.' },
-      { en: 'On the table, there are three cups of coffee and a slice of cake.', ko: '테이블 위에는 커피 세 잔과 케이크 한 조각이 있습니다.' },
-      { en: 'In the background, the counter and hanging lights are visible.', ko: '뒤쪽으로는 계산대와 매달린 조명이 보입니다.' },
-      { en: 'The scene feels cheerful and friendly.', ko: '현장은 밝고 다정한 느낌입니다.' }
+      { en: 'This picture was taken at an outdoor art market.', ko: '이 사진은 야외 예술 장터에서 찍은 것입니다.' },
+      { en: 'There are two white tents with art and crafts on display.', ko: '미술품과 공예품이 진열된 흰 천막 두 개가 있습니다.' },
+      { en: 'The tent on the left is selling paintings and photos.', ko: '왼쪽 천막에서는 그림과 사진을 팔고 있습니다.' },
+      { en: 'The tent on the right is full of colorful decorations hanging on the walls.', ko: '오른쪽 천막은 벽에 걸린 알록달록한 장식품으로 가득합니다.' },
+      { en: 'A woman with blond hair in a white jacket is looking closely at the items.', ko: '흰 재킷을 입은 금발 여성이 물건들을 자세히 보고 있습니다.' },
+      { en: 'Next to her, another person in dark clothes is also browsing.', ko: '그 옆에서는 어두운 옷을 입은 다른 사람도 구경하고 있습니다.' },
+      { en: 'Behind the tents, there are tall green trees, so it looks like a nice place to spend a weekend.', ko: '천막 뒤로는 키 큰 초록 나무들이 있어서 주말을 보내기 좋은 곳 같습니다.' }
     ],
     vocab: [
-      { en: 'bright', ko: '밝은' },
-      { en: 'laughing', ko: '웃고 있는' },
-      { en: 'leaning', ko: '기대는' },
-      { en: 'slice', ko: '한 조각' },
-      { en: 'counter', ko: '계산대, 카운터' },
-      { en: 'cheerful', ko: '명랑한' }
+      { en: 'crafts', ko: '공예품' },
+      { en: 'on display', ko: '진열된' },
+      { en: 'decorations', ko: '장식품' },
+      { en: 'browsing', ko: '둘러보는' },
+      { en: 'blond', ko: '금발의' }
     ] },
-  { id: 'IH-P2-04', level: 'IH', part: 2, no: 4, title_ko: '카페 계산대 앞 손님들과 매달린 조명', img: 'img/p10.jpg',
+  { id: 'IH-P2-03', level: 'IH', part: 2, no: 3, title_ko: '커피를 들고 이야기하는 여성 셋', img: 'img/p9.jpg',
     lines: [
-      { en: 'This picture shows the inside of a cafe with customers standing in front of the counter.', ko: '이 사진은 손님들이 계산대 앞에 서 있는 카페 내부를 보여 줍니다.' },
-      { en: 'In the center, a woman is ordering a drink from the staff.', ko: '가운데에는 한 여성이 직원에게 음료를 주문하고 있습니다.' },
-      { en: 'On the left, two customers are waiting in line and looking at the menu.', ko: '왼쪽에는 두 손님이 줄을 서서 메뉴를 보고 있습니다.' },
-      { en: 'On the right, a worker is preparing coffee behind the counter.', ko: '오른쪽에는 직원이 계산대 뒤에서 커피를 만들고 있습니다.' },
-      { en: 'Above the counter, several round lights hang from the ceiling.', ko: '계산대 위로는 둥근 조명 여러 개가 천장에 매달려 있습니다.' },
-      { en: 'In the background, there are shelves with cups and bags of coffee beans.', ko: '뒤쪽에는 컵과 원두 봉지가 놓인 선반들이 있습니다.' },
-      { en: 'The cafe seems busy but well organized.', ko: '카페는 분주하지만 잘 정돈되어 보입니다.' }
+      { en: 'This picture was taken at a cafe or a food court.', ko: '이 사진은 카페나 푸드코트에서 찍은 것입니다.' },
+      { en: 'Three young women are sitting at a table and talking to each other.', ko: '젊은 여성 세 명이 테이블에 앉아 서로 이야기하고 있습니다.' },
+      { en: 'The woman in the middle is wearing glasses and a pink jacket.', ko: '가운데 여성은 안경을 쓰고 분홍색 재킷을 입고 있습니다.' },
+      { en: 'She is holding a paper coffee cup and smiling at her friend.', ko: '그녀는 종이 커피컵을 들고 친구를 보며 웃고 있습니다.' },
+      { en: 'On the left, a woman with short dark hair is listening with a cup in her hands.', ko: '왼쪽에서는 짧은 검은 머리 여성이 컵을 손에 들고 듣고 있습니다.' },
+      { en: 'On the right, a woman with long blond hair in a beige sweater is speaking.', ko: '오른쪽에서는 베이지색 스웨터를 입은 긴 금발 여성이 말하고 있습니다.' },
+      { en: 'In the background, there are green chairs and empty tables, so it seems like a quiet time of day.', ko: '뒤쪽에는 초록 의자와 빈 테이블이 있어서 한가한 시간대 같습니다.' }
     ],
     vocab: [
+      { en: 'food court', ko: '푸드코트' },
+      { en: 'paper cup', ko: '종이컵' },
+      { en: 'beige', ko: '베이지색의' },
+      { en: 'blond', ko: '금발의' },
+      { en: 'quiet', ko: '한가한, 조용한' }
+    ] },
+  { id: 'IH-P2-04', level: 'IH', part: 2, no: 4, title_ko: '조명이 매달린 붐비는 카페 계산대', img: 'img/p10.jpg',
+    lines: [
+      { en: 'This picture was taken inside a busy cafe.', ko: '이 사진은 붐비는 카페 안에서 찍은 것입니다.' },
+      { en: 'What stands out most is the large lamps hanging from the ceiling.', ko: '가장 눈에 띄는 것은 천장에 매달린 커다란 조명들입니다.' },
+      { en: 'Several customers are standing in line at the counter to order.', ko: '손님 여러 명이 주문하려고 계산대 앞에 줄 서 있습니다.' },
+      { en: 'Behind the counter, staff members are busy preparing drinks.', ko: '계산대 뒤에서는 직원들이 음료를 만드느라 바쁩니다.' },
+      { en: 'In the front, some people are sitting at wooden tables and chatting.', ko: '앞쪽에서는 몇몇 사람이 나무 테이블에 앉아 이야기하고 있습니다.' },
+      { en: 'The walls are white, and there are shelves with bottles behind the counter.', ko: '벽은 하얗고 계산대 뒤에는 병이 놓인 선반이 있습니다.' },
+      { en: 'The cafe seems very popular at this time of day.', ko: '이 시간대에 인기가 많은 카페 같습니다.' }
+    ],
+    vocab: [
+      { en: 'stand out', ko: '눈에 띄다' },
+      { en: 'standing in line', ko: '줄 서 있는' },
       { en: 'counter', ko: '계산대' },
-      { en: 'staff', ko: '직원들' },
-      { en: 'menu', ko: '메뉴판' },
-      { en: 'ceiling', ko: '천장' },
-      { en: 'shelves', ko: '선반들' },
-      { en: 'beans', ko: '원두, 콩' }
-    ] },
-  { id: 'IH-P2-05', level: 'IH', part: 2, no: 5, title_ko: '붐비는 현대식 카페·식당', img: 'img/p11.jpg',
-    lines: [
-      { en: 'This picture shows a large, modern cafe and restaurant filled with customers.', ko: '이 사진은 손님들로 가득 찬 크고 현대적인 카페 겸 식당을 보여 줍니다.' },
-      { en: 'What stands out most is the long line of people near the entrance.', ko: '가장 눈에 띄는 것은 입구 근처에 길게 늘어선 사람들입니다.' },
-      { en: 'On the left, a group is sitting at a high table and talking.', ko: '왼쪽에는 한 무리가 높은 테이블에 앉아 이야기하고 있습니다.' },
-      { en: 'In the center, servers are carrying plates between the tables.', ko: '가운데에는 서버들이 테이블 사이로 접시를 나르고 있습니다.' },
-      { en: 'On the right, several people are waiting for their drinks at the bar.', ko: '오른쪽에는 여러 사람이 바에서 음료를 기다리고 있습니다.' },
-      { en: 'In the background, big windows let in a lot of natural light.', ko: '뒤쪽의 큰 창문으로 자연광이 많이 들어옵니다.' },
-      { en: 'Overall, the place looks lively and popular, especially during lunch.', ko: '전체적으로 특히 점심시간에 활기차고 인기 있어 보입니다.' }
-    ],
-    vocab: [
-      { en: 'filled with', ko: '~로 가득 찬' },
-      { en: 'stands out', ko: '눈에 띄다' },
-      { en: 'entrance', ko: '입구' },
-      { en: 'servers', ko: '서버, 종업원' },
-      { en: 'natural light', ko: '자연광' },
+      { en: 'staff members', ko: '직원들' },
       { en: 'popular', ko: '인기 있는' }
     ] },
-  { id: 'IH-P2-06', level: 'IH', part: 2, no: 6, title_ko: '공원 잔디밭 피크닉 인파', img: 'img/p12.jpg',
+  { id: 'IH-P2-05', level: 'IH', part: 2, no: 5, title_ko: '초록 조명과 높은 선반이 있는 북적이는 카페', img: 'img/p11.jpg',
     lines: [
-      { en: 'This picture shows a sunny park where many people are having picnics on the grass.', ko: '이 사진은 많은 사람이 잔디밭에서 피크닉을 즐기는 화창한 공원을 보여 줍니다.' },
-      { en: 'The most noticeable group is a family sitting in the center with a large blanket.', ko: '가장 눈에 띄는 무리는 가운데에서 큰 돗자리를 펴고 앉아 있는 가족입니다.' },
-      { en: 'On the left, a couple is sharing sandwiches from a basket.', ko: '왼쪽에는 한 커플이 바구니에서 샌드위치를 나눠 먹고 있습니다.' },
-      { en: 'On the right, children are playing with a small ball.', ko: '오른쪽에는 아이들이 작은 공을 가지고 놀고 있습니다.' },
-      { en: 'Behind them, other groups are sitting under trees and chatting.', ko: '그들 뒤로는 다른 무리들이 나무 그늘 아래 앉아 수다를 떨고 있습니다.' },
-      { en: 'In the background, a path and several benches line the edge of the lawn.', ko: '뒤쪽으로는 산책로와 벤치 여러 개가 잔디밭 가장자리를 따라 있습니다.' },
-      { en: 'The park has a warm and peaceful atmosphere.', ko: '공원은 따뜻하고 평화로운 분위기입니다.' }
+      { en: 'This picture was taken at a crowded cafe.', ko: '이 사진은 북적이는 카페에서 찍은 것입니다.' },
+      { en: 'The cafe has tall metal shelves and green lamps hanging from the ceiling.', ko: '카페에는 높은 철제 선반과 천장에 매달린 초록색 조명이 있습니다.' },
+      { en: 'In the front, a woman with her back to the camera is sitting at a table.', ko: '앞쪽에는 카메라를 등진 여성이 테이블에 앉아 있습니다.' },
+      { en: 'Near the middle, a man wearing a cap and a backpack is standing.', ko: '가운데쯤에는 모자를 쓰고 배낭을 멘 남성이 서 있습니다.' },
+      { en: 'On the right, a few people are sitting close together and having a conversation.', ko: '오른쪽에는 몇 사람이 가까이 붙어 앉아 대화를 나누고 있습니다.' },
+      { en: 'The shelves in the background are filled with plants and small items.', ko: '뒤쪽 선반은 식물과 작은 물건으로 채워져 있습니다.' },
+      { en: 'Overall, the place looks lively and stylish.', ko: '전체적으로 활기차고 세련된 곳으로 보입니다.' }
     ],
     vocab: [
-      { en: 'picnics', ko: '피크닉, 소풍' },
-      { en: 'blanket', ko: '돗자리, 담요' },
-      { en: 'basket', ko: '바구니' },
-      { en: 'sandwiches', ko: '샌드위치' },
-      { en: 'edge', ko: '가장자리' },
+      { en: 'crowded', ko: '붐비는' },
+      { en: 'metal shelves', ko: '철제 선반' },
+      { en: 'backpack', ko: '배낭' },
+      { en: 'lively', ko: '활기찬' },
+      { en: 'stylish', ko: '세련된' }
+    ] },
+  { id: 'IH-P2-06', level: 'IH', part: 2, no: 6, title_ko: '넓은 잔디밭에서 피크닉하는 사람들', img: 'img/p12.jpg',
+    lines: [
+      { en: 'This picture was taken in a large park.', ko: '이 사진은 넓은 공원에서 찍은 것입니다.' },
+      { en: 'Many people are relaxing on the grass in small groups.', ko: '많은 사람이 작은 무리를 지어 잔디 위에서 쉬고 있습니다.' },
+      { en: 'Some of them are sitting on picnic blankets and talking.', ko: '몇몇은 돗자리에 앉아 이야기하고 있습니다.' },
+      { en: 'In the front, a small group is sitting together on the grass.', ko: '앞쪽에는 몇 사람이 잔디 위에 모여 앉아 있습니다.' },
+      { en: 'In the middle of the field, there is a bicycle on the grass.', ko: '잔디밭 가운데에는 자전거 한 대가 있습니다.' },
+      { en: 'In the background, there are tall trees and a building, and the sky is cloudy.', ko: '뒤쪽에는 키 큰 나무들과 건물이 있고 하늘은 흐립니다.' },
+      { en: 'Even though it is cloudy, people seem to be enjoying a peaceful afternoon.', ko: '흐리지만 사람들은 평화로운 오후를 즐기는 것 같습니다.' }
+    ],
+    vocab: [
+      { en: 'relaxing', ko: '쉬는' },
+      { en: 'picnic blanket', ko: '돗자리' },
+      { en: 'field', ko: '잔디밭, 들판' },
+      { en: 'cloudy', ko: '흐린' },
       { en: 'peaceful', ko: '평화로운' }
     ] },
   // ---------- AL (p13~p18) ----------
-  { id: 'AL-P2-01', level: 'AL', part: 2, no: 1, title_ko: '숲속 잔디에서 공놀이하는 아이들', img: 'img/p13.jpg',
+  { id: 'AL-P2-01', level: 'AL', part: 2, no: 1, title_ko: '숲속 잔디밭에서 공을 향해 뛰어오르는 아이들', img: 'img/p13.jpg',
     lines: [
-      { en: 'This photograph captures a group of children playing ball on a grassy clearing surrounded by tall forest trees.', ko: '이 사진은 키 큰 숲 나무들에 둘러싸인 풀밭 공터에서 아이들이 공놀이를 하는 모습을 담았습니다.' },
-      { en: 'The most striking figure is a boy in a bright yellow shirt running toward the ball in the center.', ko: '가장 인상적인 인물은 가운데에서 공을 향해 달려가는 노란 셔츠의 소년입니다.' },
-      { en: 'On the left, two girls are standing near a fallen log, watching and laughing.', ko: '왼쪽에는 두 여자아이가 쓰러진 통나무 근처에 서서 구경하며 웃고 있습니다.' },
-      { en: 'On the right, another child is reaching out to catch the ball.', ko: '오른쪽에는 또 다른 아이가 공을 잡으려 손을 뻗고 있습니다.' },
-      { en: 'In the background, sunlight filters through the dense leaves and creates soft shadows.', ko: '뒤쪽으로는 햇살이 빽빽한 나뭇잎 사이로 스며들어 부드러운 그림자를 만듭니다.' },
-      { en: 'A few adults are seated on a picnic mat near the edge of the clearing.', ko: '몇몇 어른은 공터 가장자리 근처의 돗자리에 앉아 있습니다.' },
-      { en: 'Overall, the scene conveys a sense of carefree energy and joyful play.', ko: '전체적으로 걱정 없는 활기와 즐거운 놀이의 느낌이 전해집니다.' }
+      { en: 'This photograph captures a joyful moment in a misty forest.', ko: '이 사진은 안개 낀 숲속의 즐거운 순간을 담고 있습니다.' },
+      { en: 'Four children are playing on a bright green lawn surrounded by tall trees.', ko: '키 큰 나무에 둘러싸인 밝은 초록 잔디에서 아이 넷이 놀고 있습니다.' },
+      { en: 'The most eye-catching part is a ball flying high above them.', ko: '가장 눈길을 끄는 것은 아이들 위로 높이 날아오른 공입니다.' },
+      { en: 'A boy in a green shirt is jumping with both arms stretched up, trying to reach it.', ko: '초록 셔츠를 입은 남자아이는 공에 닿으려고 두 팔을 쭉 뻗은 채 뛰어오르고 있습니다.' },
+      { en: 'On the right, another boy in a blue shirt is leaping into the air as well.', ko: '오른쪽에서는 파란 셔츠를 입은 다른 남자아이도 공중으로 뛰어오르고 있습니다.' },
+      { en: 'In the background, rows of trees fade into the fog, which creates a dreamy atmosphere.', ko: '뒤쪽에는 줄지어 선 나무들이 안개 속으로 흐려져 몽환적인 분위기를 만듭니다.' },
+      { en: 'Overall, the scene is full of energy and reminds me of carefree childhood days.', ko: '전체적으로 활기가 넘치고 걱정 없던 어린 시절을 떠올리게 합니다.' }
     ],
     vocab: [
-      { en: 'captures', ko: '담다, 포착하다' },
-      { en: 'clearing', ko: '숲속 공터' },
-      { en: 'striking', ko: '인상적인' },
-      { en: 'log', ko: '통나무' },
-      { en: 'filters', ko: '스며들다, 걸러지다' },
-      { en: 'dense', ko: '빽빽한' },
+      { en: 'captures', ko: '담아내다' },
+      { en: 'misty', ko: '안개 낀' },
+      { en: 'stretched up', ko: '위로 뻗은' },
+      { en: 'leaping', ko: '뛰어오르는' },
+      { en: 'dreamy', ko: '몽환적인' },
       { en: 'carefree', ko: '걱정 없는' }
     ] },
-  { id: 'AL-P2-02', level: 'AL', part: 2, no: 2, title_ko: '공원 산책로를 걷는 사람들', img: 'img/p14.jpg',
+  { id: 'AL-P2-02', level: 'AL', part: 2, no: 2, title_ko: '나무 그늘이 드리운 공원 산책로', img: 'img/p14.jpg',
     lines: [
-      { en: 'This photograph shows a wide park walkway bordered by neatly trimmed trees and flower beds.', ko: '이 사진은 잘 다듬어진 나무와 꽃밭이 양옆을 장식한 넓은 공원 산책로를 보여 줍니다.' },
-      { en: 'Several pedestrians are strolling along the path at a relaxed pace.', ko: '여러 보행자가 여유로운 걸음으로 산책로를 거닐고 있습니다.' },
-      { en: 'On the left, an elderly couple walks arm in arm, while a cyclist passes carefully behind them.', ko: '왼쪽에는 한 어르신 부부가 팔짱을 끼고 걷고, 그들 뒤로 자전거 운전자가 조심스레 지나갑니다.' },
-      { en: 'In the center, a woman pushes a stroller and talks to a friend beside her.', ko: '가운데에는 한 여성이 유모차를 밀며 옆 친구와 이야기를 나눕니다.' },
-      { en: 'On the right, a man jogs past a bench where someone is reading a newspaper.', ko: '오른쪽에는 한 남성이 신문을 읽는 사람이 앉은 벤치 옆을 조깅으로 지나갑니다.' },
-      { en: 'In the background, the path curves toward a small pond reflecting the sky.', ko: '뒤쪽으로는 산책로가 하늘을 비추는 작은 연못 쪽으로 굽어 있습니다.' },
-      { en: 'The scene feels calm and pleasant, as if people are enjoying an unhurried afternoon.', ko: '사람들이 여유로운 오후를 즐기는 듯 고요하고 기분 좋은 장면입니다.' }
+      { en: 'This photograph was taken in a spacious park on a sunny day.', ko: '이 사진은 화창한 날 넓은 공원에서 찍은 것입니다.' },
+      { en: 'Large, leafy trees cast deep shadows across the neatly trimmed lawn.', ko: '잎이 무성한 큰 나무들이 잘 다듬어진 잔디 위로 짙은 그늘을 드리우고 있습니다.' },
+      { en: 'In the foreground, a person is sitting alone on the grass, enjoying the shade.', ko: '앞쪽에는 한 사람이 혼자 잔디에 앉아 그늘을 즐기고 있습니다.' },
+      { en: 'A paved path curves through the middle of the park.', ko: '포장된 산책로가 공원 가운데를 굽이져 지나갑니다.' },
+      { en: 'Along the path, several people are walking, some of them in pairs.', ko: '산책로를 따라 여러 사람이 걷고 있고, 일부는 둘씩 짝지어 걷고 있습니다.' },
+      { en: 'Further back, more trees and a few flower beds fill the scene.', ko: '더 뒤쪽에는 나무들과 화단 몇 곳이 펼쳐져 있습니다.' },
+      { en: 'The whole place feels calm and inviting, like a perfect spot for an afternoon walk.', ko: '전체적으로 차분하고 아늑해서 오후 산책에 딱 좋은 장소 같습니다.' }
     ],
     vocab: [
-      { en: 'bordered', ko: '경계 지어진, 둘러싸인' },
-      { en: 'trimmed', ko: '다듬어진' },
-      { en: 'pedestrians', ko: '보행자들' },
-      { en: 'strolling', ko: '거니는' },
-      { en: 'stroller', ko: '유모차' },
-      { en: 'curves', ko: '굽다, 굽어지다' },
-      { en: 'unhurried', ko: '서두르지 않는' }
-    ] },
-  { id: 'AL-P2-03', level: 'AL', part: 2, no: 3, title_ko: '잔디에 둥글게 앉은 사람들', img: 'img/p15.jpg',
-    lines: [
-      { en: 'This photograph depicts a group of friends sitting in a circle on a spacious lawn.', ko: '이 사진은 넓은 잔디밭에 원을 그리며 앉아 있는 친구들의 모습을 담고 있습니다.' },
-      { en: 'The most prominent person is a young man in the foreground who appears to be speaking animatedly.', ko: '가장 두드러지는 인물은 앞쪽에서 생기 있게 말하고 있는 듯한 젊은 남성입니다.' },
-      { en: 'On the left, two women lean toward him, listening with interest.', ko: '왼쪽에는 두 여성이 그에게 몸을 기울여 흥미롭게 듣고 있습니다.' },
-      { en: 'On the right, a couple sits close together with notebooks and water bottles beside them.', ko: '오른쪽에는 한 커플이 공책과 물병을 옆에 두고 다정하게 앉아 있습니다.' },
-      { en: 'A few bags and jackets are scattered on the grass around the circle.', ko: '원 주위 잔디 위에는 가방과 재킷 몇 개가 흩어져 있습니다.' },
-      { en: 'In the background, tall trees cast long shadows across the park.', ko: '뒤쪽으로는 키 큰 나무들이 공원 위로 긴 그림자를 드리웁니다.' },
-      { en: 'The group seems engaged in a collaborative discussion, giving the image a sense of community.', ko: '한 무리가 함께하는 토론에 몰입한 듯해 공동체의 느낌을 줍니다.' }
-    ],
-    vocab: [
-      { en: 'depicts', ko: '그리다, 묘사하다' },
       { en: 'spacious', ko: '넓은' },
-      { en: 'prominent', ko: '두드러지는' },
-      { en: 'foreground', ko: '앞쪽, 전경' },
-      { en: 'scattered', ko: '흩어진' },
-      { en: 'cast', ko: '드리우다' },
-      { en: 'collaborative', ko: '협력적인' }
+      { en: 'leafy', ko: '잎이 무성한' },
+      { en: 'cast shadows', ko: '그늘을 드리우다' },
+      { en: 'paved path', ko: '포장된 길' },
+      { en: 'flower beds', ko: '화단' },
+      { en: 'inviting', ko: '마음을 끄는' }
     ] },
-  { id: 'AL-P2-04', level: 'AL', part: 2, no: 4, title_ko: '공항 통로에서 짐을 끄는 여행객', img: 'img/p16.jpg',
+  { id: 'AL-P2-03', level: 'AL', part: 2, no: 3, title_ko: '잔디에 둥글게 모여 앉은 젊은이들', img: 'img/p15.jpg',
     lines: [
-      { en: 'This photograph shows a long, brightly lit airport corridor with passengers walking in both directions.', ko: '이 사진은 양방향으로 승객들이 걸어 다니는 길고 밝은 공항 통로를 보여 줍니다.' },
-      { en: 'The most eye-catching traveler is a woman in the center pulling a large silver suitcase.', ko: '가장 눈에 띄는 여행객은 가운데에서 큰 은색 여행 가방을 끄는 여성입니다.' },
-      { en: 'On the left, a businessman checks his watch while holding a boarding pass.', ko: '왼쪽에는 한 사업가가 탑승권을 들고 시계를 확인하고 있습니다.' },
-      { en: 'On the right, a family with two children walks past a row of duty-free shops.', ko: '오른쪽에는 두 아이를 둔 가족이 면세점 진열을 지나 걷고 있습니다.' },
-      { en: 'In the background, departure boards glow above the moving walkway.', ko: '뒤쪽으로는 무빙 워크 위로 출발 안내판이 빛나고 있습니다.' },
-      { en: 'The polished floor reflects the overhead lights, adding to the sense of motion.', ko: '광택 나는 바닥에 천장 조명이 반사되어 움직임의 느낌을 더합니다.' },
-      { en: 'Overall, the scene conveys the busy but orderly rhythm of international travel.', ko: '전체적으로 국제선 여행의 분주하지만 질서 있는 리듬이 전해집니다.' }
+      { en: 'This photograph was taken on a lawn in a city park.', ko: '이 사진은 도시 공원 잔디밭에서 찍은 것입니다.' },
+      { en: 'About fifteen young people are sitting in a large circle on the grass.', ko: '열다섯 명쯤 되는 젊은이들이 잔디 위에 크게 둥글게 앉아 있습니다.' },
+      { en: 'Most of them are facing the center of the circle.', ko: '대부분 원 가운데를 바라보고 있습니다.' },
+      { en: 'They appear to be listening to someone, perhaps a group leader or a teacher.', ko: '누군가, 아마 모임 리더나 선생님의 말을 듣고 있는 것 같습니다.' },
+      { en: 'A few bags have been placed on the grass next to them.', ko: '그들 옆 잔디에는 가방 몇 개가 놓여 있습니다.' },
+      { en: 'Behind the group, there is a large tree, and people are walking along a path in the distance.', ko: '무리 뒤에는 큰 나무가 있고 멀리 산책로를 따라 사람들이 걷고 있습니다.' },
+      { en: 'It looks like a class or a club meeting being held outdoors on a pleasant day.', ko: '날씨 좋은 날 야외에서 열린 수업이나 동아리 모임 같습니다.' }
     ],
     vocab: [
-      { en: 'corridor', ko: '통로, 복도' },
-      { en: 'boarding pass', ko: '탑승권' },
-      { en: 'duty-free', ko: '면세의' },
-      { en: 'departure boards', ko: '출발 안내판' },
-      { en: 'polished', ko: '광택이 나는' },
-      { en: 'reflects', ko: '반사하다' },
-      { en: 'orderly', ko: '질서 있는' }
+      { en: 'in a circle', ko: '둥글게' },
+      { en: 'facing', ko: '~을 향한' },
+      { en: 'perhaps', ko: '아마도' },
+      { en: 'in the distance', ko: '멀리' },
+      { en: 'held outdoors', ko: '야외에서 열린' }
     ] },
-  { id: 'AL-P2-05', level: 'AL', part: 2, no: 5, title_ko: '공항 체크인 구역 인파', img: 'img/p17.jpg',
+  { id: 'AL-P2-04', level: 'AL', part: 2, no: 4, title_ko: '햇살이 쏟아지는 공항 통로의 여행객들', img: 'img/p16.jpg',
     lines: [
-      { en: 'This photograph captures the crowded check-in area of a modern airport.', ko: '이 사진은 현대적인 공항의 붐비는 체크인 구역을 담았습니다.' },
-      { en: 'The focal point is a long queue of travelers forming in front of several service desks.', ko: '시선을 끄는 곳은 여러 카운터 앞에 길게 늘어선 여행객들의 줄입니다.' },
-      { en: 'On the left, an airline employee is weighing a suitcase and explaining a rule to a customer.', ko: '왼쪽에는 항공사 직원이 여행 가방의 무게를 재며 손님에게 규정을 설명하고 있습니다.' },
-      { en: 'In the center, passengers with oversized luggage wait patiently while looking at their phones.', ko: '가운데에는 큰 짐을 든 승객들이 휴대전화를 보며 참을성 있게 기다리고 있습니다.' },
-      { en: 'On the right, an elderly couple stands near a self-service kiosk with confused expressions.', ko: '오른쪽에는 한 어르신 부부가 당황한 표정으로 셀프 발권기 근처에 서 있습니다.' },
-      { en: 'In the background, vast glass windows reveal planes parked on the tarmac.', ko: '뒤쪽으로는 거대한 유리창 너머로 활주로에 세워진 비행기들이 보입니다.' },
-      { en: 'The image conveys both excitement and slight tension before a long journey.', ko: '긴 여행을 앞둔 설렘과 약간의 긴장감이 함께 느껴집니다.' }
+      { en: 'This photograph was taken in a long corridor at an airport terminal.', ko: '이 사진은 공항 터미널의 긴 통로에서 찍은 것입니다.' },
+      { en: 'The most striking feature is the bright sunlight streaming through the tall glass windows.', ko: '가장 인상적인 것은 높은 유리창으로 쏟아져 들어오는 밝은 햇빛입니다.' },
+      { en: 'The light creates long shadows that stretch across the shiny floor.', ko: '빛이 반짝이는 바닥 위로 긴 그림자를 만들어 냅니다.' },
+      { en: 'Several travelers are walking down the corridor with their suitcases.', ko: '여행객 여러 명이 여행 가방을 끌고 통로를 걸어가고 있습니다.' },
+      { en: 'On the right, a man in dark clothes is walking with his luggage.', ko: '오른쪽에서는 어두운 옷을 입은 남성이 짐을 끌고 걷고 있습니다.' },
+      { en: 'The corridor seems to go on and on, which gives the picture a strong sense of depth.', ko: '통로가 끝없이 이어지는 듯해 사진에 깊이감이 느껴집니다.' },
+      { en: 'It feels like the start of a journey, both exciting and a little quiet.', ko: '설레면서도 조금은 고요한, 여행의 시작 같은 느낌입니다.' }
     ],
     vocab: [
-      { en: 'focal point', ko: '시선을 끄는 곳' },
-      { en: 'queue', ko: '줄, 대기 행렬' },
-      { en: 'oversized', ko: '너무 큰, 특대형의' },
-      { en: 'kiosk', ko: '무인 기기, 발권기' },
-      { en: 'tarmac', ko: '활주로, 계류장' },
-      { en: 'conveys', ko: '전달하다' },
-      { en: 'tension', ko: '긴장' }
+      { en: 'corridor', ko: '통로' },
+      { en: 'striking', ko: '인상적인' },
+      { en: 'streaming', ko: '쏟아져 들어오는' },
+      { en: 'stretch across', ko: '가로질러 뻗다' },
+      { en: 'sense of depth', ko: '깊이감' }
     ] },
-  { id: 'AL-P2-06', level: 'AL', part: 2, no: 6, title_ko: '공항 창밖 비행기와 걸어가는 남녀', img: 'img/p18.jpg',
+  { id: 'AL-P2-05', level: 'AL', part: 2, no: 5, title_ko: '공항 체크인 카운터 앞에 줄 선 승객들', img: 'img/p17.jpg',
     lines: [
-      { en: 'This photograph shows two travelers walking past a huge airport window overlooking parked airplanes.', ko: '이 사진은 활주로에 세워진 비행기가 내려다보이는 거대한 공항 창가를 지나 걷는 두 여행자를 보여 줍니다.' },
-      { en: 'The man on the left, dressed in a gray coat, is gesturing toward the aircraft on the tarmac.', ko: '왼쪽에서 회색 코트를 입은 남성이 활주로의 비행기를 향해 손짓하고 있습니다.' },
-      { en: 'Beside him, a woman in a navy blazer listens attentively while holding a small bag.', ko: '그 옆에서 남색 블레이저를 입은 여성이 작은 가방을 들고 주의 깊게 듣고 있습니다.' },
-      { en: 'In the foreground, their reflections appear faintly on the glass.', ko: '앞쪽 유리에는 두 사람의 희미한 모습이 비칩니다.' },
-      { en: 'Outside, rows of white planes wait at the gates, and a ground crew works near one of them.', ko: '창밖에는 흰 비행기들이 탑승구에 줄지어 대기 중이고, 지상 근무팀이 한 대 옆에서 작업하고 있습니다.' },
-      { en: 'The soft daylight from the window gives the entire scene a calm, almost cinematic quality.', ko: '창문으로 들어오는 부드러운 햇살이 장면 전체에 차분하고 영화 같은 분위기를 더합니다.' },
-      { en: 'The mood is quiet and reflective, suggesting the beginning of a new adventure.', ko: '새로운 여행의 시작을 알리는 듯 조용하고 생각에 잠긴 분위기입니다.' }
+      { en: 'This photograph was taken in the check-in area of a busy airport.', ko: '이 사진은 붐비는 공항의 체크인 구역에서 찍은 것입니다.' },
+      { en: 'Dozens of passengers are lined up in front of the check-in counters.', ko: '수십 명의 승객이 체크인 카운터 앞에 줄 서 있습니다.' },
+      { en: 'Many of them are standing next to luggage carts loaded with suitcases.', ko: '많은 사람이 여행 가방을 실은 카트 옆에 서 있습니다.' },
+      { en: 'Above the counters, signs with yellow letters show directions to different areas.', ko: '카운터 위에는 노란 글씨 표지판이 여러 구역으로 가는 방향을 알려 줍니다.' },
+      { en: 'The ceiling is covered with long wooden panels, which make the space look warm and modern.', ko: '천장은 긴 나무 패널로 덮여 있어 공간이 따뜻하고 현대적으로 보입니다.' },
+      { en: 'The floor is so shiny that it reflects the lights and the people.', ko: '바닥이 반짝여서 조명과 사람들이 비칩니다.' },
+      { en: 'It might be a busy travel season, so these passengers will probably have to wait a while.', ko: '여행 성수기인 것 같아서 이 승객들은 아마 한참 기다려야 할 것 같습니다.' }
     ],
     vocab: [
-      { en: 'overlooking', ko: '내려다보는' },
-      { en: 'aircraft', ko: '항공기' },
-      { en: 'gesturing', ko: '손짓하는' },
-      { en: 'blazer', ko: '블레이저, 재킷' },
-      { en: 'attentively', ko: '주의 깊게' },
-      { en: 'reflections', ko: '반영, 비침' },
-      { en: 'ground crew', ko: '지상 근무팀' }
+      { en: 'check-in area', ko: '체크인 구역' },
+      { en: 'lined up', ko: '줄 선' },
+      { en: 'luggage carts', ko: '수하물 카트' },
+      { en: 'panels', ko: '패널' },
+      { en: 'reflects', ko: '비추다' },
+      { en: 'travel season', ko: '여행 성수기' }
+    ] },
+  { id: 'AL-P2-06', level: 'AL', part: 2, no: 6, title_ko: '공항 창밖 비행기 쪽으로 걷는 두 사람', img: 'img/p18.jpg',
+    lines: [
+      { en: 'This photograph was taken inside an airport terminal with huge glass windows.', ko: '이 사진은 커다란 유리창이 있는 공항 터미널 안에서 찍은 것입니다.' },
+      { en: 'A man and a woman are walking side by side, away from the camera.', ko: '남성과 여성이 카메라 반대쪽으로 나란히 걸어가고 있습니다.' },
+      { en: 'The man is wearing a cap and shorts, and he is carrying a backpack.', ko: '남성은 모자를 쓰고 반바지를 입었으며 배낭을 메고 있습니다.' },
+      { en: 'The woman has long brown hair and a bag over her shoulder.', ko: '여성은 긴 갈색 머리에 가방을 어깨에 메고 있습니다.' },
+      { en: 'Through the windows, several airplanes with blue tails can be seen outside.', ko: '창밖으로 꼬리가 파란 비행기 여러 대가 보입니다.' },
+      { en: 'The floor is bright and clean, and it reflects the light coming through the glass.', ko: '바닥은 밝고 깨끗해서 유리로 들어오는 빛이 반사됩니다.' },
+      { en: 'They might be a couple heading to their gate, about to start a long-awaited trip.', ko: '탑승구로 향하는, 오래 기다린 여행을 막 시작하려는 커플일지도 모릅니다.' }
+    ],
+    vocab: [
+      { en: 'side by side', ko: '나란히' },
+      { en: 'away from', ko: '~에서 멀어지는' },
+      { en: 'shorts', ko: '반바지' },
+      { en: 'heading to', ko: '~로 향하는' },
+      { en: 'long-awaited', ko: '오래 기다린' }
     ] },
   /* ================= Part 3 · 질문에 답하기 ================= */
   // ---------- IM ----------

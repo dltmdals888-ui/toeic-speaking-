@@ -6,7 +6,7 @@
 'use strict';
 
 const APP_NAME = '말문';
-const VERSION = '2.2.0';
+const VERSION = '3.0.0';
 const $app = document.getElementById('app');
 const FAST = /[?&]fast=1/.test(location.search) ? 0.08 : 1; // 점검용: 시간 줄이기
 
@@ -110,7 +110,7 @@ function tabWord() { const w = (location.hash || '#home').replace(/^#/, '').spli
 function renderTabbar() {
   const old = document.querySelector('.tabbar'); if (old) old.remove();
   const w = tabWord();
-  if (hideTabs || !S.onboarded || !TAB_HASHES.includes(w)) return;
+  if (hideTabs || !S.onboarded || !TAB_HASHES.includes(w) || (location.hash || '').includes('/')) return;
   const bar = h('nav', { class: 'tabbar', 'aria-label': '하단 메뉴' },
     h('div', { class: 'tabbar-in' }, TAB_LIST.map(([key, ico, label]) =>
       h('button', { class: 'tab' + (w === key ? ' on' : ''), onclick: () => go('#' + key) },
