@@ -6,7 +6,7 @@
 'use strict';
 
 const APP_NAME = '말문';
-const VERSION = '3.1.0';
+const VERSION = '3.1.1';
 const $app = document.getElementById('app');
 const FAST = /[?&]fast=1/.test(location.search) ? 0.08 : 1; // 점검용: 시간 줄이기
 
@@ -175,7 +175,7 @@ function audioMode(kind) { // 'playback' | 'play-and-record'
 const snd = {
   ctx: null,
   unlock() {
-    audioMode('playback');
+    audioMode('playback'); try { player.bless(); } catch (e) {}
     try {
       if (!this.ctx) { const C = window.AudioContext || window.webkitAudioContext; if (C) this.ctx = new C(); }
       if (this.ctx && this.ctx.state !== 'running') this.ctx.resume();
@@ -215,33 +215,54 @@ function decodeAB(ab) {
   const c = audioCtx(); if (!c) return Promise.reject(new Error('소리 장치 없음'));
   return new Promise((res, rej) => { try { const p = c.decodeAudioData(ab, res, rej); if (p && p.then) p.then(res, rej); } catch (e) { rej(e); } });
 }
+// 아이폰: 웹오디오는 무음 스위치에 막히고 녹음 뒤 멈추기도 해서, 미디어 플레이어(<audio>) 하나를 터치로 깨워 두고 계속 재사용한다.
+function wavURL(int16, rate) {
+  const n = int16.length, dv = new DataView(new ArrayBuffer(44 + n * 2));
+  const w = (o, t) => { for (let i = 0; i < t.length; i++) dv.setUint8(o + i, t.charCodeAt(i)); };
+  w(0, 'RIFF'); dv.setUint32(4, 36 + n * 2, true); w(8, 'WAVE'); w(12, 'fmt '); dv.setUint32(16, 16, true); dv.setUint16(20, 1, true); dv.setUint16(22, 1, true);
+  dv.setUint32(24, rate, true); dv.setUint32(28, rate * 2, true); dv.setUint16(32, 2, true); dv.setUint16(34, 16, true); w(36, 'data'); dv.setUint32(40, n * 2, true);
+  for (let i = 0; i < n; i++) dv.setInt16(44 + i * 2, int16[i], true);
+  return URL.createObjectURL(new Blob([dv], { type: 'audio/wav' }));
+}
+const player = {
+  el: null, silent: null, blessed: false,
+  get() { if (!this.el) { const a = new Audio(); a.preload = 'auto'; a.setAttribute('playsinline', ''); a.setAttribute('webkit-playsinline', ''); this.el = a; } return this.el; },
+  bless() { // 터치 안에서만 부른다
+    const a = this.get(); if (this.blessed || !a.paused) return;
+    if (!this.silent) this.silent = wavURL(new Int16Array(800), 8000);
+    try { a.src = this.silent; const p = a.play(); if (p && p.then) p.then(() => { this.blessed = true; }).catch(() => {}); } catch (e) {}
+  }
+};
 const voice = {
-  idx: null, idxP: null, bufs: new Map(), cur: null, token: 0,
+  idx: null, idxP: null, cur: null, token: 0, warm: new Set(),
   loadIndex() {
     if (!this.idxP) this.idxP = fetch('audio/index.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : { keys: [] })
       .then(j => { this.idx = new Set(j.keys || []); return this.idx; }).catch(() => { this.idxP = null; this.idx = this.idx || new Set(); return this.idx; });
     return this.idxP;
   },
   has(t) { return !!(this.idx && this.idx.has(vkey(t))); },
-  remember(k, p) { this.bufs.set(k, p); p.catch(() => this.bufs.delete(k)); if (this.bufs.size > 80) this.bufs.delete(this.bufs.keys().next().value); return p; },
-  recorded(t) {
-    const k = vkey(t); if (this.bufs.has(k)) return this.bufs.get(k);
-    return this.remember(k, fetch('audio/' + k + '.mp3').then(r => { if (!r.ok) throw new Error('녹음 없음'); return r.arrayBuffer(); }).then(decodeAB));
-  },
-  prefetch(texts) { this.loadIndex().then(() => (texts || []).forEach(t => { if (t && this.has(t)) this.recorded(t).catch(() => {}); })); },
-  play(buf, rate) {
-    const c = audioCtx(); if (!c) return Promise.reject(new Error('소리 장치 없음'));
-    return new Promise(res => {
-      const src = c.createBufferSource(); src.buffer = buf;
-      const r = rate || S.ttsRate || 0.95; src.playbackRate.value = r < 0.9 ? 0.88 : r > 1 ? 1.05 : 1;
-      const g = c.createGain(); g.gain.value = 1; src.connect(g); g.connect(c.destination);
-      let done = false; const fin = () => { if (done) return; done = true; clearTimeout(tm); if (this.cur && this.cur.src === src) this.cur = null; res(); };
-      src.onended = fin; const tm = setTimeout(fin, (buf.duration / src.playbackRate.value) * 1000 + 1500);
-      this.cur = { src, fin };
-      try { src.start(0); } catch (e) { fin(); }
+  url(t) { return 'audio/' + vkey(t) + '.mp3'; },
+  prefetch(texts) { this.loadIndex().then(() => (texts || []).forEach(t => { if (t && this.has(t)) { const u = this.url(t); if (!this.warm.has(u)) { this.warm.add(u); fetch(u).catch(() => this.warm.delete(u)); } } })); },
+  // 재생이 끝나면 resolve, 소리가 안 나면 reject(→ 폰 목소리로)
+  play(url, rate) {
+    return new Promise((res, rej) => {
+      const a = player.get(); let done = false, started = false;
+      const end = (ok, err) => { if (done) return; done = true; clearTimeout(t1); clearTimeout(t2); a.onended = a.onerror = a.onplaying = null; if (this.cur && this.cur.a === a) this.cur = null; ok ? res() : rej(err || new Error('재생 실패')); };
+      a.onended = () => end(true); a.onerror = () => end(false);
+      a.onplaying = () => { started = true; clearTimeout(t1); };
+      this.cur = { a, end };
+      const r = rate || S.ttsRate || 0.95;
+      try { a.pause(); } catch (e) {}
+      a.src = url; try { a.preservesPitch = true; a.webkitPreservesPitch = true; } catch (e) {}
+      a.playbackRate = r < 0.9 ? 0.85 : r > 1 ? 1.1 : 1; a.defaultPlaybackRate = a.playbackRate;
+      let p; try { p = a.play(); } catch (e) { return end(false, e); }
+      if (p && p.then) p.then(() => { started = true; player.blessed = true; }).catch(e => end(false, e));
+      const t1 = setTimeout(() => { if (!started) { try { a.pause(); } catch (e) {} end(false, new Error('시작 안 됨')); } }, 5000);
+      const t2 = setTimeout(() => end(true), 180000);
+      a.ondurationchange = () => { if (isFinite(a.duration) && a.duration > 0) { clearTimeout(t2); } };
     });
   },
-  stop() { const c = this.cur; this.cur = null; if (c) { try { c.src.stop(); } catch (e) {} c.fin(); } }
+  stop() { const c = this.cur; this.cur = null; if (c) { try { c.a.pause(); } catch (e) {} c.end(true); } }
 };
 // 제미나이 AI 음성 (모범 답안·다듬은 답처럼 그때그때 생기는 글). 무료 한도가 작아서 실패하면 그날은 기기 음성으로.
 const aiVoice = {
@@ -257,36 +278,33 @@ const aiVoice = {
     } catch (e) {}
     return (this.model = pick);
   },
+  urls: new Map(),
   async get(t) {
     const k = 'tts:' + vkey(t);
-    if (voice.bufs.has(k)) return voice.bufs.get(k);
-    return voice.remember(k, (async () => {
-      let pcm = null; try { pcm = await idb.get(k); } catch (e) {}
-      if (!pcm) {
-        const model = await this.pickModel();
-        const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 30000);
-        let r;
-        try {
-          r = await fetch(API + '/models/' + model + ':generateContent', { method: 'POST', signal: ctl.signal,
-            headers: { 'content-type': 'application/json', 'x-goog-api-key': S.apiKey },
-            body: JSON.stringify({ contents: [{ parts: [{ text: 'Read this aloud like a friendly TOEIC Speaking test taker giving a model answer, in natural American English with clear intonation and a calm, moderate pace:\n' + t }] }],
-              generationConfig: { responseModalities: ['AUDIO'], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: 'Kore' } } } } }) });
-        } finally { clearTimeout(tm); }
-        if (!r.ok) { if (r.status === 429 || r.status === 403 || r.status === 404) { store.set('aivoice_off', todayKey()); if (r.status === 429) toast('오늘 AI 목소리 무료 한도를 다 썼어요. 내일까지는 폰 목소리로 읽어요', 5000); } throw new Error('AI 목소리 ' + r.status); }
-        const j = await r.json();
-        const part = (((j.candidates || [])[0] || {}).content || {}).parts || [];
-        const inl = (part.find(x => x.inlineData || x.inline_data) || {}); const d = inl.inlineData || inl.inline_data;
-        if (!d || !d.data) throw new Error('AI 목소리 없음');
-        const rate = parseInt((/rate=(\d+)/.exec(d.mimeType || d.mime_type || '') || [])[1] || '24000', 10);
-        const bin = atob(d.data); const u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
-        pcm = { rate, data: u8.buffer };
-        try { await idb.put(k, pcm); } catch (e) {}
-      }
-      const c = audioCtx(); const dv = new DataView(pcm.data); const n = Math.floor(pcm.data.byteLength / 2);
-      const buf = c.createBuffer(1, n, pcm.rate); const ch = buf.getChannelData(0);
-      for (let i = 0; i < n; i++) ch[i] = dv.getInt16(i * 2, true) / 32768;
-      return buf;
-    })());
+    if (this.urls.has(k)) return this.urls.get(k);
+    let pcm = null; try { pcm = await idb.get(k); } catch (e) {}
+    if (!pcm) {
+      const model = await this.pickModel();
+      const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 30000);
+      let r;
+      try {
+        r = await fetch(API + '/models/' + model + ':generateContent', { method: 'POST', signal: ctl.signal,
+          headers: { 'content-type': 'application/json', 'x-goog-api-key': S.apiKey },
+          body: JSON.stringify({ contents: [{ parts: [{ text: 'Read this aloud like a friendly TOEIC Speaking test taker giving a model answer, in natural American English with clear intonation and a calm, moderate pace:\n' + t }] }],
+            generationConfig: { responseModalities: ['AUDIO'], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: 'Kore' } } } } }) });
+      } finally { clearTimeout(tm); }
+      if (!r.ok) { if (r.status === 429 || r.status === 403 || r.status === 404) { store.set('aivoice_off', todayKey()); if (r.status === 429) toast('오늘 AI 목소리 무료 한도를 다 썼어요. 내일까지는 폰 목소리로 읽어요', 5000); } throw new Error('AI 목소리 ' + r.status); }
+      const j = await r.json();
+      const part = (((j.candidates || [])[0] || {}).content || {}).parts || [];
+      const inl = (part.find(x => x.inlineData || x.inline_data) || {}); const d = inl.inlineData || inl.inline_data;
+      if (!d || !d.data) throw new Error('AI 목소리 없음');
+      const rate = parseInt((/rate=(\d+)/.exec(d.mimeType || d.mime_type || '') || [])[1] || '24000', 10);
+      const bin = atob(d.data); const u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+      pcm = { rate, data: u8.buffer };
+      try { await idb.put(k, pcm); } catch (e) {}
+    }
+    const url = wavURL(new Int16Array(pcm.data.slice(0, pcm.data.byteLength - (pcm.data.byteLength % 2))), pcm.rate);
+    this.urls.set(k, url); return url;
   }
 };
 let voiceCache = null;
@@ -327,14 +345,11 @@ function speak(text, rate, opts) {
   const still = () => my === voice.token;
   const fallback = () => still() ? deviceSpeak(text, rate) : null;
   if (S.voiceMode === 'device') return deviceSpeak(text, rate);
-  if (voice.has(text)) {
-    audioCtx();
-    return voice.recorded(text).then(b => still() ? voice.play(b, rate) : null).catch(fallback);
-  }
+  if (voice.has(text)) return voice.play(voice.url(text), rate).catch(fallback);
   if (opts && opts.ai && !aiVoice.off() && /[a-z]{2}/i.test(text) && text.length > 12) {
-    audioCtx();
+    player.bless();
     const slow = setTimeout(() => { if (still() && !voice.cur) toast('🎙️ AI 목소리를 만드는 중이에요…', 2500); }, 1500);
-    return aiVoice.get(text).then(b => { clearTimeout(slow); return still() ? voice.play(b, rate) : null; }).catch(() => { clearTimeout(slow); return fallback(); });
+    return aiVoice.get(text).then(u => { clearTimeout(slow); return still() ? voice.play(u, 1) : null; }).catch(() => { clearTimeout(slow); return fallback(); });
   }
   return deviceSpeak(text, rate);
 }
