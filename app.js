@@ -6,7 +6,7 @@
 'use strict';
 
 const APP_NAME = '말문';
-const VERSION = '3.1.2';
+const VERSION = '3.1.3';
 const $app = document.getElementById('app');
 const FAST = /[?&]fast=1/.test(location.search) ? 0.08 : 1; // 점검용: 시간 줄이기
 
@@ -169,30 +169,30 @@ function decScore(res, it) {
 }
 
 /* ---------- 소리 ---------- */
-function audioMode(kind) { // 'playback' | 'play-and-record'
-  try { if (navigator.audioSession) navigator.audioSession.type = kind; } catch (e) {}
+function audioMode(kind) { // 아이폰 마이크와 충돌해서 'playback'은 쓰지 않는다. 재생은 미디어 플레이어라 무음 스위치와 상관없음
+  try { if (navigator.audioSession) navigator.audioSession.type = kind === 'play-and-record' ? 'play-and-record' : 'auto'; } catch (e) {}
 }
 const snd = {
   ctx: null,
   unlock() {
     audioMode('playback'); try { player.bless(); } catch (e) {}
+    try { if (!this.beepEl) { this.beepEl = new Audio(); this.beepEl.setAttribute('playsinline', ''); } if (this.beepEl.paused && !this.beepEl.src) { this.beepEl.src = wavURL(new Int16Array(400), 8000); const p = this.beepEl.play(); if (p && p.catch) p.catch(() => {}); } } catch (e) {}
     try {
       if (!this.ctx) { const C = window.AudioContext || window.webkitAudioContext; if (C) this.ctx = new C(); }
       if (this.ctx && this.ctx.state !== 'running') this.ctx.resume();
     } catch (e) {}
     try { if ('speechSynthesis' in window) { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); } } catch (e) {}
   },
-  beep(freq = 880, dur = 0.35) {
+  beepEl: null, beepUrls: {},
+  beep(freq = 880, dur = 0.35) { // 미디어 플레이어로 울린다(무음 스위치에 안 막힘)
     return new Promise(res => {
-      const c = this.ctx; if (!c) return res();
       try {
-        if (c.state === 'suspended') c.resume();
-        const o = c.createOscillator(), g = c.createGain();
-        o.type = 'sine'; o.frequency.value = freq;
-        g.gain.setValueAtTime(0.0001, c.currentTime);
-        g.gain.exponentialRampToValueAtTime(0.35, c.currentTime + 0.02);
-        g.gain.exponentialRampToValueAtTime(0.0001, c.currentTime + dur);
-        o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime + dur + 0.05);
+        const k = freq + '_' + dur;
+        if (!this.beepUrls[k]) { const rate = 22050, n = Math.floor(rate * dur), d = new Int16Array(n);
+          for (let i = 0; i < n; i++) { const env = Math.min(1, i / (rate * 0.02), (n - i) / (rate * 0.06)); d[i] = Math.round(Math.sin(2 * Math.PI * freq * i / rate) * env * 12000); }
+          this.beepUrls[k] = wavURL(d, rate); }
+        if (!this.beepEl) { this.beepEl = new Audio(); this.beepEl.setAttribute('playsinline', ''); }
+        const a = this.beepEl; a.src = this.beepUrls[k]; const p = a.play(); if (p && p.catch) p.catch(() => {});
       } catch (e) {}
       setTimeout(res, (dur + 0.1) * 1000);
     });
@@ -387,7 +387,8 @@ const noise = {
 const rec = {
   stream: null, mr: null, chunks: [], mime: '',
   async ensure() {
-    if (this.stream && this.stream.getAudioTracks().some(t => t.readyState === 'live')) return;
+    if (this.stream && this.stream.getAudioTracks().some(t => t.readyState === 'live' && !t.muted && t.enabled)) return;
+    if (this.stream) { try { this.stream.getTracks().forEach(t => t.stop()); } catch (e) {} this.stream = null; }
     audioMode('play-and-record');
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error('이 브라우저는 녹음을 지원하지 않아요');
     this.stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
@@ -400,11 +401,21 @@ const rec = {
     return '';
   },
   async start() {
-    await this.ensure();
-    this.chunks = []; this.mime = this.pickMime();
-    this.mr = new MediaRecorder(this.stream, this.mime ? { mimeType: this.mime } : undefined);
-    this.mr.ondataavailable = e => { if (e.data && e.data.size) this.chunks.push(e.data); };
-    this.mr.start(1000);
+    for (let tryN = 0; tryN < 2; tryN++) {
+      try {
+        try { player.release(); } catch (e) {}
+        await this.ensure();
+        this.chunks = []; this.mime = this.pickMime();
+        this.mr = new MediaRecorder(this.stream, this.mime ? { mimeType: this.mime } : undefined);
+        this.mr.ondataavailable = e => { if (e.data && e.data.size) this.chunks.push(e.data); };
+        this.mr.start(1000);
+        return;
+      } catch (e) {
+        if (this.stream) { try { this.stream.getTracks().forEach(t => t.stop()); } catch (x) {} this.stream = null; }
+        if (tryN === 1) throw e;
+        await new Promise(r => setTimeout(r, 400));
+      }
+    }
   },
   stop() {
     return new Promise(res => {
@@ -882,6 +893,7 @@ function startRun(mode, title, items, compare) {
   launchRun(pending);
 }
 function launchRun(p) {
+  if (!S.keepMic) { try { rec.release(); } catch (e) {} }
   RUN = { id: 'R' + Date.now(), mode: p.mode, title: p.title, items: p.items.slice(), at: Date.now(), results: {}, recorded: {}, stop: false, skip: false, compare: p.compare || null };
   location.hash = '#run';
   runLoop(RUN).catch(e => { console.error(e); toast('오류: ' + e.message, 5000); });
@@ -1091,7 +1103,18 @@ async function recordAnswer(run, it) {
   if (!S.keepMic) { try { await rec.ensure(); } catch (e) { toast('마이크를 쓸 수 없어요: ' + (e.message || e.name), 5000); } }
   await snd.beep(880, 0.35);
   let started = false;
-  try { await rec.start(); started = true; } catch (e) { toast('녹음 시작 실패: ' + (e.message || e.name), 5000); }
+  try { await rec.start(); started = true; } catch (e) {
+    started = await new Promise(res => {
+      const box = h('div', { class: 'card', style: 'position:fixed;left:16px;right:16px;bottom:calc(var(--safe-b) + 24px);z-index:60;text-align:center' },
+        h('p', { style: 'margin:0 0 10px;font-weight:700' }, '마이크가 잠깐 끊겼어요'),
+        h('p', { class: 'muted small', style: 'margin:0 0 12px' }, '아래 버튼을 누르면 바로 녹음을 시작해요. (계속 안 되면 설정 > Safari > 마이크 > 허용)'),
+        h('button', { class: 'btn', onclick: async () => { try { await rec.start(); box.remove(); res(true); } catch (x) { toast('녹음 시작 실패: ' + (x.message || x.name), 5000); } } }, '🎙️ 눌러서 녹음 시작'),
+        h('button', { class: 'btn ghost sm', style: 'margin-top:8px', onclick: () => { box.remove(); res(false); } }, '이 문항 건너뛰기'));
+      document.body.appendChild(box);
+      const poll = setInterval(() => { if (run.stop || !document.body.contains(box)) { clearInterval(poll); if (document.body.contains(box)) { box.remove(); res(false); } } }, 300);
+    });
+    if (run.stop) return;
+  }
   await countdown(run, '답변 시간', it.ans, true);
   const blob = started ? await rec.stop() : null;
   if (!S.keepMic) rec.release();
