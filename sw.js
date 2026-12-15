@@ -1,7 +1,7 @@
 // 말문 서비스워커: 새 버전 먼저(네트워크), 안 되면 저장본. 성우 음성(audio/*.mp3)은 내용이 안 바뀌니 저장본 먼저.
-const CACHE = 'malmun-v18';
+const CACHE = 'malmun-v19';
 const AUDIO = 'malmun-audio-v1';
-const CORE = ['./', './index.html', './app.js?v=18', './practice-data.js?v=18', './questions.js?v=18', './templates-data.js?v=18', './templates.js?v=18', './practice.js?v=18', './manifest.webmanifest', './icons/icon-192.png'];
+const CORE = ['./', './index.html', './app.js?v=19', './practice-data.js?v=19', './questions.js?v=19', './templates-data.js?v=19', './templates.js?v=19', './practice.js?v=19', './manifest.webmanifest', './icons/icon-192.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).catch(() => {})); self.skipWaiting(); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE && k !== AUDIO).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {

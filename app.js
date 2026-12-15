@@ -6,7 +6,7 @@
 'use strict';
 
 const APP_NAME = '말문';
-const VERSION = '3.4.0';
+const VERSION = '3.4.1';
 const $app = document.getElementById('app');
 const FAST = /[?&]fast=1/.test(location.search) ? 0.08 : 1; // 점검용: 시간 줄이기
 
@@ -481,6 +481,17 @@ async function listModels(key) {
   const j = await r.json();
   return (j.models || []).filter(m => (m.supportedGenerationMethods || []).includes('generateContent')).map(m => m.name.replace(/^models\//, ''));
 }
+// 오늘 무료 한도를 다 쓴 모델 목록(하루 지나면 초기화)
+const deadModels = { get set() { const d = store.get('dead_models', null); return d && d.day === todayKey() ? new Set(d.list) : new Set(); },
+  add(m) { const st = this.set; st.add(m); store.set('dead_models', { day: todayKey(), list: [...st] }); store.del('model_cache'); store.del('fast_model_cache'); },
+  has(m) { return this.set.has(m); } };
+async function nextAliveModel(fastFirst) {
+  let ms = []; try { ms = await listModels(S.apiKey); } catch (e) { return null; }
+  const ok = ms.filter(n => /flash/.test(n) && !/(image|tts|live|audio|embed|thinking|exp|8b|robotics|computer)/.test(n) && !deadModels.has(n));
+  const lite = n => /lite/.test(n) ? 1 : 0;
+  ok.sort((a, b) => (fastFirst ? lite(b) - lite(a) : lite(a) - lite(b)) || verNum(b) - verNum(a) || a.length - b.length);
+  return ok[0] || null;
+}
 // 빠른 채점용(템플릿 한 문장): flash-lite 계열, 없으면 기본 모델
 async function resolveFastModel() {
   const c = store.get('fast_model_cache', null);
@@ -488,8 +499,8 @@ async function resolveFastModel() {
   let pick = null;
   try {
     const ms = await listModels(S.apiKey);
-    if (ms.includes('gemini-flash-lite-latest')) pick = 'gemini-flash-lite-latest';
-    else { const lite = ms.filter(n => /flash-lite/.test(n) && !/(image|tts|live|audio|embed)/.test(n)).sort((a, b) => verNum(b) - verNum(a) || a.length - b.length); pick = lite[0] || null; }
+    if (ms.includes('gemini-flash-lite-latest') && !deadModels.has('gemini-flash-lite-latest')) pick = 'gemini-flash-lite-latest';
+    else { const lite = ms.filter(n => /flash-lite/.test(n) && !/(image|tts|live|audio|embed)/.test(n) && !deadModels.has(n)).sort((a, b) => verNum(b) - verNum(a) || a.length - b.length); pick = lite[0] || null; }
   } catch (e) {}
   if (!pick) return resolveModel();
   store.set('fast_model_cache', { m: pick, t: Date.now(), k: S.apiKey.slice(-6) });
@@ -502,9 +513,9 @@ async function resolveModel(force) {
   let pick = 'gemini-flash-latest';
   try {
     const ms = await listModels(S.apiKey);
-    const stable = ms.filter(n => /flash/.test(n) && !/(image|tts|live|audio|lite|embed|thinking|exp|8b|robotics|computer)/.test(n));
+    const stable = ms.filter(n => /flash/.test(n) && !/(image|tts|live|audio|lite|embed|thinking|exp|8b|robotics|computer)/.test(n) && !deadModels.has(n));
     stable.sort((a, b) => verNum(b) - verNum(a) || a.length - b.length);
-    if (ms.includes('gemini-flash-latest')) pick = 'gemini-flash-latest';
+    if (ms.includes('gemini-flash-latest') && !deadModels.has('gemini-flash-latest')) pick = 'gemini-flash-latest';
     else if (stable.length) pick = stable[0];
     else if (ms.length) pick = ms.find(n => /flash/.test(n)) || ms[0];
   } catch (e) { if (/키가 맞지/.test(e.message)) throw e; }
@@ -550,7 +561,13 @@ async function gemini(parts, opts = {}) {
     }
     if (r.status === 429 || r.status >= 500) {
       const t = await r.text().catch(() => '');
-      if (r.status === 429 && /quota|exceeded|per day|PerDay/i.test(t) && /day/i.test(t)) throw new Error('오늘 무료 사용량을 다 썼어요. 내일 다시 하거나 키에 결제를 설정해 주세요');
+      if (r.status === 429 && /quota|exceeded|per day|PerDay/i.test(t) && /day/i.test(t)) {
+        // 무료 한도는 모델마다 따로라서, 다 쓴 모델은 오늘 빼고 다른 모델로 바로 넘어간다
+        deadModels.add(model);
+        const next = await nextAliveModel(opts.fast);
+        if (next) { model = next; st('다른 AI 모델로 바꿔서 다시 보내요'); attempt--; if (attempt < -3) break; continue; }
+        throw new Error('오늘 무료 사용량을 다 썼어요(모든 모델). 내일 다시 하거나 키에 결제를 설정해 주세요');
+      }
       const w = Math.min(20000, 3000 * Math.pow(2, attempt)) + Math.random() * 700;
       st(r.status === 429 ? `AI 사용량이 몰려 ${Math.round(w / 1000)}초 뒤 다시 시도` : `AI 서버가 바빠 ${Math.round(w / 1000)}초 뒤 다시 시도`);
       await sleep(w); continue;
