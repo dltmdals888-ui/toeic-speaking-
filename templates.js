@@ -550,21 +550,24 @@ async function tplTestCheck(text, blob, onStatus) {
       toast('애저 채점 실패: ' + e.message + ' — 제미나이로 채점할게요', 3500);
     }
   }
-  const nativeP = tplNativeAudioPart(text); // 성우 음성 준비와 내 녹음 변환을 동시에
-  let part;
+  let part, wv = null;
   try {
-    const w = await toWav16k(blob);
-    part = { inline_data: { mime_type: 'audio/wav', data: await blobToB64(w.blob) } };
+    wv = await toWav16k(blob);
+    part = { inline_data: { mime_type: 'audio/wav', data: await blobToB64(wv.blob) } };
   } catch (e) {
     part = { inline_data: { mime_type: (blob.type || 'audio/mp4').split(';')[0], data: await blobToB64(blob) } };
   }
-  const native = await nativeP;
-  const prompt = 'You are a STRICT TOEIC Speaking pronunciation examiner. Target sentence: "' + text + '"\n' +
-    (native ? 'Audio 1 = native model. Audio 2 = Korean learner. Compare the learner with the model.\n' : 'The audio is the Korean learner.\n') +
-    'Step 1: write in "said" EXACTLY what the learner pronounced, word by word, as heard. Do NOT correct it toward the target. If a word sounded like a different word or was unclear, write what it sounded like or "(?)".\n' +
-    'Step 2: be strict. Typical Korean learners score 1.0-2.0. Give 2.5 only if almost native, 3.0 only if indistinguishable from the model. Flat, robotic or word-by-word reading = intonation 1.0 or lower. Wrong vowels/consonants (r/l, f/p, v/b, th, z, short vs long vowels), missing final consonants, or added vowels (e.g. "desk-u") lower pronunciation.\n' +
-    'Scores 0-3 in 0.5 steps. match = % of target words pronounced correctly.\n' +
-    'Return ONLY compact JSON: {"said":"...","pronunciation":n,"intonation":n,"fluency":n,"match":n,"bad":[{"w":"target word as written","tip_ko":"짧은 한국어 요령"}],"stress_ko":"강세·억양 차이 한 줄","feedback_ko":"고칠 점 위주 한두 문장"}. "bad" lists every mispronounced or missing word (up to 8).';
+  // 말을 거의 안 했으면 AI에 보내지 않고 0점
+  if (wv && (wv.voiced < 0.4 || wv.rms < 0.003)) {
+    return { pronunciation: 0, intonation: 0, fluency: 0, match: 0, said: '', words: String(text).split(/\s+/).filter(Boolean).map(w => ({ w, ok: false, tip_ko: '안 들렸어요' })), stress_ko: '목소리가 거의 녹음되지 않았어요.', feedback_ko: '폰을 입 가까이 대고 문장을 소리 내어 다시 읽어 주세요.' };
+  }
+  // 성우 음성과 목표 문장을 AI에게 주면 '맞게 들은 척' 하므로, 내 녹음만 듣고 받아쓰게 한 뒤 앱이 직접 비교한다
+  const native = null;
+  const prompt = 'You are a STRICT English pronunciation examiner listening to a Korean learner reading ONE English sentence.\n' +
+    'You are NOT told the sentence. Step 1: write in "said" EXACTLY the English words you hear, in order. Do not guess the intended sentence, do not fix grammar. Write mispronounced words as they sounded (e.g. "pery" for "very", "rike" for "like"); unclear parts as "(?)". If there is no clear speech, "said" is "".\n' +
+    'Step 2: rate strictly 0-3 in 0.5 steps. pronunciation = clarity of sounds (r/l, f/p, v/b, th, vowels, final consonants, no added vowels). intonation = natural stress and rise/fall (flat or word-by-word = 1.0 or lower). fluency = smooth pace without long pauses. Typical Korean learners get 1.0-2.0; 3.0 only if native-like.\n' +
+    'For each clearly mispronounced word, add {"w":"the word you think was intended","tip_ko":"짧은 한국어 요령"} to "bad" (up to 6).\n' +
+    'Return ONLY compact JSON: {"said":"...","pronunciation":n,"intonation":n,"fluency":n,"bad":[...],"stress_ko":"강세·억양 한 줄","feedback_ko":"고칠 점 위주 한두 문장"}';
   const parts = [{ text: prompt }];
   if (native) parts.push(native);
   parts.push(part);

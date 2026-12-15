@@ -6,7 +6,7 @@
 'use strict';
 
 const APP_NAME = '말문';
-const VERSION = '3.5.2';
+const VERSION = '3.5.3';
 const $app = document.getElementById('app');
 const FAST = /[?&]fast=1/.test(location.search) ? 0.08 : 1; // 점검용: 시간 줄이기
 
@@ -459,6 +459,10 @@ async function toWav16k(blob) {
   }
   let sum = 0; for (let i = 0; i < data.length; i += 4) sum += data[i] * data[i];
   const rms = Math.sqrt(sum / Math.max(1, data.length / 4));
+  // 실제로 목소리가 난 시간(초): 30ms 구간별 크기를 재서 바닥 소음보다 확실히 큰 구간만 센다
+  const fr = 480, frames = []; for (let i = 0; i + fr <= data.length; i += fr) { let q = 0; for (let j = i; j < i + fr; j += 2) q += data[j] * data[j]; frames.push(Math.sqrt(q / (fr / 2))); }
+  const sorted = frames.slice().sort((a, b) => a - b); const floor = sorted.length ? sorted[Math.floor(sorted.length * 0.1)] : 0;
+  const th = Math.max(0.012, floor * 3.5); const voiced = frames.filter(v => v > th).length * fr / rate;
   const out = new DataView(new ArrayBuffer(44 + data.length * 2));
   const w = (o, s) => { for (let i = 0; i < s.length; i++) out.setUint8(o + i, s.charCodeAt(i)); };
   w(0, 'RIFF'); out.setUint32(4, 36 + data.length * 2, true); w(8, 'WAVE'); w(12, 'fmt ');
@@ -466,7 +470,7 @@ async function toWav16k(blob) {
   out.setUint32(24, rate, true); out.setUint32(28, rate * 2, true); out.setUint16(32, 2, true); out.setUint16(34, 16, true);
   w(36, 'data'); out.setUint32(40, data.length * 2, true);
   for (let i = 0; i < data.length; i++) { const s = Math.max(-1, Math.min(1, data[i])); out.setInt16(44 + i * 2, s < 0 ? s * 0x8000 : s * 0x7fff, true); }
-  return { blob: new Blob([out], { type: 'audio/wav' }), duration: decoded.duration, rms };
+  return { blob: new Blob([out], { type: 'audio/wav' }), duration: decoded.duration, rms, voiced };
 }
 function blobToB64(blob) {
   return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(',')[1] || ''); r.onerror = () => rej(r.error); r.readAsDataURL(blob); });
@@ -722,7 +726,7 @@ async function scoreItem(run, it, onStatus) {
   try {
     st('소리 변환 중');
     const w = await withTimeout(toWav16k(blob), 12000, 'DECODE_TIMEOUT');
-    if (w.duration < 0.6 || w.rms < 0.0025) return { score: 0, transcript: '', summary_ko: '소리가 거의 녹음되지 않았어요. 마이크를 확인해 주세요.', silent: true };
+    if (w.duration < 0.6 || w.rms < 0.0025 || (typeof w.voiced === 'number' && w.voiced < 0.6)) return { score: 0, transcript: '', summary_ko: '소리가 거의 녹음되지 않았어요. 마이크를 확인해 주세요.', silent: true };
     audioPart = { inline_data: { mime_type: 'audio/wav', data: await blobToB64(w.blob) } };
   } catch (e) {
     audioPart = { inline_data: { mime_type: (blob.type || 'audio/mp4').split(';')[0], data: await blobToB64(blob) } };
