@@ -1060,11 +1060,15 @@ function viewSettings() {
 }
 
 /* ---------- 라우터 ---------- */
+// 다른 파일(templates.js, practice.js 등)이 화면을 더하거나 덮어쓸 때: registerRoute('이름', (b, c) => { ... })
+const ROUTES = {};
+function registerRoute(name, fn) { ROUTES[name] = fn; }
 function route() {
   const hsh = location.hash || '#home';
   if (RUN && hsh !== '#run') { RUN.stop = true; stopSpeak(); }
   if (!S.onboarded && hsh !== '#setup') return viewSetup(false);
   const [, a, b, c] = hsh.split(/[#/]/);
+  if (ROUTES[a]) return ROUTES[a](b, c);
   switch (a) {
     case 'setup': return viewSetup(S.onboarded);
     case 'tests': return viewTests();
@@ -1084,6 +1088,6 @@ window.addEventListener('hashchange', route);
 document.addEventListener('touchend', function once() { snd.unlock(); document.removeEventListener('touchend', once); }, { passive: true });
 document.addEventListener('click', function once2() { snd.unlock(); document.removeEventListener('click', once2); });
 document.addEventListener('visibilitychange', () => { if (!document.hidden && RUN) toast('시험 중엔 앱을 나가지 마세요 — 녹음이 끊길 수 있어요', 3500); });
-route();
+document.addEventListener('DOMContentLoaded', route); // 모든 스크립트(모듈)를 읽은 뒤 첫 화면
 
 if ('serviceWorker' in navigator) { window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); }); }

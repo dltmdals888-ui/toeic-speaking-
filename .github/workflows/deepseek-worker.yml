@@ -12,46 +12,50 @@ on:
         required: true
 permissions:
   contents: write
-concurrency:
-  group: deepseek-worker
-  cancel-in-progress: false
 jobs:
-  work:
+  find:
     runs-on: ubuntu-latest
-    timeout-minutes: 75
+    outputs:
+      tasks: ${{ steps.t.outputs.tasks }}
     steps:
       - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-          persist-credentials: false   # 딥시크 단계에서는 올리기 권한 없음
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - name: 일감 찾기
-        id: tasks
+        with: { fetch-depth: 0, persist-credentials: false }
+      - id: t
         env:
           BEFORE: ${{ github.event.before }}
           AFTER: ${{ github.sha }}
           INPUT_TASK: ${{ github.event.inputs.task }}
         run: |
-          if [ -n "$INPUT_TASK" ]; then echo "$INPUT_TASK" > /tmp/tasks.txt
-          else
-            git diff --name-only --diff-filter=AM "$BEFORE" "$AFTER" -- 'ai-tasks/*.md' | grep -v '\.log\.md$' | sort > /tmp/tasks.txt || true
-          fi
-          echo "일감:"; cat /tmp/tasks.txt
-          echo "count=$(grep -c . /tmp/tasks.txt || true)" >> "$GITHUB_OUTPUT"
+          if [ -n "$INPUT_TASK" ]; then echo "$INPUT_TASK" > /tmp/t.txt
+          else git diff --name-only --diff-filter=AM "$BEFORE" "$AFTER" -- 'ai-tasks/*.md' | grep -v '\.log\.md$' | sort > /tmp/t.txt || true; fi
+          cat /tmp/t.txt
+          echo "tasks=$(jq -R -s -c 'split("\n") | map(select(length>0))' /tmp/t.txt)" >> "$GITHUB_OUTPUT"
+  work:
+    needs: find
+    if: needs.find.outputs.tasks != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        task: ${{ fromJSON(needs.find.outputs.tasks) }}
+    concurrency:
+      group: deepseek-${{ matrix.task }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0, persist-credentials: false }   # 딥시크 단계에서는 올리기 권한 없음
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
       - name: 키 확인
-        if: steps.tasks.outputs.count != '0'
-        env:
-          K: ${{ secrets.DEEPSEEK_API_KEY }}
+        env: { K: '${{ secrets.DEEPSEEK_API_KEY }}' }
         run: |
           if [ -z "$K" ]; then echo "::error::DEEPSEEK_API_KEY 시크릿이 없어요 (저장소 Settings > Secrets > Actions)"; exit 1; fi
       - name: 클로드 코드 설치
-        if: steps.tasks.outputs.count != '0'
         run: npm install -g @anthropic-ai/claude-code
       - name: 딥시크 작업
-        if: steps.tasks.outputs.count != '0'
         env:
+          TASK: ${{ matrix.task }}
           ANTHROPIC_BASE_URL: https://api.deepseek.com/anthropic
           ANTHROPIC_AUTH_TOKEN: ${{ secrets.DEEPSEEK_API_KEY }}
           ANTHROPIC_MODEL: deepseek-flash[1m]
@@ -63,40 +67,33 @@ jobs:
           DISABLE_TELEMETRY: '1'
         run: |
           git config user.name "deepseek-worker"; git config user.email "deepseek-worker@users.noreply.github.com"
-          base=$(git rev-parse HEAD)
-          : > /tmp/branches.txt
-          while read -r t; do
-            [ -f "$t" ] || continue
-            name=$(basename "$t" .md)
-            git checkout -q -B "deepseek/$name" "$base"
-            prompt="$(cat AGENTS.md)
+          base=$(git rev-parse HEAD); name=$(basename "$TASK" .md)
+          git checkout -q -B "deepseek/$name" "$base"
+          prompt="$(cat AGENTS.md)
 
-          ===== 이번 일감: $t =====
-          $(cat "$t")
+          ===== 이번 일감: $TASK =====
+          $(cat "$TASK")
 
           ===== 끝나면 =====
           - node --check 로 바꾼 .js 파일 문법을 꼭 확인하고, 오류가 있으면 고친다.
           - 마지막 답에 '바꾼 파일 / 한 일 / 못 한 일'을 한국어로 짧게 적는다."
-            set +e
-            timeout 50m claude -p "$prompt" --permission-mode acceptEdits \
-              --allowedTools "Read,Write,Edit,MultiEdit,Glob,Grep,LS,Bash(node --check:*),Bash(node:*),Bash(ls:*),Bash(cat:*),Bash(wc:*),Bash(grep:*)" \
-              --max-turns 120 > "/tmp/$name.out" 2>&1
-            code=$?
-            set -e
-            git checkout -q "$base" -- .github 2>/dev/null || true      # 일꾼은 .github를 못 바꾼다
-            { echo "# 딥시크 작업 기록: $t"; echo; echo "- 종료 코드: $code"; echo "- 시각: $(date -u +%FT%TZ)"; echo; echo '```'; tail -c 20000 "/tmp/$name.out"; echo '```'; } > "ai-tasks/$name.log.md"
-            for f in $(git ls-files -m -o --exclude-standard | grep '\.js$' || true); do node --check "$f" >> "ai-tasks/$name.log.md" 2>&1 || echo "문법 오류: $f" >> "ai-tasks/$name.log.md"; done
-            git add -A
-            git commit -q -m "딥시크: $name" || true
-            echo "deepseek/$name" >> /tmp/branches.txt
-          done < /tmp/tasks.txt
+          set +e
+          timeout 100m claude -p "$prompt" --permission-mode acceptEdits \
+            --allowedTools "Read,Write,Edit,MultiEdit,Glob,Grep,LS,Bash(node --check:*),Bash(node:*),Bash(ls:*),Bash(cat:*),Bash(wc:*),Bash(grep:*)" \
+            --max-turns 150 > "/tmp/out.txt" 2>&1
+          code=$?
+          set -e
+          git checkout -q "$base" -- .github AGENTS.md 2>/dev/null || true      # 일꾼은 .github·규칙 파일을 못 바꾼다
+          { echo "# 딥시크 작업 기록: $TASK"; echo; echo "- 종료 코드: $code"; echo "- 시각: $(date -u +%FT%TZ)"; echo; echo '```'; tail -c 20000 /tmp/out.txt; echo '```'; } > "ai-tasks/$name.log.md"
+          for f in $(git ls-files -m -o --exclude-standard | grep '\.js$' || true); do node --check "$f" >> "ai-tasks/$name.log.md" 2>&1 || echo "문법 오류: $f" >> "ai-tasks/$name.log.md"; done
+          git add -A
+          git commit -q -m "딥시크: $name" || true
+          echo "deepseek/$name" > /tmp/branch.txt
       - name: 결과 가지 올리기
-        if: steps.tasks.outputs.count != '0'
         env:
           TOKEN: ${{ secrets.GITHUB_TOKEN }}
           REPO: ${{ github.repository }}
         run: |
           rm -rf .git/hooks/*
-          while read -r b; do
-            git -c core.hooksPath=/dev/null -c credential.helper= push --force "https://x-access-token:${TOKEN}@github.com/${REPO}.git" "$b:$b"
-          done < /tmp/branches.txt
+          b=$(cat /tmp/branch.txt)
+          git -c core.hooksPath=/dev/null -c credential.helper= push --force "https://x-access-token:${TOKEN}@github.com/${REPO}.git" "$b:$b"
