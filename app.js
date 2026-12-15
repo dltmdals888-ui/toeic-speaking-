@@ -6,7 +6,7 @@
 'use strict';
 
 const APP_NAME = '말문';
-const VERSION = '3.5.3';
+const VERSION = '3.6.0';
 const $app = document.getElementById('app');
 const FAST = /[?&]fast=1/.test(location.search) ? 0.08 : 1; // 점검용: 시간 줄이기
 
@@ -2108,6 +2108,11 @@ function viewSettings() {
       h('h3', null, '🎯 발음 채점 (마이크로소프트 애저)'),
       h('label', null, '애저 Speech 키'), azKey,
       h('label', null, '지역'), azReg, h('div', { class: 'row', style: 'margin-top:8px' }, azTest), azMsg,
+      h('h3', null, '📲 설정 옮기기'),
+      h('div', { class: 'muted small' }, '키를 다른 폰(또는 홈 화면 앱)에 한 번에 넣어요. 링크 안에 키가 들어 있으니 믿는 사람에게 1:1로만 보내 주세요.'),
+      h('div', { class: 'row', style: 'margin-top:8px;gap:8px' },
+        h('button', { class: 'btn sm', onclick: shareSettings }, '📤 설정 링크 보내기'),
+        h('button', { class: 'btn sm ghost', onclick: async () => { let t = ''; try { t = await navigator.clipboard.readText(); } catch (e) {} if (!/import=|^[A-Za-z0-9_-]{20,}$/.test(String(t).trim())) t = prompt('받은 설정 링크를 붙여넣어 주세요') || ''; if (t) viewImport(t); } }, '📥 받은 링크 붙여넣기')),
       h('h3', null, '🎧 시험 설정'),
       h('label', null, '읽어 주는 목소리'), vmode, vinfo,
       h('label', { class: 'row', style: 'font-weight:600' }, aiVoiceCb, ' 모범 답안은 AI 목소리로 읽기 (제미나이 · 하루 무료 횟수가 적어서 넘으면 폰 목소리로 바뀌어요)'),
@@ -2247,6 +2252,40 @@ window.addEventListener('hashchange', route);
 document.addEventListener('touchend', function once() { snd.unlock(); document.removeEventListener('touchend', once); }, { passive: true });
 document.addEventListener('click', function once2() { snd.unlock(); document.removeEventListener('click', once2); });
 document.addEventListener('visibilitychange', () => { if (!document.hidden && RUN) toast('시험 중엔 앱을 나가지 마세요 — 녹음이 끊길 수 있어요', 3500); });
-document.addEventListener('DOMContentLoaded', () => { voice.loadIndex(); route(); }); // 모든 스크립트(모듈)를 읽은 뒤 첫 화면
+/* ---------- 설정 옮기기: 키를 링크 하나로 다른 폰에 넣기 ---------- */
+function settingsCode() {
+  const o = { v: 1, g: S.apiKey || '', a: S.azureKey || '', r: S.azureRegion || '' };
+  return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+function readSettingsCode(txt) {
+  let c = String(txt || '').trim(); const i = c.indexOf('#import='); if (i >= 0) c = c.slice(i + 8);
+  c = c.replace(/-/g, '+').replace(/_/g, '/'); while (c.length % 4) c += '=';
+  const o = JSON.parse(decodeURIComponent(escape(atob(c))));
+  if (!o || o.v !== 1) throw new Error('설정 코드가 아니에요');
+  return o;
+}
+function settingsLink() { return location.origin + location.pathname + '#import=' + settingsCode(); }
+async function shareSettings() {
+  if (!S.apiKey && !S.azureKey) return toast('먼저 키를 넣고 저장해 주세요', 3000);
+  const url = settingsLink();
+  try { if (navigator.share) { await navigator.share({ title: '말문 설정', text: '말문 앱 설정이에요. 눌러서 열면 키가 자동으로 들어가요. (다른 사람에게 보내지 마세요)', url }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+  try { await navigator.clipboard.writeText(url); toast('설정 링크를 복사했어요. 카톡 1:1로만 보내 주세요', 4000); } catch (e) { prompt('이 링크를 복사해서 보내 주세요', url); }
+}
+function viewImport(code) {
+  let o; try { o = readSettingsCode(code); } catch (e) { toast('설정 링크가 잘못됐어요', 3000); location.replace(location.pathname + '#home'); return; }
+  const tail = k => k ? '…' + String(k).slice(-4) : '없음';
+  mount(h('div', { class: 'top' }, h('div', { class: 'title brand' }, '말문 설정 받기')),
+    h('div', { class: 'card' },
+      h('p', null, '보내 준 설정을 이 폰에 넣을까요?'),
+      h('div', { class: 'box' }, '🤖 제미나이 키: ', tail(o.g)), h('div', { class: 'box', style: 'margin-top:6px' }, '🎯 애저 키: ', tail(o.a), o.r ? ' (' + o.r + ')' : ''),
+      h('button', { class: 'btn', style: 'margin-top:14px', onclick: () => {
+        if (o.g) S.apiKey = o.g; if (o.a) S.azureKey = o.a; if (o.r) S.azureRegion = o.r;
+        if (!S.name) S.name = '나'; S.onboarded = true; saveSettings(); store.set('intro_seen', true);
+        store.del('dead_models'); store.del('model_cache'); store.del('fast_model_cache');
+        toast('✅ 설정을 넣었어요', 2500); location.replace(location.pathname + '#home');
+      } }, '✅ 이 폰에 넣기'),
+      h('button', { class: 'btn ghost', style: 'margin-top:8px', onclick: () => { location.replace(location.pathname + '#home'); } }, '취소')));
+}
+document.addEventListener('DOMContentLoaded', () => { voice.loadIndex(); if ((location.hash || '').startsWith('#import=')) return viewImport(location.hash); route(); }); // 모든 스크립트(모듈)를 읽은 뒤 첫 화면
 
 if ('serviceWorker' in navigator) { window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); }); }
