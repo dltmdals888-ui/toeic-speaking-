@@ -6,7 +6,7 @@
 'use strict';
 
 const APP_NAME = '말문';
-const VERSION = '3.3.0';
+const VERSION = '3.3.1';
 const $app = document.getElementById('app');
 const FAST = /[?&]fast=1/.test(location.search) ? 0.08 : 1; // 점검용: 시간 줄이기
 
@@ -510,7 +510,8 @@ async function gemini(parts, opts = {}) {
   const mkBody = () => ({ contents: [{ role: 'user', parts }], generationConfig: Object.assign({ temperature: 0.2, responseMimeType: opts.json === false ? 'text/plain' : 'application/json' }, thinking ? { thinkingConfig: thinking } : {}) });
   let body = mkBody();
   let triedRefresh = false;
-  for (let attempt = 0; attempt < 5; attempt++) {
+  const tries = opts.tries || 5;
+  for (let attempt = 0; attempt < tries; attempt++) {
     let r;
     const ac = new AbortController(); const tmo = setTimeout(() => ac.abort(), opts.timeout || 75000);
     try {

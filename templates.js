@@ -516,7 +516,7 @@ async function tplNativeAudioPart(text) {
     return { inline_data: { mime_type: 'audio/mp3', data: await blobToB64(b) } };
   } catch (e) { return null; }
 }
-async function tplTestCheck(text, blob) {
+async function tplTestCheck(text, blob, onStatus) {
   let part;
   try {
     const w = await toWav16k(blob);
@@ -546,7 +546,7 @@ async function tplTestCheck(text, blob) {
   const parts = [{ text: prompt }];
   if (native) parts.push(native);
   parts.push(part);
-  return gemini(parts);
+  return gemini(parts, { onStatus, timeout: 35000, tries: 3 });
 }
 
 function viewTemplatePractice(id, mode) {
@@ -965,7 +965,7 @@ function viewTemplatePractice(id, mode) {
   function recFail(e) {
     const msg = (e && e.message === 'NO_KEY') ? 'AI 키가 필요해요. 설정에서 키를 넣어 주세요' : ((e && e.message) || String(e));
     toast('실패: ' + msg, 4000);
-    recStatus.textContent = '다시 시도해 주세요';
+    recStatus.textContent = '채점 실패: ' + msg + ' — 녹음 버튼을 다시 눌러 주세요';
     recBusy = false;
     recBtn.disabled = false;
     recBtn.textContent = '🎙️';
@@ -995,7 +995,7 @@ function viewTemplatePractice(id, mode) {
     const line = lines[atIdx];
     recStatus.textContent = 'AI가 듣는 중…';
     try {
-      const r = await tplTestCheck(line.en, blob);
+      const r = await tplTestCheck(line.en, blob, m => { if (atIdx === idx) recStatus.textContent = m; });
       if (atIdx !== idx) return;
       answered = true;
       recBusy = false;
@@ -1017,7 +1017,7 @@ function viewTemplatePractice(id, mode) {
     const line = lines[atIdx];
     recStatus.textContent = 'AI가 듣는 중…';
     try {
-      const r = await tplTestCheck(line.en, blob);
+      const r = await tplTestCheck(line.en, blob, m => { if (atIdx === idx) recStatus.textContent = m; });
       if (atIdx !== idx) return;
       revealBox.style.display = 'none';
       answered = true;
