@@ -492,7 +492,7 @@
     } else if (item.type === 'mini') {
       if (typeof startMini === 'function') startMini();
       else {
-        const m = miniTest(history().length);
+        const m = miniTest(typeof nextMiniSeed === 'function' ? nextMiniSeed() : history().length);
         startRun('mini', m.title, m.items);
       }
     } else if (item.type === 'practice') {

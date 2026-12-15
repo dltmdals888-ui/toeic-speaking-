@@ -6,7 +6,7 @@
 'use strict';
 
 const APP_NAME = '말문';
-const VERSION = '3.1.1';
+const VERSION = '3.1.2';
 const $app = document.getElementById('app');
 const FAST = /[?&]fast=1/.test(location.search) ? 0.08 : 1; // 점검용: 시간 줄이기
 
@@ -227,6 +227,15 @@ function wavURL(int16, rate) {
 const player = {
   el: null, silent: null, blessed: false,
   get() { if (!this.el) { const a = new Audio(); a.preload = 'auto'; a.setAttribute('playsinline', ''); a.setAttribute('webkit-playsinline', ''); this.el = a; } return this.el; },
+  idleT: null,
+  // 클립 사이에 소리 없는 오디오를 계속 틀어 둔다 → 아이폰이 멜론·유튜브 같은 다른 앱 음악을 다시 켜지 않음
+  hold(ms) {
+    const a = this.get(); clearTimeout(this.idleT);
+    if (!this.silent) this.silent = wavURL(new Int16Array(800), 8000);
+    try { if (a.src !== this.silent || a.paused) { a.loop = true; a.src = this.silent; const p = a.play(); if (p && p.catch) p.catch(() => {}); } } catch (e) {}
+    this.idleT = setTimeout(() => this.release(), ms || 25000);
+  },
+  release() { clearTimeout(this.idleT); const a = this.el; if (a && a.src === this.silent) { try { a.pause(); } catch (e) {} } if (a) a.loop = false; },
   bless() { // 터치 안에서만 부른다
     const a = this.get(); if (this.blessed || !a.paused) return;
     if (!this.silent) this.silent = wavURL(new Int16Array(800), 8000);
@@ -247,11 +256,12 @@ const voice = {
   play(url, rate) {
     return new Promise((res, rej) => {
       const a = player.get(); let done = false, started = false;
-      const end = (ok, err) => { if (done) return; done = true; clearTimeout(t1); clearTimeout(t2); a.onended = a.onerror = a.onplaying = null; if (this.cur && this.cur.a === a) this.cur = null; ok ? res() : rej(err || new Error('재생 실패')); };
+      const end = (ok, err) => { if (done) return; done = true; clearTimeout(t1); clearTimeout(t2); a.onended = a.onerror = a.onplaying = null; if (this.cur && this.cur.a === a) this.cur = null; if (ok) player.hold(typeof RUN !== 'undefined' && RUN ? 150000 : 25000); ok ? res() : rej(err || new Error('재생 실패')); };
       a.onended = () => end(true); a.onerror = () => end(false);
       a.onplaying = () => { started = true; clearTimeout(t1); };
       this.cur = { a, end };
       const r = rate || S.ttsRate || 0.95;
+      clearTimeout(player.idleT); a.loop = false;
       try { a.pause(); } catch (e) {}
       a.src = url; try { a.preservesPitch = true; a.webkitPreservesPitch = true; } catch (e) {}
       a.playbackRate = r < 0.9 ? 0.85 : r > 1 ? 1.1 : 1; a.defaultPlaybackRate = a.playbackRate;
@@ -1197,7 +1207,7 @@ async function runLoopInner(run) {
     }
     lastGroup = it.group || null;
   }
-  rec.release(); stopSpeak(); noise.stop(); await keepAwake(false);
+  rec.release(); stopSpeak(); noise.stop(); await keepAwake(false); player.release();
   const answered = run.items.filter(it => run.recorded[it.key]);
   if (!answered.length) { RUN = null; toast('녹음한 문항이 없어요'); go('#home'); return; }
   if (run.stop) run.items = answered; // 중간에 그만두면 푼 문항만
@@ -1697,7 +1707,8 @@ function viewPlan() {
 }
 
 /* ---------- 미니테스트 ---------- */
-function startMini() { const m = miniTest(history().length); startRun('mini', m.title, m.items); }
+function nextMiniSeed() { const n = (store.get('mini_seed', Math.floor(Math.random() * 15)) + 1) % 1000; store.set('mini_seed', n); return n; }
+function startMini() { const m = miniTest(nextMiniSeed()); startRun('mini', m.title, m.items); }
 function viewMini() {
   mount(topbar('미니테스트'), h('div', { class: 'card' }, h('h3', null, '⚡ 5문항 · 약 6분'), h('p', { class: 'muted' }, '파트마다 1문항씩 풀고 AI가 예상 등급을 알려줘요. 실력 진단용으로 좋아요.'), h('button', { class: 'btn', onclick: startMini }, '시작하기')));
 }
