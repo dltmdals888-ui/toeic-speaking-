@@ -6,7 +6,7 @@
 'use strict';
 
 const APP_NAME = '말문';
-const VERSION = '3.2.1';
+const VERSION = '3.2.2';
 const $app = document.getElementById('app');
 const FAST = /[?&]fast=1/.test(location.search) ? 0.08 : 1; // 점검용: 시간 줄이기
 
@@ -268,8 +268,12 @@ const voice = {
       let p; try { p = a.play(); } catch (e) { return end(false, e); }
       if (p && p.then) p.then(() => { started = true; player.blessed = true; }).catch(e => end(false, e));
       const t1 = setTimeout(() => { if (!started) { try { a.pause(); } catch (e) {} end(false, new Error('시작 안 됨')); } }, 5000);
-      const t2 = setTimeout(() => end(true), 180000);
-      a.ondurationchange = () => { if (isFinite(a.duration) && a.duration > 0) { clearTimeout(t2); } };
+      let t2 = setTimeout(() => end(true), 90000);
+      a.ondurationchange = () => { if (isFinite(a.duration) && a.duration > 0) { clearTimeout(t2); t2 = setTimeout(() => end(true), (a.duration / (a.playbackRate || 1)) * 1000 + 4000); } };
+      // 아이폰이 중간에 멈추면(전화·알림·녹음 전환) 'ended'가 안 와서 멈춰 버림 → 진행이 4초 없으면 넘어간다
+      let lastT = -1, still = 0;
+      const wd = setInterval(() => { if (done) return clearInterval(wd); if (!started) return; const ct = a.currentTime;
+        if (Math.abs(ct - lastT) < 0.01) { still++; if (still === 2 && a.paused) { try { a.play().catch(() => {}); } catch (e) {} } if (still >= 4) { clearInterval(wd); end(true); } } else { still = 0; lastT = ct; } }, 1000);
     });
   },
   stop() { const c = this.cur; this.cur = null; if (c) { try { c.a.pause(); } catch (e) {} c.end(true); } }
@@ -349,8 +353,15 @@ function deviceSpeak(text, rate) {
   });
 }
 // 영어 읽기. 녹음된 성우 음성이 있으면 그걸, 없으면 AI 음성, 그것도 안 되면 기기 음성.
+const speakWaiters = new Set();
 function speak(text, rate, opts) {
   text = vnorm(text); if (!text) return Promise.resolve();
+  const inner = speakInner(text, rate, opts);
+  const limit = Math.max(8000, text.split(' ').length * 650 + 8000) + (opts && opts.ai ? 30000 : 0);
+  return new Promise(res => { let t; const fin = () => { clearTimeout(t); speakWaiters.delete(fin); res(); };
+    speakWaiters.add(fin); t = setTimeout(fin, limit); Promise.resolve(inner).then(fin, fin); });
+}
+function speakInner(text, rate, opts) {
   stopSpeak(); const my = ++voice.token; audioMode('playback');
   const still = () => my === voice.token;
   const fallback = () => still() ? deviceSpeak(text, rate) : null;
@@ -363,7 +374,7 @@ function speak(text, rate, opts) {
   }
   return deviceSpeak(text, rate);
 }
-function stopSpeak() { voice.token++; voice.stop(); try { speechSynthesis.cancel(); } catch (e) {} }
+function stopSpeak() { voice.token++; voice.stop(); try { speechSynthesis.cancel(); } catch (e) {} [...speakWaiters].forEach(f => f()); }
 
 /* ---------- 시험장 소음 (웅성거림 비슷한 낮은 잡음) ---------- */
 const noise = {
