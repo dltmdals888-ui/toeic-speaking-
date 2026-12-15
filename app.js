@@ -16,7 +16,7 @@ const store = {
   set(k, v) { try { localStorage.setItem('mm_' + k, JSON.stringify(v)); return true; } catch (e) { toast('저장 공간이 부족해요'); return false; } },
   del(k) { try { localStorage.removeItem('mm_' + k); } catch (e) {} }
 };
-const DEFAULTS = { name: '', apiKey: '', model: 'auto', examDate: '', target: 'IH', ttsRate: 0.95, showInfoQ: false, keepMic: false, noise: false, onboarded: false };
+const DEFAULTS = { name: '', apiKey: '', model: 'auto', examDate: '', target: 'IH', ttsRate: 0.95, showInfoQ: false, keepMic: false, noise: false, onboarded: false, pretest: true, skipDirections: false };
 let S = Object.assign({}, DEFAULTS, store.get('settings', {}));
 function saveSettings() { store.set('settings', S); }
 
@@ -73,7 +73,7 @@ function h(tag, attrs, ...kids) {
   for (const c of kids.flat()) { if (c == null || c === false) continue; el.appendChild(typeof c === 'string' || typeof c === 'number' ? document.createTextNode(String(c)) : c); }
   return el;
 }
-function mount(...nodes) { $app.innerHTML = ''; nodes.flat().forEach(n => n && $app.appendChild(n)); window.scrollTo(0, 0); }
+function mount(...nodes) { $app.innerHTML = ''; nodes.flat().forEach(n => n && $app.appendChild(n)); window.scrollTo(0, 0); renderTabbar(); }
 function topbar(title, back) {
   return h('div', { class: 'top' },
     back !== false ? h('button', { class: 'back', 'aria-label': '뒤로', onclick: () => (typeof back === 'function' ? back() : go('#home')) }, '‹') : null,
@@ -94,6 +94,29 @@ function dday() {
 function go(hash) { if (location.hash === hash) route(); else location.hash = hash; }
 function isIOS() { return /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1); }
 function isStandalone() { return window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; }
+function todayKey() { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
+
+/* ---------- 하단 탭 바 ---------- */
+const TAB_LIST = [
+  ['home', '🏠', '홈'],
+  ['tests', '📝', '모의고사'],
+  ['templates', '🧩', '템플릿'],
+  ['practice', '🎯', '실전문제'],
+  ['notes', '📒', '마이노트']
+];
+const TAB_HASHES = ['home', 'tests', 'templates', 'practice', 'notes', 'plan', 'history'];
+let hideTabs = false;
+function tabWord() { const w = (location.hash || '#home').replace(/^#/, '').split('/')[0]; return w || 'home'; }
+function renderTabbar() {
+  const old = document.querySelector('.tabbar'); if (old) old.remove();
+  const w = tabWord();
+  if (hideTabs || !S.onboarded || !TAB_HASHES.includes(w)) return;
+  const bar = h('nav', { class: 'tabbar', 'aria-label': '하단 메뉴' },
+    h('div', { class: 'tabbar-in' }, TAB_LIST.map(([key, ico, label]) =>
+      h('button', { class: 'tab' + (w === key ? ' on' : ''), onclick: () => go('#' + key) },
+        h('span', { class: 't-ico' }, ico), h('span', { class: 't-lb' }, label)))));
+  document.body.appendChild(bar);
+}
 
 /* ---------- 등급 ---------- */
 const LEVELS = [[200, 'AH'], [180, 'AM'], [160, 'AL'], [140, 'IH'], [130, 'IM3'], [120, 'IM2'], [110, 'IM1'], [90, 'IL'], [60, 'NH'], [30, 'NM'], [0, 'NL']];
@@ -107,6 +130,42 @@ function scaledScore(results, items) {
   if (!max) return 0;
   const s = 200 * Math.pow(raw / max, 1.2);
   return Math.max(0, Math.min(200, Math.round(s / 10) * 10));
+}
+// 등급별 설명 (직접 쓴 두 문장)
+const LEVEL_DESC = {
+  AH: ['거의 모든 상황에서 자연스럽고 정확하게 말할 수 있는 최상위 수준이에요.', '억양과 유창성까지 안정적이라 실전에서도 높은 점수를 기대할 수 있어요.'],
+  AM: ['복잡한 주제도 논리적으로 잘 풀어내는 아주 높은 수준이에요.', '표현을 조금만 더 다듬으면 최상위 등급도 충분히 노려볼 수 있어요.'],
+  AL: ['대부분의 질문에 자신감 있게 답할 수 있는 수준이에요.', '어휘와 문장의 폭을 넓히면 더 높은 등급으로 올라갈 수 있어요.'],
+  IH: ['익숙한 주제는 매끄럽게 이어 말할 수 있는 수준이에요.', '이유와 예시를 조금 더 구체적으로 붙이면 답변이 한층 탄탄해져요.'],
+  IM3: ['기본 답변은 잘 이어 가는 수준이에요.', '문장을 조금 더 길게 잇고 다양한 표현을 써 보세요.'],
+  IM2: ['핵심은 전달하지만 문장이 짧아지기 쉬운 수준이에요.', '자주 쓰는 표현을 템플릿으로 익히면 큰 도움이 돼요.'],
+  IM1: ['간단한 질문에는 답할 수 있는 기초 수준이에요.', '문장 구조와 발음을 차근차근 다져 보세요.'],
+  IL: ['기초 표현으로 짧게 답하는 단계예요.', '모범 답안을 따라 말하며 기본 문장 틀을 먼저 익혀 보세요.'],
+  NH: ['아직 문장으로 길게 이어 말하기가 어려운 단계예요.', '짧은 문장부터 소리 내어 반복해 보세요.'],
+  NM: ['기본 단어와 문장 패턴을 익히는 단계예요.', '매일 조금씩 따라 말하기로 입에 붙여 보세요.'],
+  NL: ['영어 말하기의 첫걸음 단계예요.', '부담 갖지 말고 아는 표현부터 천천히 말해 보세요.']
+};
+// 반원 게이지 SVG (고정 문자열만 innerHTML에 넣음)
+function semicircleGaugeHTML(frac, opts = {}) {
+  const r = 88, cx = 100, cy = 100, len = Math.PI * r;
+  const f = Math.max(0, Math.min(1, Number(frac) || 0));
+  const sw = opts.stroke || 16;
+  const d = `M ${cx - r} ${cy} A ${r} ${r} 0 0 1 ${cx + r} ${cy}`;
+  return `<svg viewBox="0 0 200 112" style="width:100%;max-width:${opts.max || 280}px;height:auto;display:block;margin:0 auto"><path d="${d}" fill="none" stroke="#ece4da" stroke-width="${sw}" stroke-linecap="round"/><path d="${d}" fill="none" stroke="var(--accent)" stroke-width="${sw}" stroke-linecap="round" stroke-dasharray="${len}" stroke-dashoffset="${len * (1 - f)}"/></svg>`;
+}
+function gaugeBox(frac, centerKids, opts = {}) {
+  const wrap = h('div', { class: 'gauge-wrap', style: opts.style || '' });
+  wrap.innerHTML = semicircleGaugeHTML(frac, opts);
+  if (centerKids) wrap.appendChild(h('div', { class: 'gauge-center' }, centerKids));
+  return wrap;
+}
+// 문항 점수 (0~3, 파트5는 0~5). criteria 숫자 평균, 없으면 score
+function decScore(res, it) {
+  if (!res) return null;
+  if (it && it.part === 5) return typeof res.score === 'number' ? res.score : null;
+  const vals = Object.values(res.criteria || {}).filter(v => typeof v === 'number');
+  if (vals.length) return Math.round(vals.reduce((a, b) => a + b, 0) / vals.length * 10) / 10;
+  return typeof res.score === 'number' ? res.score : null;
 }
 
 /* ---------- 소리 ---------- */
@@ -383,6 +442,8 @@ Rules:
 - Feedback must be in natural Korean (부드러운 존댓말, 짧고 구체적으로). Mention specific words for pronunciation/intonation tips.
 - "improved_answer": rewrite the speaker's own answer in correct, natural English, keeping her ideas, and short enough for ${it.ans} seconds.
 - "model_answer": a high-scoring (AL~AH level) sample answer for this question that fits ${it.ans} seconds.
+- "model_marked": the exact same text as "model_answer" with speaking marks added: → for linking/continuing smoothly, ↘ for falling intonation, ↗ for rising intonation, // for a short pause.
+- "pron_words": 3~6 words that Korean speakers often mispronounce. For read-aloud questions pick words from the passage; for other questions pick words from "model_answer". Each item: {"word":"...","ipa":"IPA with stress marks","ko_sound":"Korean-sounding pronunciation guide","meaning":"짧은 한국어 뜻"}.
 - Keep it short: good_ko max 2, fix_ko max 3, corrections max 3. No extra text outside JSON.${it.type === 'read' ? ' For read-aloud, model_answer = the text with "/" marks for pauses and CAPITALS for stressed words.' : ''}
 
 Return ONLY this JSON:
@@ -396,7 +457,9 @@ Return ONLY this JSON:
   "fix_ko": ["고칠 점 1~4개, 구체적으로"],
   "corrections": [{"original": "her phrase", "better": "corrected phrase", "why_ko": "짧은 이유"}],
   "improved_answer": "string",
-  "model_answer": "string"
+  "model_answer": "string",
+  "model_marked": "string",
+  "pron_words": [{"word": "string", "ipa": "string", "ko_sound": "string", "meaning": "string"}]
 }`;
 }
 
@@ -445,6 +508,7 @@ function runItems(r) { return r.keys.map(itemByKey).filter(Boolean); }
 
 /* ---------- 화면: 처음 설정 ---------- */
 function viewSetup(edit) {
+  hideTabs = true;
   const name = h('input', { placeholder: '예: 지은', value: S.name });
   const exam = h('input', { type: 'date', value: S.examDate });
   const target = h('select', null, ...['AL', 'IH', 'IM3', 'IM2', 'IM1'].map(l => h('option', { value: l, selected: S.target === l }, l)));
@@ -492,16 +556,35 @@ function viewSetup(edit) {
 /* ---------- 화면: 홈 ---------- */
 function lastScored() { return history().find(r => r.mode !== 'practice' && r.total); }
 function viewHome() {
+  hideTabs = false;
   const d = dday(); const last = lastScored();
   const hs = history();
-  const tiles = [
-    ['📝', '실전 모의고사', '11문항 · 약 20분', '#tests'],
-    ['🎯', '파트별 연습', '필요한 파트만', '#practice'],
-    ['⚡', '미니테스트', '5문항 · 약 6분', startMini],
-    ['📒', '마이노트', '약점·오답 모음', '#notes'],
-    ['🧩', '만능 템플릿', '틀 + 따라 말하기', '#templates'],
-    ['🗓️', '학습 플랜', '시험일 맞춤', '#plan']
-  ];
+  const cur = store.get('curriculum', null);
+  let todayItems = null, todayMin = 0;
+  if (cur && Array.isArray(cur.days)) {
+    const day = cur.days.find(x => x && x.date === todayKey());
+    if (day && Array.isArray(day.items)) { todayItems = day.items; todayMin = day.items.reduce((s, x) => s + (Number(x.minutes) || 0), 0); }
+  }
+  const todayCard = h('div', { class: 'card' },
+    h('h3', null, '오늘의 학습'),
+    cur
+      ? h('div', null,
+        todayItems ? h('p', { class: 'muted' }, `오늘 항목 ${todayItems.length}개 · 약 ${todayMin}분`) : h('p', { class: 'muted' }, '오늘 예정된 항목이 없어요. 계획을 확인해 보세요.'),
+        h('button', { class: 'btn', onclick: () => go('#plan') }, '오늘 학습 시작'))
+      : h('div', null,
+        h('p', { class: 'muted' }, '시험 날짜와 목표에 맞춰 매일 할 일을 짜 드려요.'),
+        h('button', { class: 'btn', onclick: () => go('#plan') }, '나만의 커리큘럼 만들기')));
+  const frac = last ? (last.total || 0) / 200 : 0;
+  const lvCard = h('div', { class: 'card' },
+    h('div', { class: 'row between' }, h('h3', null, '최근 예상 등급'), last ? h('span', { class: 'muted small' }, fmtDate(last.at)) : null),
+    gaugeBox(frac, [
+      h('div', { class: 'gauge-lv' }, last ? last.level : '—'),
+      h('div', { class: 'gauge-sub' }, last ? last.total + ' / 200' : '진단 전')
+    ], { max: 170, stroke: 16 }),
+    h('div', { class: 'row between', style: 'margin-top:10px' },
+      h('span', { class: 'muted' }, last ? '최근 점수 ' + last.total + '점 · AI 예상' : '아직 예상 등급이 없어요'),
+      h('span', { class: 'pill navy' }, '목표 등급 ' + (S.target || '—'))),
+    !last ? h('p', { class: 'muted small center', style: 'margin:6px 0 0' }, '미니테스트로 진단해 보세요.') : null);
   mount(
     h('div', { class: 'top' },
       h('div', { class: 'title brand', html: '<b>말</b>문' }),
@@ -509,15 +592,11 @@ function viewHome() {
       h('button', { class: 'back', 'aria-label': '설정', onclick: () => go('#settings') }, '⚙︎')),
     !S.apiKey ? h('div', { class: 'banner', onclick: () => go('#settings') }, '🤖 AI 채점 키가 아직 없어요. 풀기는 되지만 채점은 키를 넣어야 해요 → ', h('b', null, '설정')) : null,
     isIOS() && !isStandalone() ? h('div', { class: 'banner red' }, '📲 앱처럼 쓰기: 사파리 아래 ', h('b', null, '공유(□↑)'), ' → ', h('b', null, '홈 화면에 추가'), '를 눌러 주세요.') : null,
-    h('div', { class: 'hero' },
-      h('div', { class: 'muted' }, (S.name ? S.name + '님, ' : '') + '오늘도 한 마디 해 볼까요?'),
-      h('div', { class: 'row between', style: 'margin-top:10px;align-items:flex-end' },
-        h('div', null,
-          h('div', { class: 'muted small' }, last ? '최근 예상 등급 · ' + fmtDate(last.at) : '아직 예상 등급이 없어요'),
-          h('div', { class: 'lv' }, last ? last.level : '—'),
-          last ? h('div', { class: 'muted' }, last.total + '점 / 200 (AI 추정)') : h('div', { class: 'muted small' }, '미니테스트로 진단해 보세요')),
-        h('div', { style: 'text-align:right' }, h('div', { class: 'muted small' }, '목표'), h('div', { style: 'font-size:26px;font-weight:800' }, S.target || '—')))),
-    h('div', { class: 'grid2' }, tiles.map(([i, t, dsc, href]) => h('button', { class: 'tile', onclick: () => (typeof href === 'function' ? href() : go(href)) }, h('span', { class: 'ico' }, i), t, h('span', { class: 'd' }, dsc)))),
+    todayCard,
+    lvCard,
+    h('div', { class: 'row', style: 'gap:10px;margin:12px 0' },
+      h('button', { class: 'btn', style: 'flex:1;min-width:0', onclick: startMini }, '⚡ 미니테스트'),
+      h('button', { class: 'btn navy', style: 'flex:1;min-width:0', onclick: () => go('#tests') }, '📝 모의고사')),
     h('div', { class: 'card' },
       h('div', { class: 'row between' }, h('h3', null, '최근 기록'), hs.length ? h('a', { href: '#history' }, '전체') : null),
       hs.length ? h('div', { class: 'list' }, hs.slice(0, 3).map(recordRow)) : h('p', { class: 'muted' }, '아직 기록이 없어요.')),
@@ -536,16 +615,90 @@ function recordRow(r) {
 function bestOf(testId) {
   return history().filter(r => r.mode === 'mock' && r.keys[0] && r.keys[0].startsWith(testId + '-') && r.total).sort((a, b) => b.total - a.total)[0];
 }
+function latestOf(testId) {
+  return history().filter(r => r.mode === 'mock' && r.keys[0] && r.keys[0].startsWith(testId + '-')).sort((a, b) => b.at - a.at)[0];
+}
+function pickPicturesForNewTest() {
+  const counts = {};
+  for (let i = 1; i <= 30; i++) counts['img/p' + i + '.jpg'] = 0;
+  TESTS.forEach(t => t.items.forEach(it => { if (it.type === 'picture' && counts[it.img] != null) counts[it.img]++; }));
+  return Object.keys(counts).sort((a, b) => counts[a] - counts[b] || (parseInt(a.replace(/\D/g, ''), 10) - parseInt(b.replace(/\D/g, ''), 10))).slice(0, 2);
+}
+function validateAiTest(raw, pics) {
+  if (!raw || typeof raw !== 'object') throw new Error('AI 답이 비었어요');
+  const str = (s) => typeof s === 'string' && s.trim().length > 0;
+  if (!Array.isArray(raw.read) || raw.read.length !== 2 || !raw.read.every(str)) throw new Error('지문 형식이 맞지 않아요');
+  const rs = raw.respond;
+  if (!rs || !str(rs.scenario) || !Array.isArray(rs.qs) || rs.qs.length !== 3 || !rs.qs.every(str)) throw new Error('질문 형식이 맞지 않아요');
+  const inf = raw.info;
+  if (!inf || !str(inf.title) || !Array.isArray(inf.head) || inf.head.length < 2 || !inf.head.every(str) ||
+    !Array.isArray(inf.rows) || inf.rows.length < 2 || !Array.isArray(inf.notes)) throw new Error('표 형식이 맞지 않아요');
+  if (!inf.rows.every(r => Array.isArray(r) && r.length === inf.head.length && r.every(x => typeof x === 'string'))) throw new Error('표 줄 형식이 맞지 않아요');
+  if (!str(inf.intro) || !Array.isArray(inf.qs) || inf.qs.length !== 3 || !inf.qs.every(str)) throw new Error('표 질문 형식이 맞지 않아요');
+  if (!str(raw.opinion)) throw new Error('의견 질문이 없어요');
+  const custom = store.get('custom_tests', []);
+  const title = 'AI 모의고사 ' + (Array.isArray(custom) ? custom.length + 1 : 1);
+  return {
+    title,
+    read: raw.read.map(s => String(s).trim()),
+    pictures: pics,
+    respond: { scenario: rs.scenario.trim(), qs: rs.qs.map(s => String(s).trim()) },
+    info: { title: inf.title.trim(), notes: inf.notes.map(s => String(s)), head: inf.head.map(s => String(s)), rows: inf.rows.map(r => r.map(x => String(x))), intro: inf.intro.trim(), qs: inf.qs.map(s => String(s).trim()) },
+    opinion: raw.opinion.trim()
+  };
+}
+async function makeAiMockTest(onStatus) {
+  const pics = pickPicturesForNewTest();
+  const prompt = `You are creating a brand-new TOEIC Speaking mock test set for a Korean learner. Write completely original content. Do not copy any existing test, book, or app.
+Return ONLY JSON in exactly this structure:
+{
+  "read": ["passage 1", "passage 2"],
+  "respond": {"scenario": "...", "qs": ["...", "...", "..."]},
+  "info": {"title": "...", "notes": ["..."], "head": ["...", "..."], "rows": [["...", "..."]], "intro": "...", "qs": ["...", "...", "..."]},
+  "opinion": "..."
+}
+Rules:
+- "read": exactly 2 passages, each 55-65 words, like a public announcement, notice, advertisement, or short news item. Natural spoken English.
+- "respond": a telephone survey scenario and exactly 3 questions. Question 1 and 2 are simple (answerable in 15 seconds); question 3 asks for a reason or example (30 seconds).
+- "info": a schedule, notice table, or event list. "head" has 3 to 5 column names. "rows" has 4 to 6 rows, each with the same number of cells as "head". Include one row marked "CANCELED" or "moved" (for example "— CANCELED" or "moved to Room 305"). "notes" has 1-2 short lines (place, fee, etc.). "intro" is a short phone call opening. "qs" has exactly 3 questions: the first asks for details (time/place/price), the second is the caller confirming wrong information that the listener must correct, and the third asks about multiple related rows that should be grouped together in one answer.
+- "opinion": one question asking the speaker to agree or disagree, or choose between two options, with specific reasons and examples.
+- All test content in English. No Korean, no markdown, no extra fields, no "pictures" field.`;
+  const raw = await gemini([{ text: prompt }], { onStatus });
+  return validateAiTest(raw, pics);
+}
 function viewTests() {
-  mount(topbar('실전 모의고사'),
-    h('div', { class: 'card' }, h('p', { class: 'muted small' }, '실제 시험처럼 1~11번을 순서대로 풀어요. 조용한 곳에서, 이어폰 없이도 돼요. 끝나면 AI가 채점해요.')),
-    h('div', { class: 'card' }, h('div', { class: 'list' }, TESTS.map(t => {
-      const b = bestOf(t.id);
-      return h('div', { class: 'item', style: 'cursor:pointer', onclick: () => startRun('mock', t.title, t.items) },
-        h('div', { class: 'grow' }, h('div', { style: 'font-weight:700' }, t.title), h('div', { class: 'muted small' }, '11문항 · 약 20분')),
-        b ? h('span', { class: 'pill navy' }, '최고 ' + b.level) : h('span', { class: 'pill' }, '풀기'),
-        h('span', { class: 'muted' }, '›'));
-    }))));
+  hideTabs = false;
+  const aiBtn = h('button', { class: 'btn', onclick: async () => {
+    if (!S.apiKey) return go('#settings');
+    if (aiBtn.disabled) return;
+    aiBtn.disabled = true; aiBtn.textContent = '🤖 AI가 새 모의고사를 만드는 중…';
+    try {
+      const raw = await makeAiMockTest((m) => { aiBtn.textContent = '🤖 ' + m; });
+      const custom = store.get('custom_tests', []);
+      const arr = Array.isArray(custom) ? custom.slice() : [];
+      arr.push(raw); store.set('custom_tests', arr);
+      TESTS.push(buildTest(raw, TESTS.length));
+      toast('새 모의고사를 만들었어요');
+      viewTests();
+    } catch (e) { toast('만들기 실패: ' + e.message, 5000); aiBtn.disabled = false; aiBtn.textContent = '🤖 AI로 새 모의고사 만들기'; }
+  } }, '🤖 AI로 새 모의고사 만들기');
+  const ordered = TESTS.map((t, i) => ({ t, i })).reverse();
+  mount(topbar('모의고사'),
+    h('div', { class: 'card banner-ai' },
+      h('div', { style: 'font-weight:800;font-size:17px' }, 'AI가 새 모의고사를 계속 만들어 줘요'),
+      h('p', { class: 'small', style: 'opacity:.92;margin:6px 0 0' }, '새 지문·표·질문으로 한 세트를 더 만들어 드려요.'),
+      aiBtn),
+    h('div', { class: 'testlist' }, ordered.map(({ t, i }, pos) => {
+      const b = bestOf(t.id); const latest = latestOf(t.id);
+      return h('div', { class: 'card testcard' },
+        h('div', { class: 'row between' },
+          h('div', { style: 'font-weight:800;font-size:17px' }, t.title),
+          pos === 0 ? h('span', { class: 'badge-new' }, 'NEW') : null),
+        h('div', { class: 'muted small', style: 'margin-top:2px' }, '11문항 · 약 20분 · 1~11번'),
+        b ? h('div', { class: 'chips' }, h('span', { class: 'pill navy' }, '최고 등급 ' + b.level)) : null,
+        h('button', { class: 'btn', style: 'margin-top:10px', onclick: () => startRun('mock', t.title, t.items) }, '▶ 응시하기'),
+        latest ? h('button', { class: 'btn ghost', style: 'margin-top:8px', onclick: () => go('#result/' + latest.id) }, '🔍 성적확인') : null);
+    })));
 }
 
 /* ---------- 화면: 파트별 연습 ---------- */
@@ -574,11 +727,161 @@ async function keepAwake(on) {
   } catch (e) {}
 }
 
+let PENDING_RUN = null;
+let micCheckBusy = false;
+
 function startRun(mode, title, items, compare) {
   snd.unlock();
-  RUN = { id: 'R' + Date.now(), mode, title, items: items.slice(), at: Date.now(), results: {}, recorded: {}, stop: false, skip: false, compare: compare || null };
+  const pending = { mode, title, items: items.slice(), compare: compare || null };
+  if (S.pretest !== false && store.get('pretest_day') !== todayKey()) {
+    showPretest(pending);
+    return;
+  }
+  launchRun(pending);
+}
+function launchRun(p) {
+  RUN = { id: 'R' + Date.now(), mode: p.mode, title: p.title, items: p.items.slice(), at: Date.now(), results: {}, recorded: {}, stop: false, skip: false, compare: p.compare || null };
   location.hash = '#run';
   runLoop(RUN).catch(e => { console.error(e); toast('오류: ' + e.message, 5000); });
+}
+function launchPending() {
+  const p = PENDING_RUN; PENDING_RUN = null; hideTabs = false;
+  if (!p) return go('#home');
+  launchRun(p);
+}
+
+/* ---------- 시험 전 점검 (모의고사·미니테스트·실전문제 전) ---------- */
+function showPretest(pending) {
+  PENDING_RUN = pending; hideTabs = true; RUN = null;
+  let step = 0;
+  const dots = [0, 1, 2].map(() => h('span', { class: 'pdot' }));
+  const stepBox = h('div');
+  const skipBtn = h('button', { class: 'linkbtn', onclick: () => { store.set('pretest_day', todayKey()); launchPending(); } }, '건너뛰기');
+  const closeBtn = h('button', { class: 'closebtn', 'aria-label': '닫기', onclick: () => { PENDING_RUN = null; hideTabs = false; stopSpeak(); go('#home'); } }, '✕');
+  mount(h('div', { class: 'pretest' },
+    h('div', { class: 'row between', style: 'margin-bottom:4px' }, closeBtn, h('div', { class: 'pdots' }, dots), skipBtn),
+    stepBox));
+  function setDots() { dots.forEach((d, i) => { d.className = 'pdot' + (i === step ? ' on' : ''); }); }
+  function next() { if (step < 2) { step++; render(); } }
+  function finish() {
+    store.set('pretest_day', todayKey());
+    launchPending();
+  }
+  function render() {
+    setDots(); stepBox.innerHTML = '';
+    if (step === 0) renderSound();
+    else if (step === 1) renderMic();
+    else renderRules();
+  }
+  function renderSound() {
+    const guide = h('div', { class: 'banner', style: 'display:none' }, '🔈 소리가 안 들리면: 아이폰 옆면의 무음 스위치를 끄고, 볼륨 버튼으로 소리를 올려 보세요. 이어폰을 꼈다면 연결도 확인해 주세요.');
+    const nextBtn = h('button', { class: 'btn', style: 'display:none', onclick: next }, '잘 들려요 → 다음');
+    const noBtn = h('button', { class: 'btn ghost', style: 'display:none', onclick: () => { guide.style.display = ''; } }, '안 들려요');
+    const checkBtn = h('button', { class: 'btn', onclick: async () => {
+      snd.unlock();
+      checkBtn.disabled = true; checkBtn.textContent = '🔊 소리 확인 중…';
+      nextBtn.style.display = ''; noBtn.style.display = '';
+      await speak('This is a sound check. Can you hear me clearly?');
+      checkBtn.disabled = false; checkBtn.textContent = '🔊 사운드 체크하기 다시 듣기';
+    } }, '🔊 사운드 체크하기');
+    stepBox.appendChild(h('div', { class: 'pretest-card' },
+      h('div', { class: 'step-ico' }, '🎧'),
+      h('h2', { class: 'center' }, '사운드 체크'),
+      h('p', { class: 'center muted', style: 'margin:0' }, '정확한 연습을 위해 소리를 켜 주세요. 아래 버튼을 누르고 영어 문장이 잘 들리는지 확인해 주세요.'),
+      checkBtn, nextBtn, noBtn, guide,
+      h('div', { class: 'muted small center' }, '1 / 3')));
+  }
+  function renderMic() {
+    const meterI = h('i');
+    const status = h('div', { class: 'muted center' }, '아래 버튼을 누르면 3초 동안 녹음해요.');
+    const playBox = h('div');
+    const micBtn = h('button', { class: 'btn', onclick: async () => {
+      if (micCheckBusy) return;
+      micCheckBusy = true;
+      micBtn.disabled = true; micBtn.textContent = '🎙️ 녹음 중… (3초)';
+      status.textContent = '3초 동안 아무 말이나 해 보세요 (예: 안녕하세요, 마이크 테스트입니다).';
+      playBox.innerHTML = ''; meterI.style.width = '0%';
+      let ac = null, src = null, an = null, raf = 0, peak = 0;
+      try {
+        audioMode('play-and-record');
+        await rec.start();
+        const C = window.AudioContext || window.webkitAudioContext;
+        if (C && rec.stream) {
+          ac = new C();
+          src = ac.createMediaStreamSource(rec.stream);
+          an = ac.createAnalyser(); an.fftSize = 256;
+          src.connect(an);
+          const data = new Uint8Array(an.fftSize);
+          const loop = () => {
+            let sum = 0;
+            try {
+              an.getByteTimeDomainData(data);
+              for (let i = 0; i < data.length; i++) { const v = (data[i] - 128) / 128; sum += v * v; }
+              const rms = Math.sqrt(sum / data.length);
+              if (rms > peak) peak = rms;
+              meterI.style.width = Math.min(100, Math.round(rms * 400)) + '%';
+            } catch (e) {}
+            if (rec.mr && rec.mr.state !== 'inactive') raf = requestAnimationFrame(loop);
+          };
+          loop();
+        }
+        await sleep(3000 * FAST);
+        const blob = await rec.stop();
+        cancelAnimationFrame(raf);
+        try { if (src) src.disconnect(); if (ac && ac.close) ac.close(); } catch (e) {}
+        if (!S.keepMic) rec.release();
+        meterI.style.width = '0%';
+        if (!blob || !blob.size) {
+          status.textContent = '녹음이 안 됐어요. 마이크 권한을 확인해 주세요.';
+        } else if (peak < 0.02) {
+          status.textContent = '소리가 조금 작아요. 마이크에 가까이 대고 다시 말해 보세요.';
+          playBox.appendChild(h('audio', { controls: true, src: URL.createObjectURL(blob), style: 'width:100%;margin-top:8px' }));
+        } else {
+          status.textContent = '녹음이 잘 됐어요. 아래에서 내 목소리를 들어 보세요.';
+          playBox.appendChild(h('audio', { controls: true, src: URL.createObjectURL(blob), style: 'width:100%;margin-top:8px' }));
+        }
+      } catch (e) {
+        cancelAnimationFrame(raf);
+        try { if (src) src.disconnect(); if (ac && ac.close) ac.close(); } catch (x) {}
+        try { rec.release(); } catch (x) {}
+        status.textContent = '마이크를 쓸 수 없어요: ' + (e.message || e.name) + ' (설정 > Safari > 마이크 허용 확인)';
+      }
+      micCheckBusy = false; micBtn.disabled = false; micBtn.textContent = '🎙️ 마이크 체크하기 다시 하기';
+    } }, '🎙️ 마이크 체크하기');
+    const nextBtn = h('button', { class: 'btn', onclick: next }, '다음');
+    stepBox.appendChild(h('div', { class: 'pretest-card' },
+      h('div', { class: 'step-ico' }, '🎙️'),
+      h('h2', { class: 'center' }, '마이크 체크'),
+      h('p', { class: 'center muted', style: 'margin:0' }, '3초 동안 녹음해서 목소리가 잘 들어가는지 확인해 주세요.'),
+      micBtn,
+      h('div', { class: 'track' }, meterI),
+      status, playBox, nextBtn,
+      h('div', { class: 'muted small center' }, '2 / 3')));
+  }
+  function renderRules() {
+    const skipDir = h('input', { type: 'checkbox', checked: !!S.skipDirections, style: 'width:auto' });
+    skipDir.addEventListener('change', () => { S.skipDirections = skipDir.checked; saveSettings(); });
+    const startBtn = h('button', { class: 'btn', onclick: () => {
+      snd.unlock();
+      S.skipDirections = skipDir.checked; saveSettings();
+      store.set('pretest_day', todayKey());
+      launchPending();
+    } }, '시험 시작하기');
+    const rules = [
+      '삐 소리가 끝난 뒤에 말을 시작해요. 너무 일찍 말하면 녹음에서 잘릴 수 있어요.',
+      '모르는 문제라도 짧게라도 꼭 말해요. 침묵보다는 한 문장이라도 말하는 게 점수에 좋아요.',
+      '조용한 곳에서 연습해요. TV·음악·주변 사람들 말소리가 마이크에 들어가지 않게 해 주세요.',
+      '시험 중에는 앱을 나가지 않아요. 다른 앱으로 갔다 오면 녹음이나 소리가 끊길 수 있어요.',
+      '이어폰을 쓴다면 마이크 점검을 꼭 해요. 이어폰 마이크가 막혀 있으면 소리가 안 들어갈 수 있어요.'
+    ];
+    stepBox.appendChild(h('div', { class: 'pretest-card' },
+      h('h2', { class: 'center' }, '시험 전 유의사항'),
+      h('ol', { class: 'rules-list' }, rules.map(x => h('li', null, x))),
+      h('label', { class: 'row', style: 'font-weight:600;margin:6px 0' }, skipDir, ' 파트 안내(Directions) 건너뛰기'),
+      startBtn,
+      h('div', { class: 'muted small center' }, '3 / 3')));
+  }
+  render();
 }
 
 function ringSVG(frac) {
@@ -657,12 +960,65 @@ async function recordAnswer(run, it) {
   }
 }
 
+const DIRECTIONS = {
+  1: {
+    title: 'Read a Text Aloud',
+    en: 'In this part, you will read a text aloud. Read the text as clearly and naturally as you can, paying attention to pronunciation and intonation. You will have 45 seconds to prepare, and 45 seconds to read.',
+    ko: '화면의 글을 45초 동안 준비한 뒤 45초 동안 소리 내어 읽어요.'
+  },
+  2: {
+    title: 'Describe a Picture',
+    en: 'In this part, you will describe a picture. Look closely at the people, objects, and places in the picture and describe them in as much detail as you can. You will have 45 seconds to prepare, and 30 seconds to speak.',
+    ko: '사진을 45초 동안 살펴본 뒤 30초 동안 최대한 자세히 묘사해요.'
+  },
+  3: {
+    title: 'Respond to Questions',
+    en: 'In this part, you will hear a short situation and three questions about it. Answer each question as fully as you can. You will have 3 seconds to prepare before each question, and you will answer for 15, 15, and 30 seconds.',
+    ko: '전화 설문 상황과 질문 3개를 듣고, 질문마다 3초 준비 후 15·15·30초 동안 답해요.'
+  },
+  4: {
+    title: 'Respond Using Information',
+    en: 'In this part, you will read an information table and then listen to three questions. Use the details in the table to answer each question accurately. You will have 45 seconds to read the table, 3 seconds to prepare before each question, and 15, 15, and 30 seconds to answer.',
+    ko: '표를 45초 동안 읽은 뒤, 질문마다 3초 준비 후 15·15·30초 동안 표를 보고 답해요.'
+  },
+  5: {
+    title: 'Express an Opinion',
+    en: 'In this part, you will hear a question asking for your opinion. State your opinion clearly and support it with reasons and examples. You will have 45 seconds to prepare, and 60 seconds to speak.',
+    ko: '질문을 듣고 45초 동안 준비한 뒤 60초 동안 의견과 이유를 말해요.'
+  }
+};
+
 async function partIntro(run, part) {
-  const pi = PART_INFO[part];
-  mount(h('div', { class: 'exam' }, h('div', { class: 'stage center', style: 'padding:30px 18px' },
-    h('div', { class: 'pill navy' }, pi.qs), h('h2', { style: 'margin:12px 0 6px' }, pi.name), h('div', { class: 'muted en' }, pi.en), h('p', { class: 'muted', style: 'margin-top:14px' }, pi.tip)),
-    h('div', { class: 'dock' }, h('div', { id: 'timer', class: 'timer' }), h('div', { id: 'ctrl' }))));
-  await countdown(run, '곧 시작해요', 5, false);
+  const d = DIRECTIONS[part] || { title: PART_INFO[part].en, en: PART_INFO[part].tip, ko: PART_INFO[part].tip };
+  if (S.skipDirections) {
+    mount(h('div', { class: 'dirscreen' },
+      h('div', { class: 'dirband' }, h('span', { class: 'dirbadge' }, 'Directions'), h('span', { class: 'dirskip' }, 'SKIP ▶▶')),
+      h('div', { class: 'card dircard' }, h('h2', { class: 'center en', style: 'margin:4px 0' }, d.title))));
+    const t0 = performance.now();
+    while (performance.now() - t0 < 1000 * FAST && !run.stop) await sleep(40);
+    return;
+  }
+  let wake = null;
+  const waitDone = new Promise(res => { wake = res; });
+  let settled = false;
+  const done = () => { if (!settled) { settled = true; wake(); } };
+  const skipBtn = h('button', { class: 'dirskipbtn', onclick: () => { stopSpeak(); done(); } }, 'SKIP ▶▶');
+  const stopBtn = h('button', { class: 'btn sm ghost', onclick: () => { run.stop = true; stopSpeak(); done(); } }, '그만하기');
+  mount(h('div', { class: 'dirscreen' },
+    h('div', { class: 'dirband' }, h('span', { class: 'dirbadge' }, 'Directions'), skipBtn),
+    h('div', { class: 'card dircard' },
+      h('div', { class: 'muted small' }, PART_INFO[part].qs),
+      h('h2', { class: 'en', style: 'margin:8px 0 10px' }, d.title),
+      h('div', { class: 'en dirtext' }, d.en),
+      h('p', { class: 'muted', style: 'margin-top:12px' }, d.ko),
+      h('div', { class: 'row', style: 'margin-top:14px' }, stopBtn)),
+    h('div', { class: 'muted small center', style: 'margin-top:10px' }, '안내를 다 읽거나 SKIP을 누르면 바로 다음으로 넘어가요.')));
+  const sp = speak(d.en);
+  Promise.resolve(sp).then(() => { if (!settled) { stopSpeak(); done(); } });
+  const poll = setInterval(() => { if (run.stop) { stopSpeak(); done(); } }, 100);
+  await waitDone;
+  clearInterval(poll);
+  stopSpeak();
 }
 
 async function runLoop(run) {
@@ -769,34 +1125,238 @@ function viewScoring(id) {
 
 /* ---------- 결과 ---------- */
 const CRIT_KO = { pronunciation: '발음', intonation: '억양·강세', fluency: '유창성', grammar: '문법', vocabulary: '어휘', cohesion: '연결성', content: '내용' };
+const PART_SHORT = { 1: '지문 읽기', 2: '사진 묘사', 3: '질문 답하기', 4: '정보 보고 답하기', 5: '의견 말하기' };
 function scoreColor(s, mx) { const f = s / mx; return f >= 0.85 ? 'ok' : f >= 0.6 ? 'navy' : f >= 0.4 ? 'warn' : 'bad'; }
+function renderMarkedText(text) {
+  const box = h('div', { class: 'box en model-text' });
+  if (!text) return box;
+  const parts = String(text).split(/(→|↘|↗|\/\/)/g);
+  parts.forEach(p => {
+    if (!p) return;
+    if (p === '→' || p === '↘' || p === '↗' || p === '//') box.appendChild(h('span', { class: 'mark' }, p));
+    else box.appendChild(document.createTextNode(p));
+  });
+  return box;
+}
 
 function viewResult(id) {
+  hideTabs = true;
   const r = history().find(x => x.id === id); if (!r) return go('#home');
   const items = runItems(r);
+  const scoredItems = items.filter(it => r.results[it.key]);
   const unscored = items.filter(it => !r.results[it.key]);
   const parts = {};
-  items.forEach(it => { const res = r.results[it.key]; if (!res) return; (parts[it.part] = parts[it.part] || { s: 0, m: 0 }); parts[it.part].s += res.score; parts[it.part].m += maxOf(it); });
-
-  const head = h('div', { class: 'hero' },
+  scoredItems.forEach(it => {
+    const res = r.results[it.key];
+    const ds = decScore(res, it);
+    const p = String(it.part);
+    if (!parts[p]) parts[p] = { vals: [] };
+    if (typeof ds === 'number') parts[p].vals.push(ds);
+  });
+  let gaugeFrac = 0, gaugeCenter;
+  if (r.total) {
+    gaugeFrac = (r.total || 0) / 200;
+    gaugeCenter = [h('div', { class: 'gauge-big' }, r.level + ' ' + r.total), h('div', { class: 'gauge-sub' }, '200점 만점 · AI 예상')];
+  } else {
+    const dsVals = scoredItems.map(it => decScore(r.results[it.key], it)).filter(v => typeof v === 'number');
+    const mxVals = scoredItems.map(it => maxOf(it));
+    if (dsVals.length) {
+      const avg = dsVals.reduce((a, b) => a + b, 0) / dsVals.length;
+      const mx = mxVals.reduce((a, b) => a + b, 0) / mxVals.length;
+      gaugeFrac = mx ? avg / mx : 0;
+      gaugeCenter = [h('div', { class: 'gauge-mid' }, '평균 ' + avg.toFixed(1) + ' / ' + mx.toFixed(1)), h('div', { class: 'gauge-sub' }, '문항 평균')];
+    } else {
+      gaugeCenter = [h('div', { class: 'gauge-mid' }, unscored.length ? '채점 전' : '—'), h('div', { class: 'gauge-sub' }, unscored.length ? '남은 문항 ' + unscored.length + '개' : '')];
+    }
+  }
+  const desc = r.level && LEVEL_DESC[r.level] ? LEVEL_DESC[r.level] : [
+    '연습한 문항의 점수와 피드백을 모았어요.',
+    '문항을 골라 모범 답안과 내 답변을 하나씩 비교해 보세요.'
+  ];
+  const achieved = r.level && LEVEL_ORDER.indexOf(r.level) >= LEVEL_ORDER.indexOf(S.target);
+  const hero = h('div', { class: 'card center', style: 'padding-top:18px' },
     h('div', { class: 'muted small' }, r.title + ' · ' + fmtDate(r.at)),
-    r.total ? h('div', { class: 'row between', style: 'margin-top:8px;align-items:flex-end' },
-      h('div', null, h('div', { class: 'lv' }, r.level), h('div', { class: 'muted' }, r.total + '점 / 200 · AI 예상')),
-      h('div', { style: 'text-align:right' }, h('div', { class: 'muted small' }, '목표 ' + S.target), h('div', { style: 'font-weight:800' }, LEVEL_ORDER.indexOf(r.level) >= LEVEL_ORDER.indexOf(S.target) ? '🎉 달성!' : '조금만 더!')))
-      : h('div', { style: 'margin-top:8px;font-weight:700' }, unscored.length ? '채점 전 문항 ' + unscored.length + '개' : '채점 완료'));
+    gaugeBox(gaugeFrac, gaugeCenter, { max: 260, stroke: 16, style: 'margin:6px 0 2px' }),
+    h('h2', { style: 'margin:10px 0 6px' }, '응시 결과'),
+    h('p', { class: 'muted', style: 'margin:2px 0' }, desc[0]),
+    h('p', { class: 'muted', style: 'margin:2px 0' }, desc[1]),
+    r.total ? h('div', { class: 'row between', style: 'margin-top:12px;text-align:left' },
+      h('span', { class: 'muted small' }, '목표 ' + (S.target || '—')),
+      h('span', { class: 'pill ' + (achieved ? 'ok' : 'navy') }, achieved ? '🎉 목표 달성!' : '조금만 더!')) : null);
 
-  const partCard = Object.keys(parts).length ? h('div', { class: 'card partbars' }, h('h3', null, '파트별 점수'),
-    Object.keys(parts).sort().map(p => { const v = parts[p]; const f = v.s / v.m; const avg = (v.s / (v.m / (p === '5' ? 5 : 3))).toFixed(1);
-      return h('div', { class: 'pb' }, h('div', { class: 'row between small' }, h('span', null, PART_INFO[p].name), h('b', null, avg + ' / ' + (p === '5' ? 5 : 3))), h('div', { class: 'bar' }, h('i', { style: `width:${Math.round(f * 100)}%` }))); })) : null;
+  const partKeys = Object.keys(parts).sort((a, b) => Number(a) - Number(b));
+  const partCard = partKeys.length ? h('div', { class: 'card' },
+    h('h3', null, '파트별 점수'),
+    h('div', { class: 'partrings' }, partKeys.map(p => {
+      const v = parts[p];
+      const avg = v.vals.length ? v.vals.reduce((a, b) => a + b, 0) / v.vals.length : 0;
+      const max = p === '5' ? 5 : 3;
+      const ring = h('div', { class: 'pring-ring' });
+      ring.innerHTML = ringSVG(Math.max(0, Math.min(1, avg / max)));
+      ring.appendChild(h('div', { class: 'pring-num' }, avg.toFixed(1) + ' /' + max.toFixed(1)));
+      return h('div', { class: 'pring' }, ring,
+        h('div', { class: 'pring-lb' }, 'Part ' + p + ' / ' + (PART_SHORT[p] || PART_INFO[p].name)));
+    }))) : null;
 
-  const actions = h('div', { class: 'card' },
-    unscored.length ? h('button', { class: 'btn', onclick: () => S.apiKey ? go('#result/' + id + '/score') : go('#settings') }, S.apiKey ? `🤖 남은 ${unscored.length}문항 채점하기` : '🤖 채점하려면 설정에서 키를 넣어 주세요') : null,
-    h('div', { class: 'row', style: 'margin-top:8px' },
+  let sel = 0;
+  const detBox = h('div');
+  const chipEls = [];
+  function drawChipState() { chipEls.forEach((c, i) => { c.className = 'chip' + (i === sel ? ' on' : ''); }); }
+  function select(i) { sel = i; drawChipState(); drawDetail(); }
+  const chipRow = h('div', { class: 'chiprow' }, items.map((it, i) => {
+    const res = r.results[it.key];
+    const ds = decScore(res, it);
+    const mx = maxOf(it);
+    const chip = h('button', { class: 'chip', onclick: () => select(i) },
+      h('b', null, 'Q' + String(it.n).padStart(2, '0')),
+      h('span', { class: 'cs' }, typeof ds === 'number' ? ds.toFixed(1) + ' /' + mx.toFixed(1) : '— /' + mx.toFixed(1)));
+    chipEls.push(chip);
+    return chip;
+  }));
+
+  async function doRescore(it, btn) {
+    if (!S.apiKey) return go('#settings');
+    if (btn) { btn.disabled = true; btn.textContent = '채점 중…'; }
+    try {
+      r.results[it.key] = await scoreItem(r, it);
+      saveRunResults(r);
+      viewResult(r.id);
+      toast('채점을 새로 했어요');
+    } catch (e) { toast('실패: ' + e.message, 5000); if (btn) { btn.disabled = false; btn.textContent = '다시 채점'; } }
+  }
+
+  function modelTab(it, res) {
+    const out = h('div');
+    const text = res.model_marked || res.model_answer || '';
+    if (!text) { out.appendChild(h('p', { class: 'muted' }, '모범 답안이 없어요.')); return out; }
+    const speakText = res.model_answer ? res.model_answer.replace(/\s*\/\s*/g, ', ') : text.replace(/→|↘|↗|\/\//g, ' ');
+    const words = speakText.trim().split(/\s+/).filter(Boolean).length;
+    const rate = S.ttsRate || 0.95;
+    const expected = Math.max(1, words * 0.4 / rate);
+    const trackI = h('i');
+    const timeLbl = h('span', { class: 'muted small' }, '0.0초 / ' + expected.toFixed(1) + '초');
+    let playing = false, timerId = null;
+    const playBtn = h('button', { class: 'btn sm', onclick: async () => {
+      if (playing) { stopSpeak(); return; }
+      stopSpeak();
+      playing = true; playBtn.textContent = '■ 멈추기';
+      const t0 = performance.now();
+      trackI.style.width = '0%';
+      timerId = setInterval(() => {
+        if (!document.body.contains(trackI)) { clearInterval(timerId); return; }
+        const el = (performance.now() - t0) / 1000;
+        const p = Math.min(1, el / expected);
+        trackI.style.width = Math.round(p * 100) + '%';
+        timeLbl.textContent = Math.min(el, expected).toFixed(1) + '초 / ' + expected.toFixed(1) + '초';
+      }, 100);
+      await speak(speakText);
+      clearInterval(timerId);
+      trackI.style.width = '100%';
+      timeLbl.textContent = expected.toFixed(1) + '초 / ' + expected.toFixed(1) + '초';
+      playing = false; playBtn.textContent = '▶ 재생';
+    } }, '▶ 재생');
+    out.appendChild(h('div', { class: 'row', style: 'margin-bottom:4px;flex-wrap:wrap' },
+      playBtn,
+      h('button', { class: 'btn sm ghost', onclick: () => addMyLine(text, it.n + '번 모범 답안') }, '📌 저장')));
+    out.appendChild(h('div', { class: 'track' }, trackI));
+    out.appendChild(h('div', { style: 'margin:2px 0 8px' }, timeLbl));
+    out.appendChild(renderMarkedText(text));
+    if ((res.pron_words || []).length) {
+      out.appendChild(h('div', { class: 'sec-t' }, '발음을 주의할 단어'));
+      out.appendChild(h('div', { class: 'pron-list' }, res.pron_words.map(pw => {
+        const w = (pw && typeof pw === 'object') ? pw : { word: String(pw || '') };
+        return h('div', { class: 'pron-row' },
+          h('button', { class: 'word-btn', onclick: () => speak(w.word || '') }, w.word || ''),
+          w.ipa ? h('span', null, '[' + w.ipa + ']') : null,
+          w.ko_sound ? h('span', { class: 'muted' }, '[' + w.ko_sound + ']') : null,
+          w.meaning ? h('span', null, w.meaning) : null);
+      })));
+    }
+    return out;
+  }
+
+  function myTab(it, res) {
+    const out = h('div');
+    const play = h('button', { class: 'btn sm ghost', onclick: async () => {
+      const s = await idb.get(r.id + ':' + it.key); if (!s) return toast('녹음이 없어요');
+      const a = new Audio(URL.createObjectURL(new Blob([s.buf], { type: s.type }))); a.play().catch(() => toast('재생 실패'));
+    } }, '▶ 내 녹음 재생');
+    const row = h('div', { class: 'row', style: 'flex-wrap:wrap;margin-bottom:6px' }, play);
+    if (res && typeof res.score === 'number') row.appendChild(h('span', { class: 'pill ' + scoreColor(res.score, maxOf(it)) }, res.score + ' / ' + maxOf(it)));
+    out.appendChild(row);
+    if (res.summary_ko) out.appendChild(h('p', { style: 'font-weight:600;margin:6px 0' }, res.summary_ko));
+    if (res.transcript) out.appendChild(h('div', null, h('div', { class: 'sec-t' }, '🗣️ 받아쓰기'), h('div', { class: 'box en' }, res.transcript)));
+    if ((res.missed_words || []).length) out.appendChild(h('div', null, h('div', { class: 'sec-t' }, '👂 놓치거나 어색한 단어'), h('div', { class: 'chips' }, res.missed_words.map(w => h('span', { class: 'pill bad en' }, w)))));
+    if (res.improved_answer) out.appendChild(h('div', null,
+      h('div', { class: 'row between' },
+        h('div', { class: 'sec-t' }, '🪄 다듬은 답'),
+        h('div', { class: 'row', style: 'gap:6px' }, speakBtn(res.improved_answer), h('button', { class: 'btn sm ghost', onclick: () => addMyLine(res.improved_answer, it.n + '번 다듬은 답') }, '📌'))),
+      h('div', { class: 'box en' }, res.improved_answer)));
+    if ((res.corrections || []).length) out.appendChild(h('div', null, h('div', { class: 'sec-t' }, '✏️ 표현 고치기'),
+      res.corrections.map(c => h('div', { class: 'corr en' }, h('s', null, c.original || ''), ' → ', h('b', null, c.better || ''), c.why_ko ? h('div', { class: 'muted small' }, c.why_ko) : null))));
+    if ((res.good_ko || []).length) out.appendChild(h('div', null, h('div', { class: 'sec-t' }, '👍 잘한 점'), h('ul', null, res.good_ko.map(x => h('li', null, x)))));
+    if ((res.fix_ko || []).length) out.appendChild(h('div', null, h('div', { class: 'sec-t' }, '🔧 고칠 점'), h('ul', null, res.fix_ko.map(x => h('li', null, x)))));
+    if (res.criteria) {
+      const chips = Object.entries(res.criteria).filter(([, v]) => typeof v === 'number').map(([k, v]) => h('span', { class: 'pill ' + scoreColor(v, 3) }, (CRIT_KO[k] || k) + ' ' + v));
+      if (chips.length) out.appendChild(h('div', { class: 'chips', style: 'margin-top:10px' }, chips));
+    }
+    return out;
+  }
+
+  function drawDetail() {
+    detBox.innerHTML = '';
+    const it = items[sel]; if (!it) return;
+    const res = r.results[it.key];
+    const wrap = h('div', { class: 'qcard' });
+    const typeName = (PART_INFO[it.part].name.split('· ')[1] || PART_INFO[it.part].name).trim();
+    wrap.appendChild(h('div', { class: 'row between', style: 'flex-wrap:wrap' },
+      h('div', { style: 'font-weight:800;font-size:17px' }, 'Q' + String(it.n).padStart(2, '0') + ' · ' + typeName),
+      res && r.compare && typeof r.compare[it.key] === 'number' ? h('span', { class: 'pill ' + (res.score > r.compare[it.key] ? 'ok' : res.score < r.compare[it.key] ? 'bad' : 'navy') }, '이전 ' + r.compare[it.key] + ' → ' + res.score) : null));
+    wrap.appendChild(h('details', { style: 'margin:4px 0' }, h('summary', { class: 'muted small', style: 'margin:6px 0' }, '문제 보기'), itemContent(it, true)));
+    if (!res) {
+      wrap.appendChild(h('p', { class: 'muted' }, '아직 채점하지 않은 문항이에요.'));
+      const btn = h('button', { class: 'btn', onclick: () => { if (!S.apiKey) return go('#settings'); doRescore(it, btn); } }, S.apiKey ? '채점하기' : '🤖 채점하려면 설정에서 키를 넣어 주세요');
+      wrap.appendChild(btn);
+      detBox.appendChild(wrap);
+      return;
+    }
+    let tab = 'model';
+    const modelBtn = h('button', { class: 'on', onclick: () => { tab = 'model'; renderTab(); } }, '모범 답변');
+    const myBtn = h('button', { onclick: () => { tab = 'my'; renderTab(); } }, '내 답변');
+    const tabBar = h('div', { class: 'tabs' }, modelBtn, myBtn);
+    const tabBox = h('div');
+    function renderTab() {
+      modelBtn.className = tab === 'model' ? 'on' : '';
+      myBtn.className = tab === 'my' ? 'on' : '';
+      tabBox.innerHTML = '';
+      tabBox.appendChild(tab === 'model' ? modelTab(it, res) : myTab(it, res));
+    }
+    wrap.append(tabBar, tabBox);
+    const retry = h('button', { class: 'btn sm ghost', onclick: () => {
+      const t = TESTS.find(x => x.id === it.testId);
+      const gi = it.group && t ? t.items.filter(x => x.group === it.group) : [it];
+      const cmp = {}; gi.forEach(x => { const rr = r.results[x.key]; if (rr) cmp[x.key] = rr.score; });
+      startRun('practice', '다시 답하기 · ' + it.n + '번' + (gi.length > 1 ? ' 묶음' : ''), gi, cmp);
+    } }, '↺ 다시 답하기');
+    const rescore = h('button', { class: 'btn sm ghost', onclick: () => doRescore(it, rescore) }, '다시 채점');
+    wrap.appendChild(h('div', { class: 'row', style: 'margin-top:12px;flex-wrap:wrap' }, retry, rescore));
+    const shadowTarget = res.improved_answer || (res.model_answer ? res.model_answer.replace(/\s*\/\s*/g, ', ') : '') || res.transcript || '';
+    if (shadowTarget) wrap.appendChild(h('div', { style: 'margin-top:10px' }, h('div', { class: 'sec-t' }, '🎙️ 따라 말하기'), shadowWidget(shadowTarget)));
+    detBox.appendChild(wrap);
+    renderTab();
+  }
+
+  const bottomCard = h('div', { class: 'card' },
+    unscored.length ? h('button', { class: 'btn', style: 'margin-bottom:8px', onclick: () => S.apiKey ? go('#result/' + id + '/score') : go('#settings') }, S.apiKey ? `🤖 남은 ${unscored.length}문항 채점하기` : '🤖 채점하려면 설정에서 키를 넣어 주세요') : null,
+    h('div', { class: 'row' },
       h('button', { class: 'btn ghost', onclick: () => startRun(r.mode, r.title, items) }, '🔁 다시 풀기'),
       h('button', { class: 'btn ghost', onclick: () => go('#home') }, '🏠 홈')));
 
-  const list = h('div', { class: 'card' }, h('h3', null, '문항별 피드백'), items.map(it => qCard(r, it)));
-  mount(topbar('결과'), head, partCard, actions, list);
+  mount(topbar('결과'), hero, partCard,
+    h('div', { class: 'card' }, h('h3', null, '문항별 피드백'), chipRow, detBox),
+    bottomCard);
+  drawChipState();
+  drawDetail();
 }
 
 function speakBtn(text, label) { return h('button', { class: 'btn sm ghost', onclick: () => speak(text) }, label || '🔊 듣기'); }
@@ -1025,6 +1585,8 @@ function viewSettings() {
   const showQ = h('input', { type: 'checkbox', checked: S.showInfoQ, style: 'width:auto' });
   const keepMic = h('input', { type: 'checkbox', checked: S.keepMic, style: 'width:auto' });
   const noiseCb = h('input', { type: 'checkbox', checked: S.noise, style: 'width:auto' });
+  const pretestCb = h('input', { type: 'checkbox', checked: S.pretest !== false, style: 'width:auto' });
+  const skipDirCb = h('input', { type: 'checkbox', checked: !!S.skipDirections, style: 'width:auto' });
   mount(topbar('설정'),
     h('div', { class: 'card' },
       h('h3', null, '🤖 AI 채점 키 (Google Gemini)'),
@@ -1041,9 +1603,12 @@ function viewSettings() {
       h('label', { class: 'row', style: 'font-weight:600' }, showQ, ' 8~10번 질문을 글로도 보기 (실제 시험엔 안 보여요)'),
       h('label', { class: 'row', style: 'font-weight:600' }, keepMic, ' 시험 내내 마이크 켜 두기 (마이크 허용 창이 자주 뜰 때만)'),
       h('label', { class: 'row', style: 'font-weight:600' }, noiseCb, ' 시험장 소음 켜기 (옆사람 웅성거림처럼 낮은 잡음)'),
+      h('label', { class: 'row', style: 'font-weight:600' }, pretestCb, ' 시험 전 점검 매일 보기'),
+      h('label', { class: 'row', style: 'font-weight:600' }, skipDirCb, ' 파트 안내 건너뛰기'),
       h('button', { class: 'btn sm ghost', style: 'margin-top:8px', onclick: () => { snd.unlock(); speak('This is a sample question. How often do you go to a coffee shop?'); } }, '🔊 목소리 들어보기')),
     h('button', { class: 'btn', onclick: () => {
       S.apiKey = key.value.trim(); S.model = model.value.trim() || 'auto'; S.ttsRate = parseFloat(rate.value); S.showInfoQ = showQ.checked; S.keepMic = keepMic.checked; S.noise = noiseCb.checked;
+      S.pretest = pretestCb.checked; S.skipDirections = skipDirCb.checked;
       saveSettings(); store.del('model_cache'); toast('저장했어요'); go('#home');
     } }, '저장'),
     h('div', { class: 'card' },
@@ -1059,14 +1624,82 @@ function viewSettings() {
     h('div', { class: 'foot' }, APP_NAME + ' v' + VERSION + ' · 사진: Unsplash · 문제는 연습용으로 새로 쓴 것이에요'));
 }
 
+/* ---------- 처음 소개 슬라이드 ---------- */
+function viewIntro() {
+  hideTabs = true;
+  const art1 = h('div', { class: 'intro-art' },
+    h('div', { class: 'mock-card' },
+      h('div', { class: 'mock-gauge' }, 'AL'),
+      h('div', null, h('b', null, '예상 등급 AL 170'), h('div', { class: 'muted small' }, '파트별 점수까지 한눈에'))),
+    h('div', { class: 'intro-parts' },
+      h('span', { class: 'pill navy' }, 'Part 1 2.4'), h('span', { class: 'pill navy' }, 'Part 2 2.1'),
+      h('span', { class: 'pill navy' }, 'Part 3 2.6'), h('span', { class: 'pill navy' }, 'Part 5 3.8')));
+  const art2 = h('div', { class: 'intro-art' },
+    h('div', { class: 'intro-parts' },
+      ['Part 1 지문 읽기', 'Part 2 사진 묘사', 'Part 3 질문 답하기', 'Part 4 정보 보고 답하기', 'Part 5 의견 말하기'].map(x => h('span', { class: 'pill' }, x))),
+    h('div', { class: 'muted small' }, '약한 파트만 골라서 반복 연습'));
+  const art3 = h('div', { class: 'intro-art' },
+    h('div', { class: 'row', style: 'gap:8px;flex-wrap:wrap;justify-content:center' },
+      h('span', { class: 'pill navy' }, '🎧 리스닝'), h('span', { class: 'pill navy' }, '👁 쉐도잉'), h('span', { class: 'pill navy' }, '✏️ 테스트')),
+    h('div', { class: 'muted small' }, '고득점 답변 문장을 내 것으로'));
+  const art4 = h('div', { class: 'intro-art' },
+    h('div', { class: 'intro-flow' },
+      h('span', null, '진단'), '→', h('span', null, '분석'), '→', h('span', null, '보완')),
+    h('div', { class: 'muted small' }, '🔄 매일 조금씩 반복'));
+  const slides = [
+    { art: art1, title: '모의고사로 실력 진단', desc: '실제 시험처럼 11문항을 풀면 AI가 예상 등급과 파트별 점수를 알려 줘요.' },
+    { art: art2, title: '실전문제로 약한 파트 집중', desc: '부족한 파트만 골라서 짧게 반복하며 약점을 채울 수 있어요.' },
+    { art: art3, title: '템플릿으로 고득점 답변', desc: '리스닝·쉐도잉·테스트로 고득점 답변 문장을 자연스럽게 익혀요.' },
+    { art: art4, title: '진단 → 분석 → 보완 반복', desc: '매일 조금씩 진단하고 보완하면 목표 등급에 가까워져요.' }
+  ];
+  let idx = 0;
+  const dots = slides.map(() => h('span', { class: 'pdot' }));
+  const slideBox = h('div', { class: 'intro-slide' });
+  const prevBtn = h('button', { class: 'btn ghost', onclick: () => show(idx - 1) }, '이전');
+  const nextBtn = h('button', { class: 'btn', onclick: () => { if (idx === slides.length - 1) finishIntro(); else show(idx + 1); } }, '다음');
+  function finishIntro() { store.set('intro_seen', true); hideTabs = false; go('#setup'); }
+  const skipBtn = h('button', { class: 'linkbtn', onclick: finishIntro }, '건너뛰기');
+  function show(i) {
+    idx = Math.max(0, Math.min(slides.length - 1, i));
+    dots.forEach((d, k) => { d.className = 'pdot' + (k === idx ? ' on' : ''); });
+    slideBox.innerHTML = '';
+    slideBox.append(slides[idx].art, h('h2', { class: 'center' }, slides[idx].title), h('p', { class: 'center muted', style: 'margin:0' }, slides[idx].desc));
+    prevBtn.style.visibility = idx === 0 ? 'hidden' : 'visible';
+    nextBtn.textContent = idx === slides.length - 1 ? '시작하기' : '다음';
+  }
+  const root = h('div', { class: 'intro' },
+    h('div', { class: 'row between', style: 'padding:6px 0' },
+      h('div', { class: 'brand', style: 'font-size:20px', html: '<b>말</b>문' }),
+      skipBtn),
+    slideBox,
+    h('div', { class: 'pdots center', style: 'justify-content:center;margin:10px 0' }, dots),
+    h('div', { class: 'row', style: 'gap:10px' }, prevBtn, nextBtn));
+  let sx = 0, sy = 0;
+  root.addEventListener('touchstart', (e) => { const t = e.changedTouches[0]; sx = t.clientX; sy = t.clientY; }, { passive: true });
+  root.addEventListener('touchend', (e) => {
+    const t = e.changedTouches[0]; const dx = t.clientX - sx, dy = t.clientY - sy;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+      if (dx < 0) { if (idx < slides.length - 1) show(idx + 1); }
+      else if (idx > 0) show(idx - 1);
+    }
+  }, { passive: true });
+  mount(root);
+  show(0);
+}
+
 /* ---------- 라우터 ---------- */
 // 다른 파일(templates.js, practice.js 등)이 화면을 더하거나 덮어쓸 때: registerRoute('이름', (b, c) => { ... })
 const ROUTES = {};
 function registerRoute(name, fn) { ROUTES[name] = fn; }
 function route() {
+  hideTabs = false;
+  PENDING_RUN = null;
   const hsh = location.hash || '#home';
   if (RUN && hsh !== '#run') { RUN.stop = true; stopSpeak(); }
-  if (!S.onboarded && hsh !== '#setup') return viewSetup(false);
+  if (!S.onboarded && hsh !== '#setup') {
+    if (!store.get('intro_seen')) return viewIntro();
+    return viewSetup(false);
+  }
   const [, a, b, c] = hsh.split(/[#/]/);
   if (ROUTES[a]) return ROUTES[a](b, c);
   switch (a) {
@@ -1084,6 +1717,18 @@ function route() {
     default: return viewHome();
   }
 }
+// AI로 만든 모의고사 불러오기 (앱 시작 시)
+(function loadCustomTests() {
+  const c = store.get('custom_tests', []);
+  if (!Array.isArray(c)) return;
+  c.forEach(raw => {
+    try {
+      if (!raw || !Array.isArray(raw.pictures) || raw.pictures.length !== 2) return;
+      if (!Array.isArray(raw.read) || raw.read.length !== 2 || !raw.respond || !raw.info || typeof raw.opinion !== 'string') return;
+      TESTS.push(buildTest(raw, TESTS.length));
+    } catch (e) {}
+  });
+})();
 window.addEventListener('hashchange', route);
 document.addEventListener('touchend', function once() { snd.unlock(); document.removeEventListener('touchend', once); }, { passive: true });
 document.addEventListener('click', function once2() { snd.unlock(); document.removeEventListener('click', once2); });
