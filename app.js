@@ -6,7 +6,7 @@
 'use strict';
 
 const APP_NAME = '말문';
-const VERSION = '3.2.2';
+const VERSION = '3.2.3';
 const $app = document.getElementById('app');
 const FAST = /[?&]fast=1/.test(location.search) ? 0.08 : 1; // 점검용: 시간 줄이기
 
@@ -420,6 +420,8 @@ const rec = {
         this.mr = new MediaRecorder(this.stream, this.mime ? { mimeType: this.mime } : undefined);
         this.mr.ondataavailable = e => { if (e.data && e.data.size) this.chunks.push(e.data); };
         this.mr.start(1000);
+        const tr = this.stream.getAudioTracks()[0];
+        if (tr && tr.muted) toast('🎙️ 다른 앱(유튜브 작은 화면·음악·통화)이 소리를 쓰고 있어서 마이크가 막혀 있어요. 그걸 끄고 다시 해 주세요', 6000);
         return;
       } catch (e) {
         if (this.stream) { try { this.stream.getTracks().forEach(t => t.stop()); } catch (x) {} this.stream = null; }

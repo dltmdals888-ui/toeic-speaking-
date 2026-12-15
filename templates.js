@@ -852,7 +852,7 @@ function viewTemplatePractice(id, mode) {
     if (!blob || !blob.size) {
       recBusy = false;
       recBtn.textContent = '🎙️';
-      recStatus.textContent = '녹음이 안 됐어요. 다시 눌러 주세요';
+      recStatus.textContent = '녹음이 안 됐어요. 유튜브 작은 화면·음악·통화처럼 소리를 쓰는 걸 끄고 다시 눌러 주세요';
       return;
     }
     if (isShadow) await gradeShadow(blob);
