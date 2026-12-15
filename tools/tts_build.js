@@ -25,6 +25,8 @@ function add(text, voice, speed) {
 const ROT = ['af_heart', 'am_michael', 'bf_emma', 'am_fenrir', 'af_bella', 'bm_george', 'af_nicole', 'am_puck'];
 Object.values(DIRECTIONS).forEach(d => add(d.en, 'af_bella'));
 add('This is a sound check. Can you hear me clearly?', 'af_heart');
+add('Begin preparing now.', 'af_bella');
+add('Begin speaking now.', 'af_bella');
 add('This is a sample question. How often do you go to a coffee shop?', 'af_heart');
 Q.RAW_TESTS.forEach((r, i) => {
   r.read.forEach(t => add(t, i % 2 ? 'bf_emma' : 'af_heart', 0.95));

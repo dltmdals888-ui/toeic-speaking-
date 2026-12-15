@@ -6,7 +6,7 @@
 'use strict';
 
 const APP_NAME = '말문';
-const VERSION = '3.2.0';
+const VERSION = '3.2.1';
 const $app = document.getElementById('app');
 const FAST = /[?&]fast=1/.test(location.search) ? 0.08 : 1; // 점검용: 시간 줄이기
 
@@ -1264,6 +1264,7 @@ function itemContent(it, showQ) {
 // 카운트다운 (준비/답변). 건너뛰기 가능
 async function countdown(run, label, sec, recording) {
   const timer = document.getElementById('timer'); if (!timer) return;
+  if (!recording && label === '준비 시간' && !run.stop) { await speak('Begin preparing now.'); if (!run.stop) await snd.beep(880, 0.3); }
   const topTxt = document.getElementById('tbTopTxt');
   const bottom = document.getElementById('tbBottom');
   const note = document.getElementById('examNote');
@@ -1329,6 +1330,7 @@ async function recordAnswer(run, it) {
   if (bottom) bottom.textContent = fmtClock(it.ans);
   if (dot) dot.style.display = 'inline-block';
   if (!S.keepMic) { try { await rec.ensure(); } catch (e) { toast('마이크를 쓸 수 없어요: ' + (e.message || e.name), 5000); } }
+  if (!run.stop) await speak('Begin speaking now.');
   await snd.beep(880, 0.35);
   let started = false;
   try { await rec.start(); started = true; } catch (e) {
