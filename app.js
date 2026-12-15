@@ -6,7 +6,7 @@
 'use strict';
 
 const APP_NAME = '말문';
-const VERSION = '3.5.1';
+const VERSION = '3.5.2';
 const $app = document.getElementById('app');
 const FAST = /[?&]fast=1/.test(location.search) ? 0.08 : 1; // 점검용: 시간 줄이기
 

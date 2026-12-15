@@ -516,6 +516,28 @@ async function tplNativeAudioPart(text) {
     return { inline_data: { mime_type: 'audio/mp3', data: await blobToB64(b) } };
   } catch (e) { return null; }
 }
+// 학습자가 실제로 말한 글(said)과 목표 문장을 단어별로 맞춰서 일치율·점수 상한을 정한다(AI가 후하게 주는 것 막기)
+function tplStrictCap(r, text) {
+  const norm = w => String(w).toLowerCase().replace(/[^a-z0-9']/g, '');
+  const tgt = String(text || '').split(/\s+/).map(norm).filter(Boolean);
+  const said = String(r.said || '').split(/\s+/).map(norm).filter(Boolean);
+  if (!tgt.length) return;
+  let matched = 0, missing = [];
+  if (said.length) {
+    const n = tgt.length, m = said.length, L = Array.from({ length: n + 1 }, () => new Array(m + 1).fill(0));
+    for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) L[i][j] = tgt[i] === said[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+    let i = 0, j = 0; while (i < n && j < m) { if (tgt[i] === said[j]) { matched++; i++; j++; } else if (L[i + 1][j] >= L[i][j + 1]) { missing.push(i); i++; } else j++; }
+    while (i < n) { missing.push(i); i++; }
+  } else missing = tgt.map((_, i) => i);
+  const pct = Math.round(matched / tgt.length * 100);
+  r.match = typeof r.match === 'number' ? Math.min(r.match, pct) : pct;
+  const raw = String(text).split(/\s+/).filter(Boolean);
+  const have = new Set((r.words || []).map(x => norm(x.w)));
+  r.words = (r.words || []).concat(missing.filter(k => !have.has(tgt[k])).map(k => ({ w: raw[k], ok: false, tip_ko: '이 단어가 다르게 들렸거나 빠졌어요' })));
+  const cap = pct >= 95 ? 3 : pct >= 85 ? 2.5 : pct >= 70 ? 2 : pct >= 50 ? 1.5 : 1;
+  ['pronunciation', 'fluency'].forEach(k => { if (typeof r[k] === 'number') r[k] = Math.min(r[k], cap); });
+  if (typeof r.intonation === 'number') r.intonation = Math.min(r.intonation, cap + 0.5);
+}
 async function tplTestCheck(text, blob, onStatus) {
   // 1순위: 마이크로소프트 애저 발음 평가(전용 엔진, 1~2초). 키가 없거나 실패하면 제미나이로.
   if (typeof azureOn === 'function' && azureOn()) {
@@ -537,10 +559,12 @@ async function tplTestCheck(text, blob, onStatus) {
     part = { inline_data: { mime_type: (blob.type || 'audio/mp4').split(';')[0], data: await blobToB64(blob) } };
   }
   const native = await nativeP;
-  const prompt = 'Grade a Korean learner saying this English sentence: "' + text + '"\n' +
-    (native ? 'Audio 1 = native model. Audio 2 = learner. Compare the learner with the model.\n' : 'The audio is the learner.\n') +
-    'Scores 0-3 in 0.5 steps (3 = like a native, 2 = clear but some differences, 1 = several words unclear, 0 = hard to understand). Intonation = sentence-final rise/fall, list intonation, stress on key words. match = % of target words said correctly.\n' +
-    'Return ONLY compact JSON: {"pronunciation":n,"intonation":n,"fluency":n,"match":n,"bad":[{"w":"wrong or missing word as written in the sentence","tip_ko":"짧은 한국어 요령"}],"stress_ko":"강세·억양 차이 한 줄","feedback_ko":"칭찬 반 문장 + 고칠 점 반 문장"}. "bad" has at most 4 items; empty if none. Keep Korean short.';
+  const prompt = 'You are a STRICT TOEIC Speaking pronunciation examiner. Target sentence: "' + text + '"\n' +
+    (native ? 'Audio 1 = native model. Audio 2 = Korean learner. Compare the learner with the model.\n' : 'The audio is the Korean learner.\n') +
+    'Step 1: write in "said" EXACTLY what the learner pronounced, word by word, as heard. Do NOT correct it toward the target. If a word sounded like a different word or was unclear, write what it sounded like or "(?)".\n' +
+    'Step 2: be strict. Typical Korean learners score 1.0-2.0. Give 2.5 only if almost native, 3.0 only if indistinguishable from the model. Flat, robotic or word-by-word reading = intonation 1.0 or lower. Wrong vowels/consonants (r/l, f/p, v/b, th, z, short vs long vowels), missing final consonants, or added vowels (e.g. "desk-u") lower pronunciation.\n' +
+    'Scores 0-3 in 0.5 steps. match = % of target words pronounced correctly.\n' +
+    'Return ONLY compact JSON: {"said":"...","pronunciation":n,"intonation":n,"fluency":n,"match":n,"bad":[{"w":"target word as written","tip_ko":"짧은 한국어 요령"}],"stress_ko":"강세·억양 차이 한 줄","feedback_ko":"고칠 점 위주 한두 문장"}. "bad" lists every mispronounced or missing word (up to 8).';
   const parts = [{ text: prompt }];
   if (native) parts.push(native);
   parts.push(part);
@@ -549,6 +573,7 @@ async function tplTestCheck(text, blob, onStatus) {
   try {
     const r = await gemini(parts, { onStatus, timeout: 15000, tries: 2, fast: true, maxOut: 400 });
     if (r && Array.isArray(r.bad) && !Array.isArray(r.words)) r.words = r.bad.map(x => ({ w: x && x.w, ok: false, tip_ko: x && x.tip_ko }));
+    if (r) tplStrictCap(r, text);
     return r;
   } finally { clearInterval(tick); }
 }
@@ -878,7 +903,7 @@ function viewTemplatePractice(id, mode) {
     if (hasMatch) {
       const m = Math.max(0, Math.min(100, Math.round(matchN)));
       resultBox.appendChild(h('div', { class: 'center', style: 'font-size:24px;font-weight:800;margin-top:4px' }, '일치율 ' + m + '%'));
-      const transcript = r && r.transcript ? String(r.transcript).trim() : '';
+      const transcript = r && (r.transcript || r.said) ? String(r.transcript || r.said).trim() : '';
       if (transcript) {
         resultBox.appendChild(h('div', { class: 'muted small', style: 'margin-top:4px;text-align:center' }, 'AI가 들은 문장: ' + transcript));
       }
